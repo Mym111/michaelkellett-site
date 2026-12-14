@@ -64,7 +64,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
  <section class="t s7 hi">
   <div class="k">Hi, I'm Michael</div>
   <h1>Data, <span class="serif">and</span> everything around it.</h1>
-  <p><b>Business intelligence analyst</b> by day: Power BI, Fabric and the automation behind them. Writer, artist and tinkerer the rest of the time. Fluent in DAX, sentences, and pastel.</p>
+  <p><b>Business intelligence analyst</b> by day: Power BI, Fabric and the automation behind them. I studied psychology and philosophy, then wandered into data, because if you study how people think long enough, you start wanting data about them. Writer, artist and tinkerer the rest of the time. Fluent in DAX, sentences, and pastel.</p>
   <div class="acts"><a class="pill solid" href="preview.html">Try my data demo →</a><a class="pill" href="#contact">Say hello</a></div>
  </section>
  <figure class="t s5 art" style="margin:0">
@@ -128,7 +128,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
   </div>
   <div class="spark" aria-hidden="true"><div class="d" id="spD">Sales · sample data</div><div class="v" id="spV">—</div><svg id="sp" viewBox="0 0 300 90" preserveAspectRatio="none"></svg></div>
  </a>
- <div class="t s3 stat sun"><div class="k">Certifications</div><div class="n">80+</div><p>Data, IT, writing and psychology. I like learning things properly.</p></div>
+ <div class="t s3 stat sun"><div class="k">Certifications</div><div class="n">87</div><p>Power BI, Fabric, SQL, AI, leadership, writing and psychology. I like learning things properly.</p></div>
  <div class="t s3 stat coral"><div class="k">Before BI</div><div class="n">11 yrs</div><p>IT specialist and data analyst at Impres Pharma.</p></div>
 
 <style>
@@ -161,20 +161,25 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 
 <style>
 .cv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px}
-.job{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .job .when{font-size:14px;font-weight:600;color:var(--mute)}
-.job .when.now{color:var(--dark);background:var(--sun);border-radius:99px;padding:2px 10px;justify-self:start;height:max-content}
+.job .when.now{color:var(--dark);background:var(--sun);border-radius:99px;padding:2px 10px;justify-self:start;height:max-content;white-space:nowrap}
 .job h3{font-size:22px;letter-spacing:-.02em}
 .job .org{color:var(--mute);margin-top:2px}
 .job p{margin:8px 0 0;font-size:16px}
 .edu li{margin:0 0 14px;list-style:none}.edu{padding:0;margin:0}
+.edu .mute,.allc .mute{color:var(--mute);font-size:14px}
+.allc{margin-top:6px}.allc summary{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);list-style:none}
+.allc summary::-webkit-details-marker{display:none}.allc summary::after{content:"+";font-size:18px;line-height:1}.allc[open] summary::after{content:"−"}
+.allc ul{margin:16px 0 0;padding:0;max-height:420px;overflow:auto;border-top:1px solid var(--line)}
+.allc li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 @media(max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
 </style>
  <section class="t s12" id="resume">
   <div class="k">Résumé</div>
   <div class="cv">
    <div id="jobs"></div>
-   <div><h3 style="font-size:22px;margin:18px 0 14px">Education</h3><ul class="edu" id="edu"></ul><h3 style="font-size:22px;margin:22px 0 14px">Selected certifications</h3><ul class="edu" id="certs"></ul></div>
+   <div><h3 style="font-size:22px;margin:18px 0 14px">Education</h3><ul class="edu" id="edu"></ul><h3 style="font-size:22px;margin:22px 0 14px">Certification highlights</h3><ul class="edu" id="certs"></ul><details class="allc"><summary>View all 87 certifications</summary><ul id="allCerts"></ul></details></div>
   </div>
  </section>
 
@@ -196,11 +201,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="cl">
    <button type="button" id="copy"><span><small>Email · tap to copy</small><br><span class="em">mttellek@gmail.com</span></span><span id="copied">⧉</span></button>
    <a href="mailto:mttellek@gmail.com"><span><small>Or open your mail app</small><br>Write to me</span><span>→</span></a>
-   <a id="li" href="https://www.linkedin.com/"><span><small>LinkedIn</small><br>Michael Kellett</span><span>↗</span></a>
+   <a id="li" href="https://www.linkedin.com/in/michael-kellett-965a5121/"><span><small>LinkedIn</small><br>Michael Kellett</span><span>↗</span></a>
   </div>
  </section>
 </main>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Michael Kellett</span><span>Articles and more at <a href="https://mym111.com">Mym111.com</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Michael Kellett</span><span>Favourite animal: the quokka.</span><span>Articles and more at <a href="https://mym111.com">Mym111.com</a></span></div></footer>
 
 <script>
 {
@@ -222,12 +227,16 @@ $('#arts').innerHTML=[
 $('#vids').innerHTML=[['qoNc28gbaIE','3D modelling'],['OOMWKbtgpSg','Video'],['zPsZVyLmkY0','Video'],['KooeWBho3PI','Video']].map(([id,t])=>`<a class="vid" href="https://www.youtube.com/watch?v=${esc(id)}" aria-label="Watch: ${esc(t)}"><img loading="lazy" alt="" src="https://img.youtube.com/vi/${esc(id)}/hqdefault.jpg" onerror="this.remove()"><span>${esc(t)}</span></a>`).join('');
 
 $('#jobs').innerHTML=[
- ['Now','Business Intelligence Analyst','OTIP · Waterloo, Ontario','Power BI reports and semantic models, Microsoft Fabric engineering, and Power Platform automation for teams across the organisation.',1],
- ['11 years','IT Specialist and Data Analyst','Impres Pharma','Technical support, onboarding, hardware and systems, alongside data analysis and reporting.'],
+ ['Feb 2025 – now','Business Intelligence Analyst','OTIP · Waterloo, Ontario','Power BI reports and semantic models, Microsoft Fabric engineering, and Power Platform automation for teams across the organisation.',1],
+ ['2019 – now','Website Administrator','Mym\'s Well','Content and social media strategy, SEO, site administration and ad campaigns, and coordinating a team of artists and contributors.',1],
+ ['Aug 2013 – Oct 2024','IT Specialist and Data Analyst','Impres Pharma','Technical support, onboarding, hardware and systems, alongside data analysis and reporting.'],
  ['Ongoing','Freelance writer and artist','Mym111','Articles, scripts, copywriting, art and video for clients and my own projects.']
 ].map(([w,h,o,p,n])=>`<div class="job"><span class="when${n?' now':''}">${esc(w)}</span><div><h3>${esc(h)}</h3><div class="org">${esc(o)}</div><p>${esc(p)}</p></div></div>`).join('');
 $('#edu').innerHTML=[['Wilfrid Laurier University','Psychology and Philosophy · 2006–2011'],['Conestoga College','Arts & Science, English and Psychology · 2004–2006']].map(([a,b])=>`<li><b>${esc(a)}</b><br><span class="mute">${esc(b)}</span></li>`).join('');
-$('#certs').innerHTML=['Certified CBT Practitioner, Academy of Modern Applied Psychology','Screenwriting, storytelling and literary analysis','ESL conversational mentoring, Conestoga College'].map(c=>`<li>${esc(c)}</li>`).join('');
+const certLi=([a,b])=>`<li><b>${esc(a)}</b><br><span class="mute">${esc(b)}</span></li>`;
+$('#certs').innerHTML=[["Microsoft Power BI Data Analyst Associate (PL-300) Cert Prep by Microsoft Press", "LinkedIn · May 2026"], ["Power BI Desktop", "Maven Analytics · Jun 2026"], ["Advanced Power BI: DAX Language, Formulas, and Calculations", "LinkedIn · Mar 2026"], ["Learning Microsoft Fabric: A Data Analytics and Engineering Preview", "LinkedIn · Mar 2026"], ["Learning SnowflakeDB", "LinkedIn · Mar 2026"], ["Data and Programming Foundations for AI Skill Path", "Codecademy · Sep 2026"], ["How to Analyze Business Metrics with SQL Course", "Codecademy · Mar 2026"]].map(certLi).join('');
+/* full list from LinkedIn, newest first */
+$('#allCerts').innerHTML=[["Data and Programming Foundations for AI Skill Path", "Codecademy · Sep 2026"], ["Statistics Foundations 2: Probability", "LinkedIn · Aug 2026"], ["Using Authenticity to Build Productive Relationships", "LinkedIn · Jul 2026"], ["Intro to MCP Servers Course", "Codecademy · Jul 2026"], ["Excel with Copilot: AI-Driven Data Analysis", "LinkedIn · Jul 2026"], ["Microsoft Copilot: The Art of Prompt Writing", "LinkedIn · Jul 2026"], ["Learning Microsoft 365 Copilot for Work (2024)", "LinkedIn · Jul 2026"], ["Microsoft Power Apps Essential Training: The Basics", "LinkedIn · Jun 2026"], ["Power BI Desktop", "Maven Analytics · Jun 2026"], ["Performance Management: Conducting Performance Reviews", "LinkedIn · Jun 2026"], ["Fred Kofman on Accountability", "LinkedIn · Jun 2026"], ["Building Resilience as a Leader", "LinkedIn · Jun 2026"], ["Coaching and Developing Employees", "LinkedIn · Jun 2026"], ["Delegating Tasks", "LinkedIn · Jun 2026"], ["Inclusive Leadership", "LinkedIn · May 2026"], ["Managing High Performers", "LinkedIn · May 2026"], ["Making the Move from Individual Contributor to Manager", "LinkedIn · May 2026"], ["Skills for Your First 90 Days as a New Manager", "LinkedIn · May 2026"], ["Grammar Foundations", "LinkedIn · May 2026"], ["Your Top AI Questions Answered: AI Literacy for Everyone", "LinkedIn · May 2026"], ["Developing Your Emotional Intelligence", "LinkedIn · May 2026"], ["What Is Generative AI?", "LinkedIn · May 2026"], ["Microsoft Power BI Data Analyst Associate (PL-300) Cert Prep by Microsoft Press", "LinkedIn · May 2026"], ["Embracing Change with Mindfulness", "LinkedIn · May 2026"], ["How to Build Credibility as a Leader", "LinkedIn · May 2026"], ["Holding Yourself Accountable", "LinkedIn · May 2026"], ["Learn Prompt Engineering Course", "Codecademy · May 2026"], ["Copilot in Teams: AI-Powered Collaboration", "LinkedIn · Apr 2026"], ["Copilot in Outlook: Maximize Your Workday Efficiency (2025)", "LinkedIn · Apr 2026"], ["Uncertainty to Action: Starting Your AI Learning Journey", "LinkedIn · Apr 2026"], ["Nano Tips for Understanding AI's Impact to Business with Marco Andre", "LinkedIn · Apr 2026"], ["Leveraging the Power of Social Intelligence in the Age of AI", "LinkedIn · Apr 2026"], ["Cybersecurity Awareness: AI", "LinkedIn · Apr 2026"], ["Building Career Agility and Resilience in the Age of AI", "LinkedIn · Apr 2026"], ["Building an Adaptability Mindset in the Age of AI", "LinkedIn · Apr 2026"], ["Build Your AI Awareness Skills: GenAI Tips for Nontechnical Users", "LinkedIn · Apr 2026"], ["Artificial General Intelligence: The Technology, Impact, and Ethics", "LinkedIn · Apr 2026"], ["AI Productivity Hacks to Reimagine Your Workday and Career", "LinkedIn · Mar 2026"], ["Learning SnowflakeDB", "LinkedIn · Mar 2026"], ["Advanced Power BI: DAX Language, Formulas, and Calculations", "LinkedIn · Mar 2026"], ["Learning Microsoft Fabric: A Data Analytics and Engineering Preview", "LinkedIn · Mar 2026"], ["Managing a Customer Contact Center", "LinkedIn · Mar 2026"], ["How to Analyze Business Metrics with SQL Course", "Codecademy · Mar 2026"], ["Creating Flowcharts for Beginners", "LinkedIn · Mar 2026"], ["Root Cause Analysis: Getting to the Root of Business Problems", "LinkedIn · Feb 2026"], ["Data-Driven Decision-Making for the Real World", "LinkedIn · Feb 2026"], ["Data-Driven Decision-Making for Business Professionals", "LinkedIn · Feb 2026"], ["Communicating Across Cultures", "LinkedIn · Feb 2026"], ["Learning Brainstorming", "LinkedIn · Feb 2026"], ["Balanced Scorecard and Key Performance Indicators", "LinkedIn · Feb 2026"], ["Developing Business Acumen (2016)", "LinkedIn · Jan 2026"], ["Business Ethics", "LinkedIn · Jan 2026"], ["Critical Thinking and Problem Solving", "LinkedIn · Jan 2026"], ["Critical Thinking for Better Judgment and Decision-Making", "LinkedIn · Jan 2026"], ["Problem-Solving Techniques", "LinkedIn · Jan 2026"], ["Navigating Ambiguity", "LinkedIn · Jan 2026"], ["Generative AI & the Azure Bot AI Service Course", "Codecademy · Jan 2026"], ["Leading with Stories", "LinkedIn · Jan 2026"], ["Transformational Leadership", "LinkedIn · Jan 2026"], ["Facilitation Skills for Managers and Leaders", "LinkedIn · Dec 2025"], ["Business Analysis Foundations", "LinkedIn · Dec 2025"], ["Becoming a Thought Leader", "LinkedIn · Dec 2025"], ["Strategic Thinking", "LinkedIn · Dec 2025"], ["Executive Leadership", "LinkedIn · Dec 2025"], ["Assessing and Improving Strategic Plans", "LinkedIn · Nov 2025"], ["Using Questions to Foster Critical Thinking and Curiosity", "LinkedIn · Nov 2025"], ["Leading a Customer-Centric Culture", "LinkedIn · Nov 2025"], ["Developing Cross-Cultural Intelligence", "LinkedIn · Nov 2025"], ["Collaborative Leadership", "LinkedIn · Nov 2025"], ["Microsoft Azure DevOps Engineer Expert (AZ-400) Exam Tips", "LinkedIn · Jul 2025"], ["FinOps Essentials for Cloud Deployments", "LinkedIn · Jun 2025"], ["Microsoft Fabric Data Flows and Data Storage", "LinkedIn · Jun 2025"], ["DevOps Foundations (2016)", "LinkedIn · Mar 2025"], ["Power BI Dataflows Essential Training", "LinkedIn · Mar 2025"], ["Power BI Data Modeling with DAX", "LinkedIn · Feb 2025"], ["Azure DevOps for Beginners", "LinkedIn · Feb 2025"], ["Learning Data Governance", "LinkedIn · Feb 2025"], ["Scrum: The Basics", "LinkedIn · Feb 2025"], ["Agile Foundations", "LinkedIn · Feb 2025"], ["HubSpot Sales Hub Software", "HubSpot · Dec 2024 · expired Jan 2026"], ["Google Analytics", "Google"], ["Google Ads Certifications", "Google"], ["BI Dashboards with Power BI", "Codecademy"], ["SQL Certified", "Codecademy"], ["Storytelling & Fiction Crafting", "The Great Courses"], ["Certified Cognitive Behavioural Therapy (CBT) Practitioner", "Udemy · Apr 2020"], ["Foundations of Fiction - Writing Mastery", "Udemy"]].map(certLi).join('');
 
 /* live clock in Stratford's time zone */
 const tf=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'});
