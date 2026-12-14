@@ -3,7 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michael Kellett</title>
+<title>Michael Kellett · Business Intelligence Analyst</title>
+<meta name="description" content="Business intelligence analyst in Stratford, Ontario: Power BI, Microsoft Fabric and the automation behind them. Writer, artist and game maker.">
+<link rel="canonical" href="https://michaelkellett.com/">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="Michael Kellett · Business Intelligence Analyst">
+<meta property="og:description" content="Business intelligence analyst in Stratford, Ontario: Power BI, Microsoft Fabric and the automation behind them. Writer, artist and game maker.">
+<meta property="og:url" content="https://michaelkellett.com/">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Michael Kellett · Business Intelligence Analyst">
+<meta name="twitter:description" content="Business intelligence analyst in Stratford, Ontario: Power BI, Microsoft Fabric and the automation behind them. Writer, artist and game maker.">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+
 <meta name="claude:search" content="A modern personal portfolio and résumé in a bento grid of tiles, coloured in ochre and its complementary blue from a dusk landscape whose ridge line is a chart. Tiles cover the person, a live spreadsheet-to-report demo, headline numbers, tools, articles, videos, 3D work, what they're doing now and contact, followed by a compact résumé. Similar to a bento-box personal site or link-in-bio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -42,7 +62,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .t{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:28px;position:relative;overflow:hidden}
 .t h2{font-size:clamp(26px,3vw,34px)}
 .k{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.k::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--coral)}
+.k::before,.k>span::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--coral)}
+#resume>.k::before{display:none}
 .s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
 @media(max-width:980px){.s3,.s4{grid-column:span 6}.s5,.s7,.s8,.s6{grid-column:span 12}}
 @media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:1/-1!important}.t{padding:22px;border-radius:22px}}
@@ -198,7 +219,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
 </style>
  <section class="t s12" id="resume">
-  <div class="k">Résumé</div>
+  <div class="k" style="justify-content:space-between;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px">Résumé</span><a class="pill" style="color:var(--ink)" href="Michael-Kellett-Resume.pdf" download>Download PDF ↓</a></div>
   <div class="cv">
    <div id="jobs"></div>
    <div><h3 style="font-size:22px;margin:18px 0 14px">Education</h3><ul class="edu" id="edu"></ul><h3 style="font-size:22px;margin:22px 0 14px">Certification highlights</h3><ul class="edu" id="certs"></ul><details class="allc"><summary>View all 87 certifications</summary><ul id="allCerts"></ul></details></div>
