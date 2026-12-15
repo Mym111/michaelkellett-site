@@ -55,7 +55,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:520px){.clock span.where{display:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duotone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".082 .949"/><feFuncG type="table" tableValues=".2 .812"/><feFuncB type="table" tableValues=".361 .549"/></feComponentTransfer></filter></svg>
-<header class="bar"><div class="wrap"><span class="mark" aria-hidden="true">MK</span><span class="name">Michael Kellett</span><span class="clock"><i></i><span class="where">Stratford, ON ·</span><span id="clock">—</span></span></div></header>
+<header class="bar"><div class="wrap"><span class="mark" aria-hidden="true">MK</span><span class="name">Michael Kellett</span><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
 <style>
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-bottom:14px}
@@ -91,7 +91,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
   <div class="acts"><a class="pill solid" href="preview.html">Try my data demo →</a><a class="pill" href="#contact">Say hello</a></div>
  </section>
  <figure class="t s5 art" style="margin:0">
-  <svg id="paint" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ascending Ridge: a landscape whose sky follows the real time of day in Stratford, Ontario, and whose near ridge is a live line chart">
+  <svg id="paint" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ascending Ridge: a landscape whose sky follows the real time of day and weather where you are, and whose near ridge is a live line chart">
    <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#182c4a"/><stop id="sk1" offset=".62" stop-color="#cf8a3a"/><stop id="sk2" offset="1" stop-color="#e8b450"/></linearGradient>
     <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop id="lk0" offset="0" stop-color="#2f6aa3"/><stop offset="1" stop-color="#15335c"/></linearGradient>
@@ -345,7 +345,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce)draw(pts.length);else{let k=2;draw(k);const iv=setInterval(()=>{draw(++k);if(k>=pts.length)clearInterval(iv)},90)}
 
 /* ---------- Ascending Ridge: live sky + live ridge ---------- */
-const rad=Math.PI/180,LAT=43.37,LON=-80.98;
+const rad=Math.PI/180;let LAT=43.37,LON=-80.98,TZ='America/Toronto',CITY='Stratford';
+/* where the visitor is, roughly (city level, from Cloudflare; no pop-up, nothing stored). Falls back to Stratford. */
+const WHERE=(()=>{const ac=new AbortController();setTimeout(()=>ac.abort(),3000);
+ return fetch('/api/where',{signal:ac.signal}).then(r=>r.ok?r.json():null).then(w=>{
+  if(!w||typeof w.lat!=='number'||typeof w.lon!=='number'||Math.abs(w.lat)>90||Math.abs(w.lon)>180)return false;
+  let tz=null;try{if(w.tz){new Intl.DateTimeFormat(undefined,{timeZone:w.tz});tz=w.tz}}catch(e){}
+  LAT=w.lat;LON=w.lon;TZ=tz||Intl.DateTimeFormat().resolvedOptions().timeZone||TZ;CITY=typeof w.city==='string'&&w.city.trim()?w.city.trim().slice(0,40):'';return true;
+ }).catch(()=>false)})();
 function sunPos(t){const d=(t-Date.UTC(2000,0,1,12))/864e5;const g=rad*(357.529+0.98560028*d),q=280.459+0.98564736*d;
  const L=rad*(q+1.915*Math.sin(g)+0.02*Math.sin(2*g)),e=rad*(23.439-3.6e-7*d);
  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L));
@@ -378,7 +385,7 @@ function paintSky(t){
  sun.setAttribute('cx',Math.max(60,Math.min(580,320+(az-180)/70*180)).toFixed(1));
  $('#refl').setAttribute('opacity',Math.max(0,Math.min(.55,(alt+2)/8*.55)).toFixed(2));
  $('#line').classList.toggle('night',alt<-4);
- const hr=new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'});
+ const hr=new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',timeZone:TZ});
  const ph=alt<-12?'night':alt<-0.8?(az<180?'before dawn':'twilight'):alt<8?(az<180?'sunrise':'golden hour'):'daylight';
  $('#phase').textContent=`${ph} · ${hr}`;
 }
@@ -396,6 +403,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let offset=0,fast=null;
 const now=()=>Date.now()+offset;
 paintSky(now());
+WHERE.then(ok=>{if(ok&&!fast)paintSky(now())});
 if(!still){
  const line=$('#line'),len=line.getTotalLength?line.getTotalLength():1400;
  line.style.strokeDasharray=len;line.style.strokeDashoffset=len;line.getBoundingClientRect();
@@ -419,11 +427,11 @@ $('#day').addEventListener('click',()=>{
  fast=setInterval(()=>{const k=(Date.now()-start)/dur;if(k>=1){clearInterval(fast);fast=null;offset=0;paintSky(now());b.textContent='Watch a day ↻';return}
   offset=k*864e5;paintSky(now())},40);
 });
-/* Weather: a very light layer of Stratford's current weather over the painting (Open-Meteo, no key, nothing about the visitor is sent). */
+/* Weather: a very light layer of the current weather where the visitor is (or Stratford), from Open-Meteo, no key. */
 {
 const cv=$('#wx'),cx=cv.getContext('2d'),fig=cv.parentElement;
 const KIND=c=>c==null?'clear':c>=95?'storm':c>=85?'snow':c>=80?'rain':c>=71?'snow':c>=61?'rain':c>=51?'drizzle':c>=45?'fog':c>=3?'overcast':c>=2?'cloud':'clear';
-const WORD={clear:'',cloud:'Partly cloudy',overcast:'Cloudy',fog:'Foggy',drizzle:'Drizzle',rain:'Raining',snow:'Snowing',storm:'Thunderstorm'};
+const WORD={clear:'Clear',cloud:'Partly cloudy',overcast:'Cloudy',fog:'Foggy',drizzle:'Drizzly',rain:'Raining',snow:'Snowing',storm:'Thunderstorms'};
 let kind='clear',heavy=0,wind=0,parts=[],W=0,H=0,run=false,vis=true,last=0,flash=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function size(){const r=fig.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);seed()}
@@ -459,7 +467,7 @@ function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;i
 function start(k,code,temp){
  kind=k;heavy=[65,67,75,82,86,99].includes(code)?1:0;
  const word=WORD[k]||'';
- $('#wxCap').textContent=word?` · ${word}${temp!=null?', '+Math.round(temp)+'°C':''}`:'';
+ $('#wxCap').textContent=word?` · ${word}${CITY?' in '+CITY:''}${temp!=null?', '+Math.round(temp)+'°C':''}`:'';
  cv.classList.toggle('on',k!=='clear');
  size();
  if(k==='clear'){run=false;cx.clearRect(0,0,W,H);return}
@@ -471,10 +479,11 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
 const test=new URLSearchParams(location.search).get('weather');
 const CODES={clear:0,cloud:2,overcast:3,fog:45,drizzle:53,rain:63,snow:73,storm:95};
 async function load(){
+ await WHERE;
  if(test&&test in CODES){start(KIND(CODES[test]),CODES[test],null);return}
  try{
   const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
-  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.37&longitude=-80.98&current=weather_code,temperature_2m,wind_speed_10m,wind_direction_10m&timezone=America%2FToronto',{signal:ac.signal});
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT.toFixed(2)}&longitude=${LON.toFixed(2)}&current=weather_code,temperature_2m,wind_speed_10m,wind_direction_10m&timezone=auto`,{signal:ac.signal});
   if(!r.ok)return;const c=(await r.json()).current;if(!c||typeof c.weather_code!=='number')return;
   wind=(c.wind_speed_10m||0)*(Math.sin((c.wind_direction_10m||0)*Math.PI/180)>0?-1:1);
   start(KIND(c.weather_code),c.weather_code,typeof c.temperature_2m==='number'?c.temperature_2m:null);
