@@ -281,7 +281,7 @@ $('#jobs').innerHTML=[
  ['Feb 2025 – now','Business Intelligence Analyst','OTIP · Waterloo, Ontario','Power BI reports and semantic models, Microsoft Fabric engineering, and Power Platform automation for teams across the organisation.',1],
  ['2019 – now','Website Administrator, writer and artist','Mym\'s Well','Articles, art and video, plus running the site: content and social media strategy, SEO, ad campaigns, and coordinating a team of artists and contributors.',1],
  ['Aug 2013 – Oct 2024','IT Specialist and Data Analyst','Impres Pharma','Technical support, onboarding, hardware and systems, alongside data analysis and reporting.'],
- ['2004 – 2014','Earlier roles','','ESL teaching and conversation mentoring (First United Church, Conestoga College), crew supervisor roles, and mystery shopping.']
+ ['2004 – 2014','Earlier roles','','ESL teaching for children, conversation mentoring at Conestoga College, crew supervisor roles, and mystery shopping.']
 ].map(([w,h,o,p,n])=>`<div class="job"><span class="when${n?' now':''}">${esc(w)}</span><div><h3>${esc(h)}</h3>${o?`<div class="org">${esc(o)}</div>`:''}<p>${esc(p)}</p></div></div>`).join('');
 $('#edu').innerHTML=[['Wilfrid Laurier University','Psychology and Philosophy · 2006–2011'],['Conestoga College','Arts & Science, English and Psychology · 2004–2006']].map(([a,b])=>`<li><b>${esc(a)}</b><br><span class="mute">${esc(b)}</span></li>`).join('');
 const certLi=([a,b])=>`<li><b>${esc(a)}</b><br><span class="mute">${esc(b)}</span></li>`;
