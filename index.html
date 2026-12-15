@@ -62,7 +62,6 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #2ecc7111}}
 @media(max-width:520px){.clock span.where{display:none}}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duotone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".082 .949"/><feFuncG type="table" tableValues=".2 .812"/><feFuncB type="table" tableValues=".361 .549"/></feComponentTransfer></filter></svg>
 <header class="bar"><div class="wrap"><span class="mark" aria-hidden="true">MK</span><span class="name">Michael Kellett</span><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
 <style>
@@ -129,8 +128,6 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 <style>
 .me{padding:0;border:0;min-height:300px;background:var(--teal-d)}
 .me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.me .duo{filter:url(#duotone);transition:opacity .5s}
-.me:hover .duo,.me:focus-within .duo,.me.on .duo{opacity:0}
 .me figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:#0c1112cc;color:#f2f7f7;backdrop-filter:blur(6px);padding:8px 14px;border-radius:99px;font-size:14px;width:max-content;max-width:calc(100% - 28px)}
 .me figcaption b{font-family:"Young Serif",serif;font-style:normal;font-weight:400;font-size:17px;margin-right:4px}
 @media(max-width:600px){.me{aspect-ratio:1}}
@@ -149,8 +146,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .stat.coral{background:var(--coral);color:var(--dark);border:0}.stat.coral p,.stat.coral .k{color:#3d2608}.stat.coral .k::before,.stat.sun .k::before{background:var(--dark)}
 </style>
  <figure class="t s3 me" style="margin:0">
-  <img src="me.jpg" alt="Michael Kellett" class="col" width="800" height="800">
-  <img src="me.jpg" alt="" class="duo" width="800" height="800" aria-hidden="true">
+  <img src="me.jpg" alt="Michael Kellett" width="800" height="800">
   <figcaption><b>That's me.</b> Stratford, Ontario</figcaption>
  </figure>
  <a class="t s6 demo" href="preview.html">
@@ -523,7 +519,6 @@ async function load(){
 load();setInterval(()=>{if(!document.hidden&&!test)load()},15*60000);
 }
 /* tap the portrait for colour on touch screens */
-$('.me').addEventListener('click',e=>e.currentTarget.classList.toggle('on'));
 
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@michaelkellett.com');$('#copied').textContent='Copied ✓'}catch(e){$('#copied').textContent='Select & copy'}});
 $('#yr').textContent=new Date().getFullYear();
