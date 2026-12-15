@@ -116,6 +116,14 @@ pre,.scroll{overflow-x:auto}
 #map label span{font-weight:500;color:var(--mute);font-size:13px;display:block}
 select{width:100%;min-height:44px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--bar2);background:var(--bg);color:var(--ink)}
 .maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.clean{margin:22px 0 0;padding:20px 22px;border-radius:20px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--y)}
+.clean h3{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.clean ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.clean li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:15px}
+.clean li::before{content:"✓";font-weight:800;color:var(--ochre,#c8862a)}
+.clean .hdr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.clean .hdr label{font-weight:700;margin:0!important}
+.clean .hdr select{width:auto;max-width:100%;min-width:260px}
 </style>
 <section id="map">
  <div class="wrap">
@@ -123,6 +131,8 @@ select{width:100%;min-height:44px;padding:8px 10px;border-radius:14px;border:1.5
    <div><h2>Tell us what the columns mean</h2><p class="mute" id="mapInfo" style="margin:10px 0 0"></p></div>
    <div id="sheetBox" style="min-width:220px;display:none"><label for="sheet" style="font-weight:700">Sheet</label><select id="sheet"></select></div>
   </div>
+  <div class="clean" id="clean" hidden><h3>Here's what I cleaned</h3><p class="small mute" style="margin:0">The usual tidy-up an analyst does before trusting a spreadsheet.</p><ul id="cleanList"></ul>
+   <div class="hdr"><label for="hdrRow">Header row</label><select id="hdrRow"></select><span class="small mute">Picked automatically. Change it if I guessed wrong.</span></div></div>
   <div class="grid">
    <div><label for="m-amt">Value to measure<span>Sales, revenue, cost, hours…</span></label><select id="m-amt"></select></div>
    <div><label for="m-date">Date<span>For trends and seasonality</span></label><select id="m-date"></select></div>
@@ -260,6 +270,87 @@ function toDate(v,allowSerial){
 }
 const dateName=/date|time|day|month|period|posted|created|when/i;
 
+/* ---------- auto-clean (the usual ETL before mapping) ---------- */
+let aoa=null,aoaBase=0,cleanLabel='';
+const isTextCell=v=>typeof v==='string'&&toNum(v)==null&&!toDate(v,false);
+const nonBlank=r=>r.filter(v=>!blank(v));
+const TOTAL=/^(grand\s+)?(sub-?\s?)?totals?\b|^sum\b|^(grand\s+)?total:/i;
+const NOTE=/^(source|note|notes|generated|prepared|exported|printed|report|page \d)/i;
+function findHeader(a){
+ const lim=Math.min(a.length,30),width=Math.max(...a.slice(0,200).map(r=>nonBlank(r).length),1);
+ for(let i=0;i<lim;i++){
+  const nb=nonBlank(a[i]);if(nb.length<Math.max(2,Math.ceil(width*.5)))continue;
+  if(nb.filter(isTextCell).length<nb.length*.8)continue;
+  let j=i+1;while(j<a.length&&!nonBlank(a[j]).length)j++;
+  if(j<a.length&&nonBlank(a[j]).length>=Math.max(1,width*.4))return i;
+ }
+ return a.findIndex(r=>nonBlank(r).length)||0;
+}
+function cleanSheet(a,hOverride){
+ const log=[];let trimmed=0;
+ a=a.map(r=>(r||[]).map(v=>{if(typeof v!=='string')return v;const t=v.replace(/[ \s]+/g,' ').trim();if(t!==v&&t)trimmed++;return t===''?null:t}));
+ const h=hOverride!=null?hOverride:findHeader(a);
+ let head=(a[h]||[]).slice(),start=h+1,twoRow=false;
+ /* two-row header: a second all-text row under the header, with numbers starting after it */
+ const nxt=a[h+1]||[],nnb=nonBlank(nxt),after=a[h+2]||[];
+ if(hOverride==null&&nnb.length>=2&&nnb.every(isTextCell)&&nonBlank(after).some(v=>!isTextCell(v))&&head.some(blank)){
+  let carry=null;head=head.map(v=>blank(v)?carry:(carry=v));
+  const w=Math.max(head.length,nxt.length);head=Array.from({length:w},(_,k)=>[head[k],nxt[k]].filter(x=>!blank(x)).join(' ')||null);
+  start=h+2;twoRow=true;
+ }
+ const w=Math.max(head.length,...a.slice(start,start+500).map(r=>r.length));
+ let unnamed=0;const seen={};
+ const names=Array.from({length:w},(_,k)=>{let n=blank(head[k])?null:String(head[k]);if(!n){unnamed++;n='Column '+(k+1)}const b=n;let c=2;while(seen[n.toLowerCase()])n=`${b} (${c++})`;seen[n.toLowerCase()]=1;return n});
+ const headLow=names.map(n=>n.toLowerCase());
+ let blanks=0,totals=0,repeats=0,notes=0;const body=[];
+ for(let i=start;i<a.length;i++){
+  const r=a[i],nb=nonBlank(r);
+  if(!nb.length){blanks++;continue}
+  const first=nb.find(v=>typeof v==='string');
+  if(first&&TOTAL.test(first)){totals++;continue}
+  const same=r.filter((v,k)=>typeof v==='string'&&(v.toLowerCase()===headLow[k]||v.toLowerCase()===String(head[k]||'').toLowerCase())).length;
+  if(same>=Math.max(2,nonBlank(head).length*.6)){repeats++;continue}
+  if(w>=3&&nb.length===1&&typeof nb[0]==='string'&&(NOTE.test(nb[0])||nb[0].length>40)){notes++;continue}
+  body.push(r);
+ }
+ /* drop empty columns */
+ const keep=names.map((_,k)=>body.some(r=>!blank(r[k])));
+ const dropped=names.filter((n,k)=>!keep[k]);
+ /* types: numbers and dates stored as text */
+ const conv=[];
+ names.forEach((n,k)=>{if(!keep[k])return;
+  let filled=0,numTxt=0,dateTxt=0,num=0;
+  for(const r of body){const v=r[k];if(blank(v))continue;filled++;if(typeof v==='number')num++;if(typeof v==='string'){if(toNum(v)!=null)numTxt++;else if(toDate(v,false))dateTxt++}}
+  if(!filled)return;
+  if(numTxt&&(numTxt+num)/filled>=.8&&!(dateName.test(n)&&dateTxt)){let c=0,fancy=0;for(const r of body){const v=r[k];if(typeof v==='string'){const x=toNum(v);if(x!=null){if(/[$€£¥,()%]/.test(v))fancy++;r[k]=x;c++}}}conv.push(`Turned ${nf.format(c)} number${c===1?'':'s'} stored as text in <b>${esc(n)}</b> into real numbers${fancy?' (currency signs, commas and brackets for negatives handled)':''}.`)}
+  else if(dateTxt&&dateTxt/filled>=.8){let c=0;for(const r of body){const v=r[k];if(typeof v==='string'){const d=toDate(v,false);if(d){r[k]=d;c++}}}conv.push(`Read ${nf.format(c)} date${c===1?'':'s'} stored as text in <b>${esc(n)}</b> as real dates.`)}
+ });
+ const out=body.map(r=>{const o={};names.forEach((n,k)=>{if(keep[k])o[n]=r[k]===undefined?null:r[k]});return o});
+ const rowNo=i=>aoaBase+i+1;
+ if(h>0)log.push(`Found the column headings on <b>row ${rowNo(h)}</b> and skipped ${h} row${h===1?'':'s'} above it (titles, notes or blanks).`);
+ if(twoRow)log.push('Combined a two-row heading (with merged cells) into single column names.');
+ if(blanks)log.push(`Removed ${nf.format(blanks)} blank row${blanks===1?'':'s'}.`);
+ if(totals)log.push(`Removed ${nf.format(totals)} total or subtotal row${totals===1?'':'s'}, so nothing gets counted twice.`);
+ if(repeats)log.push(`Removed ${nf.format(repeats)} repeated heading row${repeats===1?'':'s'} (common when reports are pasted page by page).`);
+ if(notes)log.push(`Removed ${nf.format(notes)} note or footer row${notes===1?'':'s'}.`);
+ if(dropped.length)log.push(`Dropped ${dropped.length} empty column${dropped.length===1?'':'s'}${dropped.length<=3?': '+dropped.map(n=>'<b>'+esc(n)+'</b>').join(', '):''}.`);
+ if(unnamed-dropped.filter(n=>/^Column \d+$/.test(n)).length>0)log.push(`Gave ${unnamed-dropped.filter(n=>/^Column \d+$/.test(n)).length} unnamed column(s) a placeholder name.`);
+ log.push(...conv);
+ if(trimmed)log.push(`Trimmed stray spaces in ${nf.format(trimmed)} cell${trimmed===1?'':'s'}.`);
+ return {rows:out,log,h};
+}
+function showClean(res){
+ const box=$('#clean');box.hidden=false;
+ $('#cleanList').innerHTML=(res.log.length?res.log:['Nothing needed fixing: headings in the first row, no blank, total or repeated rows, and numbers and dates already stored properly.']).map(t=>`<li><span>${t}</span></li>`).join('');
+ const opts=[];for(let i=0;i<Math.min(aoa.length,30);i++){const nb=nonBlank(aoa[i]||[]);if(!nb.length)continue;const t=nb.slice(0,4).map(v=>v instanceof Date?v.toISOString().slice(0,10):String(v)).join(', ');opts.push(`<option value="${i}"${i===res.h?' selected':''}>Row ${aoaBase+i+1}: ${esc(t.length>60?t.slice(0,60)+'…':t)}</option>`)}
+ $('#hdrRow').innerHTML=opts.join('');
+}
+function runClean(hOverride){
+ const res=cleanSheet(aoa,hOverride);rows=res.rows;
+ if(!rows.length){status('No data rows found under that header row. Try another sheet or header row.',true);$('#clean').hidden=true;return}
+ startMapping(cleanLabel);showClean(res);
+}
+
 function profile(){
  const keys=new Set();rows.slice(0,500).forEach(r=>Object.keys(r).forEach(k=>keys.add(k)));
  cols=[...keys].filter(k=>!/^__EMPTY/.test(k)||rows.some(r=>!blank(r[k]))).map(name=>{
@@ -300,13 +391,15 @@ async function readFile(f){
  }catch(e){status('That file could not be read. Is it a valid Excel or CSV file?',true)}
 }
 function loadSheet(name,label){
- rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{defval:null,raw:true});
- if(!rows.length){status('That sheet looks empty. Try another sheet or file.',true);return}
- startMapping(label||name);
+ const ws=wb.Sheets[name];
+ aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true,blankrows:true});
+ aoaBase=ws['!ref']?XLSX.utils.decode_range(ws['!ref']).s.r:0;
+ if(!aoa.some(r=>nonBlank(r).length)){status('That sheet looks empty. Try another sheet or file.',true);return}
+ cleanLabel=label||name;runClean();
 }
 function startMapping(label){
  profile();
- if(!cols.some(c=>c.type==='number')){status('No numeric column found to measure. Is the header in the first row?',true);return}
+ if(!cols.some(c=>c.type==='number')){status('No numeric column found to measure. Check the header row below, or try another sheet.',true);$('#map').style.display='block';return}
  status(nf.format(rows.length)+' rows read from '+label+'.');
  const g=guess();
  const opts=(sel,allow)=>$(sel).innerHTML=(allow?'<option value="">None</option>':'')+cols.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
@@ -457,7 +550,8 @@ file.addEventListener('change',()=>{readFile(file.files[0]);file.value=''});
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
-$('#trySample').addEventListener('click',()=>{rows=sample();isSample=true;$('#sheetBox').style.display='none';startMapping('the sample file (a fictional coffee roaster\'s orders)')});
+$('#trySample').addEventListener('click',()=>{rows=sample();isSample=true;aoa=null;$('#clean').hidden=true;$('#sheetBox').style.display='none';startMapping('the sample file (a fictional coffee roaster\'s orders)')});
+$('#hdrRow').addEventListener('change',e=>runClean(+e.target.value));
 $('#sheet').addEventListener('change',e=>loadSheet(e.target.value));
 $('#go').addEventListener('click',build);
 $('#reset').addEventListener('click',()=>{rows=[];T=null;$('#map').style.display='none';$('#report').style.display='none';status('');window.scrollTo({top:0,behavior:'smooth'})});
