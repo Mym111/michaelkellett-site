@@ -2,11 +2,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--bar:light-dark(#1f4f8a,#7fa6dc);--bar2:light-dark(#bcc8d9,#34445c);--y:#e8b450;--blue:#1f4f8a;--blue-d:#15335c;--ochre:#c8862a;--err:light-dark(#b42318,#ff8a80);--ok:light-dark(#18794e,#6fd3a0)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.03em}
 h2{font-size:clamp(24px,3.4vw,34px)}
 a{color:inherit}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+.serif{font-family:"Young Serif",Georgia,serif;font-weight:400;font-style:normal}h1,h2,.n{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}h1 .serif,h2 .serif{color:var(--coral,#c8862a)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:32px}
 button,select,input,textarea{font:inherit;font-size:16px}
