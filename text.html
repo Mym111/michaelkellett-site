@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word and character counter · Michael Kellett</title>
+<meta name="description" content="Count words, characters, sentences, paragraphs and reading time as you type, and check your text against common length limits for posts, titles and descriptions. Free, and nothing leaves your browser.">
+<link rel="canonical" href="https://michaelkellett.com/text.html">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="Word and character counter · Michael Kellett">
+<meta property="og:description" content="Count words, characters and reading time, and check text against common length limits. Nothing leaves your browser.">
+<meta property="og:url" content="https://michaelkellett.com/text.html">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word and character counter · Michael Kellett">
+<meta name="twitter:description" content="Count words, characters and reading time, and check text against common length limits. Nothing leaves your browser.">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:14px;align-items:start}
+#txt{min-height:420px;font:17px/1.6 "Inter Tight",system-ui,sans-serif;padding:16px 18px;border-radius:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st{padding:14px 16px;border-radius:16px;background:var(--panel)}
+.st b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.st span{font-size:13px;color:var(--mute);font-weight:600}
+.st.big{grid-column:1/-1;background:var(--blue-d);color:#fff}
+.st.big span{color:#b7c9e6}
+.st.big b{font-size:44px}
+.lims{display:grid;gap:10px}
+.lim{display:grid;gap:4px;font-size:14px}
+.lim .top{display:flex;justify-content:space-between;gap:8px}
+.lim .bar{height:8px;border-radius:99px;background:var(--panel);overflow:hidden}
+.lim .bar i{display:block;height:100%;background:var(--bar);border-radius:99px}
+.lim.over .bar i{background:var(--err)}
+.lim.over .top b{color:var(--err)}
+.words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.words li{padding:4px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.words li i{font-style:normal;color:var(--mute);margin-left:4px}
+.side{display:grid;gap:14px}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}#txt{min-height:260px}}
+</style>
+</head>
+<body>
+<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/#contact" style="font-weight:600">Contact</a></nav></div></div>
+
+<header class="hero"><div class="wrap"><div class="tile" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+ <div>
+  <h1>Word <span class="serif">and</span> character counter.</h1>
+  <p class="lead" style="margin-bottom:0">Type or paste your text. Counts update as you go, along with reading time and how it fits common limits for posts, titles and descriptions.</p>
+ </div>
+ <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your text never leaves your computer.</b> It's counted in your browser and isn't uploaded, saved or sent anywhere.</span></div>
+</div></div></header>
+
+<main class="work"><div class="wrap"><div class="tgrid">
+ <section class="tile" aria-label="Your text">
+  <label class="lab" for="txt">Your text</label>
+  <textarea id="txt" placeholder="Start typing, or paste something in…"></textarea>
+  <div class="row" style="margin-top:12px">
+   <button class="btn ghost sm" type="button" data-c="up">UPPERCASE</button>
+   <button class="btn ghost sm" type="button" data-c="low">lowercase</button>
+   <button class="btn ghost sm" type="button" data-c="title">Title Case</button>
+   <button class="btn ghost sm" type="button" data-c="sent">Sentence case</button>
+   <button class="btn ghost sm" type="button" data-c="trim">Tidy spaces</button>
+   <span style="flex:1"></span>
+   <button class="btn ghost sm" type="button" id="copy">Copy</button>
+   <button class="btn ghost sm" type="button" id="clear">Clear</button>
+  </div>
+ </section>
+ <aside class="side">
+  <section class="tile" aria-label="Counts" style="padding:22px">
+   <div class="stats" aria-live="polite">
+    <div class="st big"><b id="w">0</b><span>Words</span></div>
+    <div class="st"><b id="c">0</b><span>Characters</span></div>
+    <div class="st"><b id="cn">0</b><span>Without spaces</span></div>
+    <div class="st"><b id="s">0</b><span>Sentences</span></div>
+    <div class="st"><b id="p">0</b><span>Paragraphs</span></div>
+    <div class="st"><b id="rt">0 sec</b><span>Reading time</span></div>
+    <div class="st"><b id="sp">0 sec</b><span>Speaking time</span></div>
+   </div>
+  </section>
+  <section class="tile" aria-label="Length limits" style="padding:22px">
+   <div class="k">Length limits</div>
+   <div class="lims" id="lims"></div>
+  </section>
+  <section class="tile" aria-label="Most used words" style="padding:22px">
+   <div class="k">Most used words</div>
+   <ul class="words" id="top"><li class="mute">Nothing yet</li></ul>
+  </section>
+ </aside>
+</div></div></main>
+
+<footer><div class="wrap">Built by Michael Kellett. Reading time assumes 238 words a minute and speaking time 150, which are typical adult averages. Limits marked "guide" are common recommendations, not hard rules. <a href="/tools.html">More free tools</a>.</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const {$,esc}=T;
+const LIMITS=[['X (Twitter) post',280],['SMS text message',160],['Page title for search (guide)',60],['Meta description (guide)',160],['LinkedIn headline',220],['Instagram caption',2200],['LinkedIn post',3000]];
+const STOP=new Set('a an and are as at be but by for from has have he her his i if in into is it its me my not of on or our she so that the their them then there they this to was we were what when which who will with you your i\'m it\'s don\'t can just do did been than too very about also more all would could should'.split(' '));
+const segW=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'word'}):null;
+const segG=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+const words=t=>segW?[...segW.segment(t)].filter(s=>s.isWordLike).map(s=>s.segment):(t.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu)||[]);
+const chars=t=>segG?[...segG.segment(t)].length:[...t].length;
+const nf=n=>n.toLocaleString();
+const dur=m=>{const s=Math.round(m*60);return s<60?s+' sec':s<3600?Math.floor(s/60)+' min'+(s%60?' '+(s%60)+' sec':''):Math.floor(s/3600)+' hr '+Math.round(s%3600/60)+' min'};
+function update(){
+ const t=$('#txt').value,w=words(t),c=chars(t);
+ $('#w').textContent=nf(w.length);$('#c').textContent=nf(c);$('#cn').textContent=nf(chars(t.replace(/\s+/g,'')));
+ $('#s').textContent=nf(t.trim()?(t.match(/[^.!?…]*[\p{L}\p{N}][^.!?…]*(?:[.!?…]+|$)/gu)||[]).length:0);
+ $('#p').textContent=nf(t.split(/\n\s*\n/).filter(x=>x.trim()).length);
+ $('#rt').textContent=dur(w.length/238);$('#sp').textContent=dur(w.length/150);
+ $('#lims').innerHTML=LIMITS.map(([n,l])=>`<div class="lim${c>l?' over':''}"><div class="top"><span>${esc(n)}</span><b>${nf(c)} / ${nf(l)}</b></div><div class="bar"><i style="width:${Math.min(100,c/l*100)}%"></i></div></div>`).join('');
+ const freq=new Map();for(const x of w){const k=x.toLowerCase().replace(/’/g,"'");if(k.length>1&&!STOP.has(k)&&!/^\d+$/.test(k))freq.set(k,(freq.get(k)||0)+1)}
+ const top=[...freq].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,10).filter(x=>x[1]>1||freq.size<=10);
+ $('#top').innerHTML=top.length?top.map(([k,n])=>`<li>${esc(k)}<i>${n}</i></li>`).join(''):'<li class="mute">Nothing yet</li>';
+}
+const set=v=>{const el=$('#txt');el.value=v;update();el.focus()};
+const CASE={
+ up:t=>t.toUpperCase(),low:t=>t.toLowerCase(),
+ title:t=>t.toLowerCase().replace(/(^|[\s\-("“‘\/])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),
+ sent:t=>t.toLowerCase().replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\bi\b/g,'I'),
+ trim:t=>t.replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim()
+};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>set(CASE[b.dataset.c]($('#txt').value)));
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#txt').value);$('#copy').textContent='Copied'}catch(e){$('#txt').select();document.execCommand('copy');$('#copy').textContent='Copied'}setTimeout(()=>$('#copy').textContent='Copy',1500)};
+$('#clear').onclick=()=>set('');
+$('#txt').addEventListener('input',update);
+update();
+}
+</script>
+</body>
+</html>
