@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSV, Excel and JSON converter · Michael Kellett</title>
-<meta name="description" content="Convert between CSV, Excel and JSON in any direction, free. Pick a sheet, preview the rows, download the result. Your file never leaves your browser.">
+<title>CSV, Excel, JSON and PDF converter · Michael Kellett</title>
+<meta name="description" content="Convert between CSV, Excel and JSON in any direction, or turn a spreadsheet into a clean PDF table, free. Pick a sheet, preview the rows, download the result. Your file never leaves your browser.">
 <link rel="canonical" href="https://michaelkellett.com/convert.html">
 <meta name="theme-color" content="#15335c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Kellett">
-<meta property="og:title" content="CSV, Excel and JSON converter · Michael Kellett">
+<meta property="og:title" content="CSV, Excel, JSON and PDF converter · Michael Kellett">
 <meta property="og:description" content="Convert between CSV, Excel and JSON in any direction, free. Your file never leaves your browser.">
 <meta property="og:url" content="https://michaelkellett.com/convert.html">
 <meta property="og:image" content="https://michaelkellett.com/og.jpg">
@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CSV, Excel and JSON converter · Michael Kellett">
+<meta name="twitter:title" content="CSV, Excel, JSON and PDF converter · Michael Kellett">
 <meta name="twitter:description" content="Convert between CSV, Excel and JSON in any direction, free. Your file never leaves your browser.">
 <meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +58,7 @@ button,select,input{font:inherit;font-size:16px}
 .fmts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .fmts span{padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px;background:var(--panel);border:1px solid var(--line)}
 .fmts span:nth-child(1){background:#1f4f8a;color:#fff;border-color:#1f4f8a}
+.fmts span:nth-child(7){background:#0d1320;color:#fff;border-color:#0d1320}
 .fmts span:nth-child(3){background:var(--y);color:#0d1320;border-color:var(--y)}
 .fmts i{font-style:normal;color:var(--mute);align-self:center}
 .drop{border:2px dashed var(--bar2);border-radius:22px;padding:44px 28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
@@ -74,12 +75,13 @@ button,select,input{font:inherit;font-size:16px}
 .file b{display:block;font-size:19px;overflow-wrap:anywhere}
 label.lab{display:block;font-weight:700;margin-bottom:8px}
 select{width:100%;min-height:44px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--panel);padding:5px;border-radius:16px;border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--panel);padding:5px;border-radius:16px;border:1px solid var(--line)}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;inset:0}
 .seg span{display:grid;place-items:center;min-height:42px;border-radius:12px;font-weight:700;cursor:pointer}
 .seg input:checked+span{background:var(--ink);color:var(--bg)}
 .seg input:disabled+span{opacity:.35;cursor:not-allowed}
+.pdfnote{margin:0;padding:12px 14px;background:var(--panel);border-radius:14px;border-left:4px solid var(--y);font-size:14px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--ochre)}
 .prev{overflow:hidden}
@@ -102,12 +104,12 @@ footer{padding:10px 0 34px;font-size:14px;color:var(--mute)}
 <header class="hero"><div class="wrap"><div class="tile">
  <div>
   <h1>Convert CSV, Excel <span class="serif">and</span> JSON.</h1>
-  <p class="lead">Any direction, in seconds. Pick a sheet, check the first rows, then download. Free, with no sign-up.</p>
+  <p class="lead">Any direction, in seconds, or turn a sheet into a tidy PDF. Pick a sheet, check the first rows, then download. Free, with no sign-up.</p>
   <div class="priv">
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
    <span><b>Your file never leaves your computer.</b> Everything is converted in your browser. Nothing is uploaded, stored or sent anywhere.</span>
   </div>
-  <div class="fmts" aria-hidden="true"><span>.xlsx</span><i>⇄</i><span>.csv</span><i>⇄</i><span>.json</span></div>
+  <div class="fmts" aria-hidden="true"><span>.xlsx</span><i>⇄</i><span>.csv</span><i>⇄</i><span>.json</span><i>→</i><span>.pdf</span></div>
  </div>
  <div>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a CSV, Excel or JSON file here, or press Enter to choose one">
@@ -130,10 +132,13 @@ footer{padding:10px 0 34px;font-size:14px;color:var(--mute)}
     <label><input type="radio" name="to" value="csv"><span>CSV</span></label>
     <label><input type="radio" name="to" value="xlsx"><span>Excel</span></label>
     <label><input type="radio" name="to" value="json"><span>JSON</span></label>
+    <label><input type="radio" name="to" value="pdf"><span>PDF</span></label>
    </div>
   </div>
+  <p class="pdfnote" id="pdfNote" hidden>PDF exports the data as a tidy, printable table with page numbers. It doesn't copy Excel's own cell colours, formatting or charts.</p>
   <label class="chk" id="prettyBox"><input type="checkbox" id="pretty" checked> Pretty-print JSON</label>
   <div><button class="btn go" id="dl" type="button" disabled>Download</button></div>
+  <a href="query.html" style="font-weight:700;color:inherit;text-decoration-color:var(--ochre);text-decoration-thickness:2px">Want to ask questions of this data? Query it with SQL →</a>
   <p class="mute" style="margin:0;font-size:14px">JSON comes out as an array of objects, one per row, keyed by the header row. JSON you drop in should be an array of objects too.</p>
  </section>
  <section class="tile prev" aria-label="Preview">
@@ -142,7 +147,7 @@ footer{padding:10px 0 34px;font-size:14px;color:var(--mute)}
  </section>
 </div></div></main>
 
-<footer><div class="wrap">Built by Michael Kellett. Files you add are processed only in this browser tab and are gone when you close it. Also try the <a href="preview.html">spreadsheet-to-report demo</a>.</div></footer>
+<footer><div class="wrap">Built by Michael Kellett. Files you add are processed only in this browser tab and are gone when you close it. Also try <a href="query.html">querying a file with SQL</a> and the <a href="preview.html">spreadsheet-to-report demo</a>.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -211,6 +216,7 @@ function update(){
  if(!wb)return;
  const t=to();
  $('#prettyBox').hidden=t!=='json';
+ $('#pdfNote').hidden=t!=='pdf';
  $('#dl').disabled=!t;
  $('#dl').textContent=t?`Download ${base}.${t}`:'Download';
  const aoa=XLSX.utils.sheet_to_json(ws(),{header:1,raw:false,defval:'',blankrows:false});
@@ -236,11 +242,48 @@ $('#dl').addEventListener('click',()=>{
  const t=to();if(!wb||!t)return;
  try{
   if(t==='csv')save(new Blob(['﻿'+toCSV()],{type:'text/csv;charset=utf-8'}),base+'.csv');
+  else if(t==='pdf'){makePDF();return}
   else if(t==='json')save(new Blob([JSON.stringify(toJSON(),null,$('#pretty').checked?2:0)],{type:'application/json'}),base+'.json');
   else{const b=XLSX.utils.book_new();XLSX.utils.book_append_sheet(b,ws(),wb.SheetNames[+$('#sheet').value||0].slice(0,31));XLSX.writeFile(b,base+'.xlsx',{compression:true})}
   status(`Downloaded ${base}.${t}.`);
  }catch(e){console.error(e);status('Sorry, that conversion failed: '+e.message,true)}
 });
+/* PDF: libraries load only when someone asks for a PDF */
+let pdfLibs=null;
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load the PDF library. Check your connection and try again.'));document.head.appendChild(s)});
+const getPDF=()=>pdfLibs??=(async()=>{await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js');await loadScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js');return window.jspdf.jsPDF})();
+async function makePDF(){
+ const btn=$('#dl');btn.disabled=true;status('Building your PDF…');
+ try{
+  const jsPDF=await getPDF();
+  const aoa=XLSX.utils.sheet_to_json(ws(),{header:1,raw:false,defval:'',blankrows:false});
+  if(!aoa.length)throw new Error('This sheet is empty.');
+  const cols=aoa.reduce((m,r)=>Math.max(m,r.length),0);
+  const head=[Array.from({length:cols},(_,i)=>String(aoa[0][i]??''))];
+  const body=aoa.slice(1).map(r=>Array.from({length:cols},(_,i)=>String(r[i]??'')));
+  const sheetName=wb.SheetNames[+$('#sheet').value||0];
+  const title=from==='xlsx'?sheetName:base;
+  const doc=new jsPDF({orientation:cols>6?'landscape':'portrait',unit:'pt',format:'letter'});
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=40;
+  const fs=cols<=6?9.5:cols<=10?8.5:cols<=14?7.5:6.5;
+  const subtitle=`${$('#fname').textContent}${from==='xlsx'&&wb.SheetNames.length>1?' · '+sheetName:''} · ${body.length.toLocaleString()} row${body.length===1?'':'s'}`;
+  doc.setTextColor(13,19,32);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(title,M,M+10,{maxWidth:W-2*M});
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(93,100,114);doc.text(subtitle,M,M+26,{maxWidth:W-2*M});
+  doc.setDrawColor(232,180,80);doc.setLineWidth(2);doc.line(M,M+34,M+60,M+34);
+  doc.autoTable({head,body,startY:M+46,margin:{top:M,right:M,bottom:M+10,left:M},theme:'grid',
+   styles:{font:'helvetica',fontSize:fs,cellPadding:4,textColor:[13,19,32],lineColor:[228,230,234],lineWidth:.5,overflow:'linebreak',valign:'top'},
+   headStyles:{fillColor:[21,51,92],textColor:255,fontStyle:'bold',lineColor:[21,51,92]},
+   alternateRowStyles:{fillColor:[246,246,244]},
+   showHead:'everyPage',horizontalPageBreak:cols>12,horizontalPageBreakRepeat:0,
+   didDrawPage:()=>{doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(93,100,114);
+    doc.text(title,M,H-22,{maxWidth:W/2});
+    doc.text(`Page ${doc.internal.getCurrentPageInfo().pageNumber} of {total}`,W-M,H-22,{align:'right'})}});
+  doc.putTotalPages('{total}');
+  doc.save(base+'.pdf');
+  status(`Downloaded ${base}.pdf.`);
+ }catch(e){console.error(e);status(e.message||'Sorry, the PDF could not be made.',true)}
+ btn.disabled=false;
+}
 $('#sheet').addEventListener('change',update);
 $('#pretty').addEventListener('change',update);
 for(const r of document.querySelectorAll('input[name=to]'))r.addEventListener('change',update);
