@@ -199,6 +199,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 <style>
 .mw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
 .mw h2{font-size:clamp(28px,3.2vw,38px)}
+.mwt{display:flex;align-items:center;gap:14px}
+.mwt img{width:64px;height:64px;flex:none;filter:drop-shadow(0 3px 6px #0003)}
 .mw .intro p{color:var(--mute);margin:12px 0 18px}
 .mw ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .mw li a{display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;padding:18px;border-radius:20px;background:var(--bg);border:1px solid var(--line);text-decoration:none;transition:border-color .15s}
@@ -208,7 +210,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:980px){.mw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.mw ol{grid-template-columns:minmax(0,1fr)}}
 </style>
- <section class="t s12 mw" aria-labelledby="mwH"><div class="intro"><div class="k">Writing · on Mym's Well</div><h2 id="mwH">Mym's <span class="serif">Well</span></h2><p>A tabletop RPG and storytelling blog I run.</p><a class="pill" href="https://mymswell.com/">Visit Mym's Well</a></div><ol id="mwPosts" aria-label="Latest posts on Mym's Well"></ol></section>
+ <section class="t s12 mw" aria-labelledby="mwH"><div class="intro"><div class="k">Writing · on Mym's Well</div><div class="mwt"><img src="mymswell-logo.webp" width="64" height="64" alt="Mym's Well logo"><h2 id="mwH">Mym's <span class="serif">Well</span></h2></div><p>A tabletop RPG and storytelling blog I run.</p><a class="pill" href="https://mymswell.com/">Visit Mym's Well</a></div><ol id="mwPosts" aria-label="Latest posts on Mym's Well"></ol></section>
 
 <style>
 .game{background:var(--teal-d);color:#eef3fb;border:0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:center}
