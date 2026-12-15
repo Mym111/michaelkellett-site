@@ -40,6 +40,8 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;font-size:16px;font-family:inherit;cursor:pointer}
 .pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.lift .bento>.t{opacity:0;translate:0 18px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .2s}
+.lift .bento>.t.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -98,12 +100,12 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
     <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
    </defs>
    <rect width="640" height="520" fill="url(#sky)"/>
-   <g id="stars"></g>
+   <g class="px" data-d="22"><g id="stars"></g></g>
    <g transform="translate(0,40)">
-    <circle id="sun" cx="452" cy="214" r="46" fill="#fbe6b0"/>
+    <g class="px" data-d="16"><circle id="sun" cx="452" cy="214" r="46" fill="#fbe6b0"/></g>
     <g stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="3 6"><path d="M0 120H640M0 180H640M0 240H640"/></g>
-    <path id="h1" d="M0 250 C70 210 120 225 180 200 S300 150 360 190 S470 230 540 195 S610 175 640 185V480H0Z" fill="#4b6f98"/>
-    <path id="h2" d="M0 290 C90 260 150 275 230 250 S370 240 440 262 S560 280 640 250V480H0Z" fill="#2c5583"/>
+    <g class="px" data-d="9"><path id="h1" d="M0 250 C70 210 120 225 180 200 S300 150 360 190 S470 230 540 195 S610 175 640 185V480H0Z" fill="#4b6f98"/></g>
+    <g class="px" data-d="4"><path id="h2" d="M0 290 C90 260 150 275 230 250 S370 240 440 262 S560 280 640 250V480H0Z" fill="#2c5583"/></g>
     <rect y="318" width="640" height="162" fill="url(#lake)"/>
     <g id="refl" fill="#fbe6b0"><rect x="410" y="334" width="84" height="3" rx="1.5"/><rect x="426" y="348" width="52" height="3" rx="1.5"/><rect x="438" y="362" width="30" height="3" rx="1.5"/></g>
         <path id="ridge" fill="#0f2542"/>
@@ -518,6 +520,27 @@ $('.me').addEventListener('click',e=>e.currentTarget.classList.toggle('on'));
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@michaelkellett.com');$('#copied').textContent='Copied ✓'}catch(e){$('#copied').textContent='Select & copy'}});
 $('#yr').textContent=new Date().getFullYear();
 }
+</script>
+<script>
+/* Subtle parallax: far layers of the painting drift slower as it scrolls away; tiles lift gently into view. */
+(()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const art=document.querySelector('.art'),L=[...document.querySelectorAll('#paint .px')];
+ if(art&&L.length){let on=false,q=0;
+  const go=()=>{q=0;const r=art.getBoundingClientRect(),f=Math.max(-1,Math.min(1,(innerHeight/2-r.top-r.height/2)/(innerHeight/2+r.height/2)));
+   for(const g of L)g.setAttribute('transform','translate(0,'+(f*g.dataset.d).toFixed(2)+')')};
+  const tick=()=>{if(on&&!q)q=requestAnimationFrame(go)};
+  new IntersectionObserver(e=>{on=e[0].isIntersecting;tick()}).observe(art);
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick)}
+ if(!('IntersectionObserver' in window))return;
+ const T=[...document.querySelectorAll('.bento>.t')],vh=innerHeight;
+ const below=T.filter(t=>t.getBoundingClientRect().top>vh*.92);
+ if(!below.length)return;
+ document.documentElement.classList.add('lift');
+ T.forEach(t=>{if(!below.includes(t))t.classList.add('in')});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ below.forEach(t=>io.observe(t));
+})();
 </script>
 </body>
 </html>
