@@ -160,7 +160,7 @@ $('#dl').onclick=()=>T.save(new Blob([$('#out').value+'\n'],{type:'application/j
 $('#clr').onclick=()=>{$('#in').value='';fileBase='formatted';run();$('#in').focus()};
 $('#open').onclick=()=>$('#file').click();
 $('#file').addEventListener('change',async()=>{const f=$('#file').files[0];if(!f)return;$('#in').value=await f.text();fileBase=f.name.replace(/\.[^.]+$/,'')+'-formatted';$('#file').value='';run()});
-$('#sample').onclick=()=>{$('#in').value='{\n  "name": "Starless",\n  "type": "game",\n  "tags": ["space", "match-3"],\n  "released": false,\n  "platforms": [\n    "PC",\n    "Mobile",\n  ]\n}';fileBase='example';run()};
+$('#sample').onclick=()=>{$('#in').value='{\n  "name": "Weekly report",\n  "type": "dashboard",\n  "tags": ["sales", "monthly"],\n  "published": false,\n  "tools": [\n    "Power BI",\n    "Excel",\n  ]\n}';fileBase='example';run()};
 ['dragover','drop'].forEach(ev=>$('#in').addEventListener(ev,async e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();if(ev==='drop'){const f=e.dataTransfer.files[0];if(f){$('#in').value=await f.text();fileBase=f.name.replace(/\.[^.]+$/,'')+'-formatted';run()}}}));
 run();
 }

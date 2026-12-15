@@ -222,6 +222,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
  <section class="t s12 mw" aria-labelledby="mwH"><div class="intro"><div class="k">Writing · on Mym's Well</div><div class="mwt"><img src="mymswell-logo.webp" width="64" height="64" alt="Mym's Well logo"><h2 id="mwH">Mym's <span class="serif">Well</span></h2></div><p>A tabletop RPG and storytelling blog I run.</p><a class="pill" href="https://mymswell.com/">Visit Mym's Well</a></div><ol id="mwPosts" aria-label="Latest posts on Mym's Well"></ol></section>
 
 <style>
+.game[hidden]{display:none!important}
 .game{background:var(--teal-d);color:#eef3fb;border:0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:center}
 .game .k{color:#b7c9e6}.game .k::before{background:var(--sun)}
 .game .frame{aspect-ratio:9/16;width:100%;max-height:600px;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 50px #0006}
@@ -232,7 +233,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .game p.tag{font-size:clamp(22px,2.4vw,30px);color:#f2d9a8;margin:16px 0 0;line-height:1.15}
 @media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.game .frame{max-width:340px;justify-self:center}}
 </style>
- <section class="t s12 game" id="game">
+ <!-- STARLESS tile: hidden until the game has voice actors. Remove "hidden" to bring it back. -->
+ <section class="t s12 game" id="game" hidden>
   <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/JZPuDGx6rkI" title="STARLESS official trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   <div>
    <div class="k">Featured · my game · coming soon</div>
