@@ -1,14 +1,13 @@
 /*
   Experimental extras for the home page:
-    1. a "SQL playground" link in the Free tools strip (the page itself is sql.html)
-    2. a "Stack" tile
-    3. a highlight tile for the AI roadmap article
+    1. a "Stack" tile
+    2. a highlight tile for the AI roadmap article
 
   To remove all of them, delete the one <script src="extras.js"> line near the end of index.html
-  (and delete sql.html if the playground should go too). To remove just one, set its flag below to false.
+  To remove just one, set its flag below to false.
 */
 (() => {
-  const SHOW = { sqlLink: true, stack: true, roadmap: true };
+  const SHOW = { stack: true, roadmap: true };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const main = document.querySelector('main.bento');
@@ -34,18 +33,12 @@
 @media(prefers-reduced-motion:reduce){.road{transition:none}}`;
   document.head.appendChild(css);
 
-  /* 1. SQL playground link in the Free tools strip */
-  if (SHOW.sqlLink) {
-    const links = document.querySelector('.tools .links');
-    if (links) links.insertAdjacentHTML('beforeend', '<a class="pill" href="sql.html">SQL playground</a>');
-  }
-
-  /* 2. Stack tile: only tools backed by Mike's work history and certifications */
+  /* 1. Stack tile: only tools backed by Mike's work history and certifications */
   if (SHOW.stack) {
     const items = [
       ['Power BI', 'Reports and semantic models at OTIP. PL-300 prep, Advanced DAX and Maven Analytics Power BI Desktop.'],
       ['Microsoft Fabric', 'Fabric engineering at OTIP. Courses on Fabric analytics, data flows and storage.'],
-      ['Snowflake', 'Learning SnowflakeDB (2026). Try Snowflake-style SQL in the playground.'],
+      ['Snowflake', 'Learning SnowflakeDB (2026).'],
       ['SQL', 'Day-to-day BI work at OTIP. Codecademy SQL and business metrics courses.'],
       ['Python', 'Codecademy Data and Programming Foundations for AI (2026).'],
       ['Copilot', 'Microsoft 365 Copilot, Copilot in Excel, Teams and Outlook, and prompt writing courses.']
@@ -54,7 +47,7 @@
       `<section class="t s7 stack" data-extra="stack"><div class="k">Stack</div><ul>${items.map(([h, t]) => `<li><b>${esc(h)}</b><span>${esc(t)}</span></li>`).join('')}</ul></section>`);
   }
 
-  /* 3. AI roadmap article highlight */
+  /* 2. AI roadmap article highlight */
   if (SHOW.roadmap) {
     anchor.insertAdjacentHTML('beforebegin',
       `<a class="t ${SHOW.stack ? 's5' : 's12'} road" data-extra="roadmap" href="https://mym111.com/2026/11/11/bi-analysts-ai-roadmap-2026-2027/">
