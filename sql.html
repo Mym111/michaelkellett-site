@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  SQL playground (experimental, self-contained).
+  To remove it: delete this file and remove the extras.js <script> line from index.html.
+-->
+<title>SQL playground · Michael Kellett</title>
+<meta name="description" content="Try Snowflake-style SQL on a sample sales database: window functions, QUALIFY and PIVOT. Runs in your browser with DuckDB; not a real Snowflake connection.">
+<link rel="canonical" href="https://michaelkellett.com/sql.html">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="SQL playground · Michael Kellett">
+<meta property="og:description" content="Snowflake-style SQL on a sample sales database, running in your browser.">
+<meta property="og:url" content="https://michaelkellett.com/sql.html">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--y:#e8b450;--blue-d:#15335c;--ochre:#c8862a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.03em}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:28px}
+button,select,textarea{font:inherit;font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.go{background:var(--y);border-color:var(--y);color:#0d1320}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,textarea:focus-visible,.q:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.mute{color:var(--mute)}
+.k{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.k::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--ochre)}
+.back{background:var(--blue-d)}
+.back .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
+.back a{font-weight:700;text-decoration:none;color:#eef3fb;padding:10px 0}
+.back a:hover{text-decoration:underline}
+.hero{padding:16px 0 0}
+.hero .tile{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.lead{font-size:18px;max-width:34em;margin:16px 0 0}
+.note{padding:14px 16px;background:var(--panel);border-radius:16px;border-left:4px solid var(--y);font-size:15px}
+.note b{display:block;margin-bottom:2px}
+main{padding:14px 0 30px}
+.grid{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:14px}
+.side{display:grid;gap:22px;align-content:start}
+.qs{display:grid;gap:8px}
+.q{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px}
+.q b{display:block;font-size:15px}.q span{font-size:13px;color:var(--mute)}
+.q[aria-pressed=true]{border-color:var(--ochre);background:light-dark(#fbf1dd,#2a2110)}
+.schema{font-size:14px}
+.schema details{border-top:1px solid var(--line);padding:6px 0}
+.schema summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.schema code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
+.ed{display:grid;gap:12px;align-content:start}
+textarea{width:100%;min-height:230px;resize:vertical;padding:16px;border-radius:16px;border:1px solid var(--line);background:#0d1320;color:#eef2f8;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:2}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#status{font-weight:600;font-size:14px}
+#status.err{color:light-dark(#b42318,#ff8a80);white-space:pre-wrap}
+.scroll{overflow:auto;max-height:460px;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--tile);font-weight:700;font-size:13px;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+footer{padding:4px 0 34px;font-size:14px;color:var(--mute)}
+footer a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickness:2px}
+@media(max-width:900px){.hero .tile,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tile{padding:22px;border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="back"><div class="wrap"><a href="index.html">← Michael Kellett</a><a href="index.html#contact" style="font-weight:600">Contact</a></div></div>
+
+<header class="hero"><div class="wrap"><div class="tile">
+ <div>
+  <div class="k">Experiment · SQL playground</div>
+  <h1>Snowflake-style SQL, <span class="serif">right here</span> in your browser.</h1>
+  <p class="lead">A small, fictional sales database to query: window functions, QUALIFY, PIVOT and running totals. Pick an example or write your own.</p>
+ </div>
+ <div class="note"><b>This isn't a real Snowflake connection.</b>The queries run on DuckDB inside your browser, which supports much of the same SQL (QUALIFY, PIVOT, window functions). Some Snowflake-only functions won't work here. Nothing is sent anywhere.</div>
+</div></div></header>
+
+<main><div class="wrap"><div class="grid">
+ <aside class="tile side" aria-label="Examples and tables">
+  <div><div class="k">Examples</div><div class="qs" id="qs"></div></div>
+  <div class="schema"><div class="k">Tables</div><div id="schema" class="mute">Loading…</div></div>
+ </aside>
+ <section class="tile ed" aria-label="Query editor and results">
+  <label for="sql" class="k" style="margin:0">Query · Ctrl/⌘ + Enter to run</label>
+  <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <div class="bar"><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn go" id="run" type="button" disabled>Run query</button><button class="btn ghost" id="csv" type="button" disabled>Download CSV</button></div><div id="status" role="status" aria-live="polite">Starting the database…</div></div>
+  <div id="out"></div>
+ </section>
+</div></div></main>
+
+<footer><div class="wrap">Built by Michael Kellett. The data is fictional and generated in your browser. Powered by <a href="https://duckdb.org/docs/api/wasm/overview">DuckDB-WASM</a>. Also try the <a href="convert.html">file converter</a> and the <a href="preview.html">spreadsheet-to-report demo</a>.</div></footer>
+
+<script type="module">
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VER='1.32.0';
+const MAX_ROWS=500;
+
+/* fictional sample data, generated deterministically */
+const SETUP=`
+CREATE TABLE products AS SELECT * FROM (VALUES
+ (1,'Espresso beans','Coffee',18.50),(2,'Decaf beans','Coffee',17.00),(3,'Cold brew kit','Coffee',42.00),
+ (4,'Green tea','Tea',9.50),(5,'Chai blend','Tea',11.00),(6,'Oat milk','Dairy-free',3.80),
+ (7,'Almond milk','Dairy-free',4.10),(8,'Ceramic mug','Merch',14.00),(9,'Tote bag','Merch',6.50),
+ (10,'Gift card','Merch',25.00),(11,'Pour-over set','Equipment',58.00),(12,'Grinder','Equipment',129.00)
+) t(product_id,product_name,category,unit_price);
+ALTER TABLE products ALTER unit_price TYPE DOUBLE;
+
+CREATE TABLE customers AS
+SELECT i AS customer_id,
+ (['Northwind','Blue Heron','Maple','Lakeside','Riverstone','Juniper','Copper Kettle','Harbour','Foxglove','Granite'])[1+(hash(i*7)%10)::INT]
+ || ' ' || (['Cafe','Books','& Co.','Gym','Dental','Studio','Market','Bakery','Hotel','Library'])[1+(hash(i*13)%10)::INT] AS customer_name,
+ (['East','West','North','South'])[1+(hash(i*3)%4)::INT] AS region,
+ (['Retail','Wholesale','Online'])[1+(hash(i*5)%3)::INT] AS segment
+FROM range(1,61) r(i);
+
+CREATE TABLE orders AS
+SELECT i AS order_id,
+ (DATE '2025-01-01' + ((hash(i*11)%699)::INT))::DATE AS order_date,
+ 1+(hash(i*17)%60)::INT AS customer_id,
+ 1+(hash(i*19)%12)::INT AS product_id,
+ 1+(hash(i*23)%24)::INT AS quantity
+FROM range(1,3001) r(i);
+
+ALTER TABLE orders ADD COLUMN revenue DOUBLE;
+UPDATE orders o SET revenue = ROUND(o.quantity * p.unit_price, 2) FROM products p WHERE p.product_id=o.product_id;
+`;
+
+const EX=[
+ ['Top product in each region','QUALIFY with ROW_NUMBER',
+`-- Most-ordered product in each region, by units
+SELECT c.region,
+       p.product_name,
+       SUM(o.quantity) AS units,
+       SUM(o.revenue)  AS revenue
+FROM orders o
+JOIN customers c USING (customer_id)
+JOIN products  p USING (product_id)
+GROUP BY c.region, p.product_name
+QUALIFY ROW_NUMBER() OVER (PARTITION BY c.region ORDER BY SUM(o.quantity) DESC) = 1
+ORDER BY units DESC;`],
+ ['Monthly revenue trend','Running total and month-on-month change',
+`-- Revenue by month, with a running total and change from the month before
+SELECT DATE_TRUNC('month', order_date)               AS month,
+       SUM(revenue)                                   AS revenue,
+       SUM(SUM(revenue)) OVER (ORDER BY month)        AS running_total,
+       ROUND(100 * (SUM(revenue) / LAG(SUM(revenue)) OVER (ORDER BY month) - 1), 1) AS pct_change
+FROM orders
+GROUP BY 1
+ORDER BY month;`],
+ ['Revenue by region and quarter','PIVOT',
+`-- Quarterly revenue, one column per region
+PIVOT (
+  SELECT c.region,
+         YEAR(o.order_date) || '-Q' || QUARTER(o.order_date) AS quarter,
+         o.revenue
+  FROM orders o JOIN customers c USING (customer_id)
+)
+ON region
+USING SUM(revenue)
+ORDER BY quarter;`],
+ ['Customer ranking','Share of total and quartiles',
+`-- Rank customers by revenue, with their share of the total and a quartile
+SELECT c.customer_name,
+       c.segment,
+       SUM(o.revenue)                                            AS revenue,
+       ROUND(100 * SUM(o.revenue) / SUM(SUM(o.revenue)) OVER (), 2) AS pct_of_total,
+       NTILE(4) OVER (ORDER BY SUM(o.revenue) DESC)               AS quartile
+FROM orders o JOIN customers c USING (customer_id)
+GROUP BY c.customer_name, c.segment
+ORDER BY revenue DESC
+LIMIT 20;`],
+ ['Category mix by segment','Conditional aggregation',
+`-- How each customer segment splits its spend across categories
+SELECT c.segment,
+       ROUND(100 * SUM(o.revenue) FILTER (WHERE p.category = 'Coffee')     / SUM(o.revenue), 1) AS coffee_pct,
+       ROUND(100 * SUM(o.revenue) FILTER (WHERE p.category = 'Tea')        / SUM(o.revenue), 1) AS tea_pct,
+       ROUND(100 * SUM(o.revenue) FILTER (WHERE p.category = 'Equipment')  / SUM(o.revenue), 1) AS equipment_pct,
+       ROUND(100 * SUM(o.revenue) FILTER (WHERE p.category IN ('Merch','Dairy-free')) / SUM(o.revenue), 1) AS other_pct
+FROM orders o
+JOIN customers c USING (customer_id)
+JOIN products  p USING (product_id)
+GROUP BY c.segment
+ORDER BY c.segment;`],
+ ['Browse the orders','Plain SELECT',
+`SELECT *
+FROM orders
+ORDER BY order_date DESC
+LIMIT 50;`]
+];
+
+const qs=$('#qs');
+qs.innerHTML=EX.map(([t,d],i)=>`<button type="button" class="q" data-i="${i}" aria-pressed="false"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
+const pick=i=>{$('#sql').value=EX[i][2];for(const b of qs.children)b.setAttribute('aria-pressed',String(+b.dataset.i===i))};
+qs.addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;pick(+b.dataset.i);if(conn)run()});
+pick(0);
+
+const status=(m,err)=>{const s=$('#status');s.textContent=m;s.className=err?'err':''};
+let conn=null,last=null;
+
+function show(table){
+ const fields=table.schema.fields,cols=fields.map(f=>f.name);
+ const kind=Object.fromEntries(fields.map(f=>{const t=String(f.type);return[f.name,/^Date/.test(t)?'date':/^Timestamp/.test(t)?'ts':/^Decimal/.test(t)?'dec':'']}));
+ const scale=Object.fromEntries(fields.map(f=>[f.name,f.type.scale||0]));
+ const conv=(c,v)=>{
+  if(v===null||v===undefined)return null;
+  const k=kind[c];
+  if(k==='date'||k==='ts'){const d=new Date(typeof v==='bigint'?Number(v):Number(v));return k==='date'||d.getUTCHours()+d.getUTCMinutes()+d.getUTCSeconds()===0?d.toISOString().slice(0,10):d.toISOString().slice(0,19).replace('T',' ')}
+  if(k==='dec'){const s=scale[c];let n;try{n=Number(typeof v==='bigint'?v:BigInt(String(v)))}catch{n=Number(v)}return n/10**s}
+  return v;
+ };
+ const rows=table.toArray().map(r=>{const o=r.toJSON();for(const c of cols)o[c]=conv(c,o[c]);return o});
+ last={cols,rows};
+ const fmt=(v,c)=>{
+  if(v===null||v===undefined)return['',false];
+  const id=/(^|_)id$/i.test(c);
+  if(typeof v==='bigint')return[id?String(v):v.toLocaleString(),true];
+  if(typeof v==='number')return[id?String(v):Number.isInteger(v)?v.toLocaleString():v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),true];
+  return[String(v),false];
+ };
+ const shown=rows.slice(0,MAX_ROWS);
+ $('#out').innerHTML=rows.length?`<div class="scroll"><table><thead><tr>${cols.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${shown.map(r=>`<tr>${cols.map(c=>{const[t,n]=fmt(r[c],c);return`<td${n?' class="n"':''}>${esc(t)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="mute">The query ran but returned no rows.</p>';
+ $('#csv').disabled=!rows.length;
+ return rows.length;
+}
+
+async function run(){
+ const sql=$('#sql').value.trim();if(!sql||!conn)return;
+ $('#run').disabled=true;status('Running…');
+ const t0=performance.now();
+ try{
+  const res=await conn.query(sql);
+  const n=show(res);
+  status(`${n.toLocaleString()} row${n===1?'':'s'}${n>MAX_ROWS?` (first ${MAX_ROWS} shown)`:''} · ${Math.round(performance.now()-t0)} ms`);
+ }catch(e){status(String(e.message||e).replace(/^Error:\s*/,''),true);$('#out').innerHTML='';$('#csv').disabled=true;last=null}
+ $('#run').disabled=false;
+}
+$('#run').addEventListener('click',run);
+$('#sql').addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}
+});
+$('#csv').addEventListener('click',()=>{
+ if(!last)return;
+ const q=v=>{if(v===null||v===undefined)return'';const s=v instanceof Date?v.toISOString().slice(0,10):String(v);return/[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
+ const csv='﻿'+[last.cols.map(q).join(','),...last.rows.map(r=>last.cols.map(c=>q(r[c])).join(','))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='query-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+async function schema(){
+ const r=(await conn.query(`SELECT table_name, column_name, data_type FROM information_schema.columns WHERE table_schema='main' ORDER BY table_name, ordinal_position`)).toArray().map(x=>x.toJSON());
+ const n=Object.fromEntries((await conn.query(`SELECT 'orders' t, COUNT(*)::INT n FROM orders UNION ALL SELECT 'customers', COUNT(*)::INT FROM customers UNION ALL SELECT 'products', COUNT(*)::INT FROM products`)).toArray().map(x=>[x.t,x.n]));
+ const by={};for(const x of r)(by[x.table_name]??=[]).push(x);
+ $('#schema').className='';
+ $('#schema').innerHTML=['orders','customers','products'].map(t=>`<details${t==='orders'?' open':''}><summary>${t} <span class="mute" style="font-weight:500;margin-left:6px">${(n[t]??0).toLocaleString()} rows</span></summary>${by[t].map(c=>`<div>${esc(c.column_name)} <code>${esc(c.data_type.toLowerCase())}</code></div>`).join('')}</details>`).join('');
+}
+
+try{
+ const duckdb=await import(`https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${VER}/+esm`);
+ const bundle=await duckdb.selectBundle(duckdb.getJsDelivrBundles());
+ const workerUrl=URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker}");`],{type:'text/javascript'}));
+ const db=new duckdb.AsyncDuckDB(new duckdb.VoidLogger(),new Worker(workerUrl));
+ await db.instantiate(bundle.mainModule,bundle.pthreadWorker);
+ URL.revokeObjectURL(workerUrl);
+ conn=await db.connect();
+ await conn.query(SETUP);
+ await schema();
+ $('#run').disabled=false;
+ status('Ready. Pick an example or write your own query.');
+ run();
+}catch(e){console.error(e);status('The database could not start in this browser. Try a recent Chrome, Edge, Firefox or Safari.',true)}
+</script>
+</body>
+</html>

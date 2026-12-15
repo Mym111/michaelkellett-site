@@ -225,6 +225,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .allc ul{margin:16px 0 0;padding:0;max-height:420px;overflow:auto;border-top:1px solid var(--line)}
 .allc li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 @media(max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
  <section class="t s12" id="resume">
   <div class="k" style="justify-content:space-between;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px">Résumé</span><a class="pill" style="color:var(--ink)" href="Michael-Kellett-Resume.pdf" download>Download PDF ↓</a></div>
@@ -385,5 +386,7 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 $('#yr').textContent=new Date().getFullYear();
 }
 </script>
+<!-- Experimental extras (SQL playground link, Stack tile, AI roadmap tile). Delete this one line to remove them all. -->
+<script src="extras.js" defer></script>
 </body>
 </html>
