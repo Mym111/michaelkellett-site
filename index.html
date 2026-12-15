@@ -242,8 +242,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  <section class="t s12 contact" id="contact">
   <div><div class="k">Contact</div><h2>Got data, words <span class="serif">or</span> pictures that need work?</h2></div>
   <div class="cl">
-   <button type="button" id="copy"><span><small>Email · tap to copy</small><br><span class="em">mttellek@gmail.com</span></span><span id="copied">⧉</span></button>
-   <a href="mailto:mttellek@gmail.com"><span><small>Or open your mail app</small><br>Write to me</span><span>→</span></a>
+   <button type="button" id="copy"><span><small>Email · tap to copy</small><br><span class="em">hello@michaelkellett.com</span></span><span id="copied">⧉</span></button>
+   <a href="mailto:hello@michaelkellett.com"><span><small>Or open your mail app</small><br>Write to me</span><span>→</span></a>
    <a id="li" href="https://www.linkedin.com/in/michael-kellett-965a5121/"><span><small>LinkedIn</small><br>Michael Kellett</span><span>↗</span></a>
   </div>
  </section>
@@ -373,7 +373,7 @@ $('#day').addEventListener('click',()=>{
 /* tap the portrait for colour on touch screens */
 $('.me').addEventListener('click',e=>e.currentTarget.classList.toggle('on'));
 
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('mttellek@gmail.com');$('#copied').textContent='Copied ✓'}catch(e){$('#copied').textContent='Select & copy'}});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@michaelkellett.com');$('#copied').textContent='Copied ✓'}catch(e){$('#copied').textContent='Select & copy'}});
 $('#yr').textContent=new Date().getFullYear();
 }
 </script>
