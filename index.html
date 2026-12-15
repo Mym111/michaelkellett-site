@@ -55,14 +55,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
 
 <style>
 header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
-.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--teal);color:var(--sun);font-weight:800;font-size:17px;flex:none}
+.mark{display:block;width:40px;height:40px;border-radius:11px;background:var(--teal);color:var(--teal);padding:3px;flex:none}
+.mark .mm,.mark .mk{stroke-dasharray:80;stroke-dashoffset:80;animation:ink 1.1s .2s cubic-bezier(.6,0,.2,1) forwards}.mark .mk{animation-delay:.9s}
+.mark .md{opacity:0;animation:pop .35s 1.15s forwards}
+@keyframes ink{to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}.mark .md{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.mark .mm,.mark .mk{stroke-dashoffset:0}.mark .md{opacity:1}}
 .bar .name{font-weight:800;margin-right:auto}
 .clock{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .clock i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px #2ecc7133;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #2ecc7111}}
 @media(max-width:520px){.clock span.where{display:none}}
 </style>
-<header class="bar"><div class="wrap"><span class="mark" aria-hidden="true">MK</span><span class="name">Michael Kellett</span><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
+<header class="bar"><div class="wrap"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%"><polyline class="mm" points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mk" d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="md" cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></span><span class="name">Michael Kellett</span><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
 <style>
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-bottom:14px}
@@ -82,9 +86,9 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .art{padding:0;background:var(--teal-d);border:0;min-height:340px;display:flex}
 .art svg{width:100%;height:100%;display:block}
-.art .cap{position:absolute;left:16px;bottom:16px;background:#0c1112cc;color:#f2f7f7;backdrop-filter:blur(6px);padding:8px 14px;border-radius:99px;font-size:13px}
-.art .cap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 6px 6px 14px!important;max-width:calc(100% - 32px)}
-.dayb{margin-left:6px;background:#ffffff1f;border:0;color:#fff;font:600 13px "Hanken Grotesk",sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer;min-height:32px}
+.art .cap{position:absolute;left:16px;bottom:16px;background:#0c1112d9;color:#f2f7f7;backdrop-filter:blur(6px);border-radius:18px;font-size:13px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:2px;padding:9px 9px 10px 16px;max-width:calc(100% - 32px);box-sizing:border-box}
+.art .cap .cm{grid-column:1/-1;color:#c9d3e3;line-height:1.35}
+.dayb{margin:0;white-space:nowrap;background:#ffffff1f;border:0;color:#fff;font:600 13px "Hanken Grotesk",sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer;min-height:32px}
 .dayb:hover{background:#ffffff33}
 #line.night{filter:url(#glow)}
 #stars circle{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.35}}
@@ -122,7 +126,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
    </g>
   </svg>
   <canvas class="wx" id="wx" aria-hidden="true"></canvas>
-  <figcaption class="cap"><b>Ascending Ridge</b> · <span id="phase">live</span><span id="wxCap"></span><button type="button" id="day" class="dayb">Watch a day ↻</button></figcaption>
+  <figcaption class="cap"><b>Ascending Ridge</b><button type="button" id="day" class="dayb">Watch a day ↻</button><span class="cm"><span id="phase">live</span><span id="wxCap"></span></span></figcaption>
  </figure>
 
 <style>
@@ -416,7 +420,7 @@ function paintSky(t){
  $('#line').classList.toggle('night',alt<-4);
  const hr=new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',timeZone:TZ});
  const ph=alt<-12?'night':alt<-0.8?(az<180?'before dawn':'twilight'):alt<8?(az<180?'sunrise':'golden hour'):'daylight';
- $('#phase').textContent=`${ph} · ${hr}`;
+ $('#phase').textContent=`${ph}\u00a0· ${hr}`;
 }
 /* the ridge is a small live series that keeps climbing */
 let R=[360,338,346,312,322,288,300,262,274,236,246,222];
@@ -437,6 +441,7 @@ if(!still){
  const line=$('#line'),len=line.getTotalLength?line.getTotalLength():1400;
  line.style.strokeDasharray=len;line.style.strokeDashoffset=len;line.getBoundingClientRect();
  line.style.transition='stroke-dashoffset 1.8s ease-out';line.style.strokeDashoffset=0;
+ const dots=$('#dots');dots.style.opacity=0;setTimeout(()=>{dots.style.transition='opacity .7s';dots.style.opacity=1},1400);
  setTimeout(()=>{line.style.strokeDasharray='';line.style.transition=''},1900);
  let rs=11;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
  setInterval(()=>{ /* new data point arrives: series shifts left and re-levels so the ridge stays in frame */
@@ -496,7 +501,7 @@ function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;i
 function start(k,code,temp){
  kind=k;heavy=[65,67,75,82,86,99].includes(code)?1:0;
  const word=WORD[k]||'';
- $('#wxCap').textContent=word?` · ${word}${CITY?' in '+CITY:''}${temp!=null?', '+Math.round(temp)+'°C':''}`:'';
+ $('#wxCap').textContent=word?`\u00a0· ${word}${CITY?' in '+CITY:''}${temp!=null?', '+Math.round(temp)+'°C':''}`:'';
  cv.classList.toggle('on',k!=='clear');
  size();
  if(k==='clear'){run=false;cx.clearRect(0,0,W,H);return}
