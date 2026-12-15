@@ -151,13 +151,22 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
  </a>
  <div class="t s3 stat sun"><div class="k">Certifications</div><div class="n">87</div><p>Power BI, Fabric, SQL, AI, leadership, writing and psychology. I like learning things properly.</p></div>
 <style>
-.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:20px 28px}
-.tools .k{margin:0 0 6px}
-.tools h2{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em}
-.tools .links{display:flex;flex-wrap:wrap;gap:10px}
-.tools .pill.solid{background:var(--sun);border-color:var(--sun);color:var(--dark)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1.1fr));gap:14px;align-items:stretch;padding:22px}
+.tools .intro{padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.tools .k{margin:0 0 8px}
+.tools h2{font-size:clamp(22px,2.3vw,28px);letter-spacing:-.02em}
+.tools .ft{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;background:var(--bg);border:1px solid var(--line);text-decoration:none;transition:border-color .15s}
+.tools .ft:hover{border-color:var(--coral)}
+.tools .ft b{font-size:18px;letter-spacing:-.01em}
+.tools .ft span{font-size:14px;color:var(--mute)}
+.tools .ft i{font-style:normal;font-weight:700;margin-top:auto;padding-top:6px}
+.tools .ft.y{background:var(--sun);border-color:var(--sun);color:var(--dark)}
+.tools .ft.y span{color:#3a3320}
+.tools .all{font-weight:700;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+@media(max-width:980px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools .intro{grid-column:1/-1}}
+@media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr)}}
 </style>
- <div class="t s12 tools"><div><div class="k">Free tools · nothing leaves your browser</div><h2>Convert, query <span class="serif">and</span> report on your spreadsheets.</h2></div><div class="links"><a class="pill solid" href="convert.html">Open the converter →</a><a class="pill" href="query.html">Query a file with SQL</a><a class="pill" href="preview.html">Spreadsheet-to-report demo</a></div></div>
+ <div class="t s12 tools"><div class="intro"><div><div class="k">Free tools · nothing leaves your browser</div><h2>Useful tools, <span class="serif">free.</span></h2></div><a class="all" href="tools.html">See all free tools →</a></div><a class="ft y" href="preview.html"><b>Spreadsheet to report</b><span>Drop in a sheet, get a one-page report with charts.</span><i>Try it →</i></a><a class="ft" href="query.html"><b>Query a file with SQL</b><span>Ask questions of your own spreadsheets.</span><i>Open →</i></a><a class="ft" href="convert.html"><b>CSV, Excel, JSON and PDF</b><span>Convert a spreadsheet in any direction.</span><i>Open →</i></a></div>
  <div class="t s3 stat coral"><div class="k">Before BI</div><div class="n">11 yrs</div><p>IT specialist and data analyst at Impres Pharma.</p></div>
 
 <style>
@@ -187,6 +196,19 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 </style>
  <div class="t s7 wr"><div class="k">Writing · on Mym111</div><ol id="arts"></ol><a class="pill" style="margin-top:18px" href="https://mym111.com/blog/">All articles</a></div>
  <div class="t s5"><div class="k">Video & 3D</div><div class="vids" id="vids"></div><a class="pill" style="margin-top:16px" href="https://www.youtube.com/channel/UC7XkWT21eS0eCG8sJqH46zw">YouTube channel</a></div>
+<style>
+.mw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.mw h2{font-size:clamp(28px,3.2vw,38px)}
+.mw .intro p{color:var(--mute);margin:12px 0 18px}
+.mw ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mw li a{display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;padding:18px;border-radius:20px;background:var(--bg);border:1px solid var(--line);text-decoration:none;transition:border-color .15s}
+.mw li a:hover{border-color:var(--coral)}
+.mw li h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.mw li .tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+@media(max-width:980px){.mw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mw ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+ <section class="t s12 mw" aria-labelledby="mwH"><div class="intro"><div class="k">Writing · on Mym's Well</div><h2 id="mwH">Mym's <span class="serif">Well</span></h2><p>A tabletop RPG and storytelling blog I run.</p><a class="pill" href="https://mymswell.com/">Visit Mym's Well</a></div><ol id="mwPosts" aria-label="Latest posts on Mym's Well"></ol></section>
 
 <style>
 .game{background:var(--teal-d);color:#eef3fb;border:0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:center}
@@ -275,6 +297,19 @@ $('#arts').innerHTML=[
  ['Video Games That Actually Teach You to Code','Games · Jul 2026','https://mym111.com/2026/07/19/video-games-that-actually-teach-you-to-code/'],
  ['Homer Watson: Canada\'s First Landscape Artist','Art history · Jul 2025','https://mym111.com/2025/07/03/homer-watson-canadas-first-landscape-artist/']
 ].map(([h,t,u])=>`<li><a href="${esc(u)}"><div><h3>${esc(h)}</h3><div class="tag">${esc(t)}</div></div><span class="arr" aria-hidden="true">↗</span></a></li>`).join('');
+
+{/* Mym's Well: 3 latest posts from its WordPress feed, with a fixed list if that can't load */
+const mwFallback=[['Daggerheart: Hope & Fear','2026-07-05','https://mymswell.com/'],['Daggerheart Ancestries Examples','2026-02-10','https://mymswell.com/'],['10 Popular Tabletop RPGs','2026-02-01','https://mymswell.com/']];
+const mwText=h=>{const d=new DOMParser().parseFromString(h,'text/html');return d.documentElement.textContent.trim()};
+const mwDate=d=>new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+const mwShow=list=>{$('#mwPosts').innerHTML=list.map(([h,d,u])=>`<li><a href="${esc(u)}"><h3>${esc(h)}</h3><span class="tag"><span>${esc(mwDate(d))}</span><span aria-hidden="true">↗</span></span></a></li>`).join('')};
+mwShow(mwFallback);
+const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
+fetch('https://mymswell.com/wp-json/wp/v2/posts?per_page=3&_fields=title,link,date',{signal:ac.signal}).then(r=>r.ok?r.json():Promise.reject()).then(posts=>{
+ const list=posts.filter(p=>p&&p.link&&/^https:\/\/(www\.)?mymswell\.com\//.test(p.link)&&p.title).map(p=>[mwText(p.title.rendered||''),String(p.date||''),p.link]).filter(p=>p[0]&&/^\d{4}-\d\d-\d\d/.test(p[1]));
+ if(list.length)mwShow(list.slice(0,3));
+}).catch(()=>{});
+}
 
 $('#vids').innerHTML=[['qoNc28gbaIE','3D modelling'],['OOMWKbtgpSg','Video'],['zPsZVyLmkY0','Video'],['KooeWBho3PI','Video']].map(([id,t])=>`<a class="vid" href="https://www.youtube.com/watch?v=${esc(id)}" aria-label="Watch: ${esc(t)}"><img loading="lazy" alt="" src="https://img.youtube.com/vi/${esc(id)}/hqdefault.jpg" onerror="this.remove()"><span>${esc(t)}</span></a>`).join('');
 

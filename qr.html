@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code generator · Michael Kellett</title>
+<meta name="description" content="Make a QR code for a link, text, Wi-Fi network, email or phone number, free. Pick your colours and download a PNG or SVG. Nothing you type leaves your browser.">
+<link rel="canonical" href="https://michaelkellett.com/qr.html">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="QR code generator · Michael Kellett">
+<meta property="og:description" content="Make a QR code for a link, text, Wi-Fi, email or phone number. Download PNG or SVG. Nothing leaves your browser.">
+<meta property="og:url" content="https://michaelkellett.com/qr.html">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR code generator · Michael Kellett">
+<meta name="twitter:description" content="Make a QR code for a link, text, Wi-Fi, email or phone number. Download PNG or SVG. Nothing leaves your browser.">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+.qrgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:14px;align-items:start}
+.preview{display:grid;gap:16px;justify-items:center;position:sticky;top:14px}
+.qrbox{width:100%;max-width:360px;aspect-ratio:1;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;background:#fff}
+.qrbox svg{width:100%;height:100%;display:block}
+.fields{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cols{display:flex;gap:18px;flex-wrap:wrap;align-items:end}
+.cols label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.warn{color:var(--ochre);font-weight:600;font-size:14px;margin:0}
+.dls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:860px){.qrgrid{grid-template-columns:minmax(0,1fr)}.preview{position:static}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/#contact" style="font-weight:600">Contact</a></nav></div></div>
+
+<header class="hero"><div class="wrap"><div class="tile" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+ <div>
+  <h1>QR code <span class="serif">generator.</span></h1>
+  <p class="lead">Point a phone camera at it and it opens your link, joins your Wi-Fi or starts an email. Pick your colours, then download a PNG for sharing or an SVG for print. No sign-up, no tracking links, and the code never expires.</p>
+ </div>
+ <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Nothing you type leaves your computer.</b> The code is drawn in your browser. Your link, text or Wi-Fi password is never uploaded or stored.</span></div>
+</div></div></header>
+
+<main class="work"><div class="wrap"><div class="qrgrid">
+ <section class="tile opts" aria-label="What goes in the code">
+  <div class="tabs" role="tablist" aria-label="Type">
+   <button role="tab" type="button" data-t="url" aria-selected="true">Link</button>
+   <button role="tab" type="button" data-t="text" aria-selected="false">Text</button>
+   <button role="tab" type="button" data-t="wifi" aria-selected="false">Wi-Fi</button>
+   <button role="tab" type="button" data-t="email" aria-selected="false">Email</button>
+   <button role="tab" type="button" data-t="tel" aria-selected="false">Phone</button>
+  </div>
+  <div class="fields" data-f="url"><div><label class="lab" for="url">Web address</label><input type="text" id="url" value="https://michaelkellett.com" inputmode="url" autocomplete="off"></div></div>
+  <div class="fields" data-f="text" hidden><div><label class="lab" for="text">Text</label><textarea id="text" rows="4">Hello!</textarea></div></div>
+  <div class="fields" data-f="wifi" hidden>
+   <div class="two"><div><label class="lab" for="ssid">Network name</label><input type="text" id="ssid" autocomplete="off"></div><div><label class="lab" for="pass">Password</label><input type="text" id="pass" autocomplete="off"></div></div>
+   <div class="two"><div><label class="lab" for="sec">Security</label><select id="sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">None (open network)</option></select></div><label class="chk" style="align-self:end"><input type="checkbox" id="hid"> Hidden network</label></div>
+  </div>
+  <div class="fields" data-f="email" hidden>
+   <div><label class="lab" for="to">Email address</label><input type="text" id="to" inputmode="email" autocomplete="off"></div>
+   <div><label class="lab" for="sub">Subject (optional)</label><input type="text" id="sub" autocomplete="off"></div>
+   <div><label class="lab" for="body">Message (optional)</label><textarea id="body" rows="3"></textarea></div>
+  </div>
+  <div class="fields" data-f="tel" hidden><div><label class="lab" for="tel">Phone number</label><input type="text" id="tel" inputmode="tel" placeholder="+1 519 555 0100" autocomplete="off"></div></div>
+  <div class="cols">
+   <label>Colour <input type="color" id="fg" value="#0d1320"></label>
+   <label>Background <input type="color" id="bgc" value="#ffffff"></label>
+   <label style="flex:1;min-width:160px">Error correction <select id="ecl"><option value="L">Low (smallest code)</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High (survives damage)</option></select></label>
+  </div>
+  <p class="warn" id="warn" hidden></p>
+  <label class="chk"><input type="checkbox" id="quiet" checked> White border around the code (recommended)</label>
+ </section>
+ <section class="tile preview" aria-label="Your QR code">
+  <div class="qrbox" id="qr" role="img" aria-label="QR code preview"></div>
+  <div class="mute" id="meta" style="font-size:14px;text-align:center"></div>
+  <div style="width:100%;max-width:360px"><label class="lab" for="px" style="font-size:14px">PNG size <span id="pxv" style="float:right">1024 px</span></label><input type="range" id="px" min="256" max="2048" step="128" value="1024"></div>
+  <div class="dls"><button class="btn go" id="png" type="button">Download PNG</button><button class="btn ghost" id="svg" type="button">Download SVG</button></div>
+ </section>
+</div></div></main>
+
+<footer><div class="wrap">Built by Michael Kellett with the open-source qrcode-generator library. QR Code is a registered trademark of DENSO WAVE. <a href="/tools.html">More free tools</a>.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+<script src="/assets/tool.js"></script>
+<script>
+{
+const {$}=T;
+let type='url',mods=null;
+const v=id=>$('#'+id).value;
+const wesc=s=>s.replace(/([\;,:"])/g,'\\$1');
+function payload(){
+ switch(type){
+  case 'url':{let u=v('url').trim();if(u&&!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;return u}
+  case 'text':return v('text');
+  case 'wifi':{if(!v('ssid'))return '';const s=v('sec');return `WIFI:T:${s};S:${wesc(v('ssid'))};${s==='nopass'?'':`P:${wesc(v('pass'))};`}${$('#hid').checked?'H:true;':''};`}
+  case 'email':{const to=v('to').trim();if(!to)return '';const q=[v('sub')&&'subject='+encodeURIComponent(v('sub')),v('body')&&'body='+encodeURIComponent(v('body'))].filter(Boolean).join('&');return 'mailto:'+to+(q?'?'+q:'')}
+  case 'tel':{const t=v('tel').replace(/[^\d+]/g,'');return t?'tel:'+t:''}
+ }
+}
+function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function svgFor(){
+ const n=mods.length,q=$('#quiet').checked?4:0,size=n+q*2;
+ let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(mods[r][c])d+=`M${c+q} ${r+q}h1v1h-1z`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="${v('bgc')}"/><path d="${d}" fill="${v('fg')}"/></svg>`;
+}
+function draw(){
+ if(typeof qrcode==='undefined'){$('#meta').textContent='The QR library did not load. Check your connection and refresh.';return}
+ const data=payload();
+ if(!data){mods=null;$('#qr').innerHTML='';$('#meta').textContent='Fill in the details to make your code.';$('#png').disabled=$('#svg').disabled=true;return}
+ qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+ try{const q=qrcode(0,v('ecl'));q.addData(data,'Byte');q.make();const n=q.getModuleCount();mods=[...Array(n)].map((_,r)=>[...Array(n)].map((_,c)=>q.isDark(r,c)))}
+ catch(e){mods=null;$('#qr').innerHTML='';$('#meta').textContent='That is too much for one QR code. Try shorter text or lower error correction.';$('#png').disabled=$('#svg').disabled=true;return}
+ $('#qr').innerHTML=svgFor();$('#qr').style.background=v('bgc');
+ $('#meta').textContent=`${mods.length}×${mods.length} squares · ${new TextEncoder().encode(data).length} characters encoded`;
+ $('#png').disabled=$('#svg').disabled=false;
+ const lf=lum(v('fg')),lb=lum(v('bgc')),ratio=(Math.max(lf,lb)+.05)/(Math.min(lf,lb)+.05);
+ const w=lf>lb?'Light codes on a dark background don’t scan in some camera apps. Dark on light is safest.':ratio<4?'These colours are quite close. Some phones may struggle to scan it.':'';
+ $('#warn').textContent=w;$('#warn').hidden=!w;
+}
+const fname=()=>'qr-'+(type==='url'?(payload().replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,40)||'link'):type)+'.';
+$('#svg').onclick=()=>T.save(new Blob([svgFor()],{type:'image/svg+xml'}),fname()+'svg');
+$('#png').onclick=async()=>{
+ const n=mods.length,q=$('#quiet').checked?4:0,size=n+q*2,px=+v('px'),s=px/size;
+ const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');
+ x.fillStyle=v('bgc');x.fillRect(0,0,px,px);x.fillStyle=v('fg');
+ for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(mods[r][k])x.fillRect(Math.floor((k+q)*s),Math.floor((r+q)*s),Math.ceil(s),Math.ceil(s));
+ T.save(await T.blob(c,'image/png'),fname()+'png');
+};
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{
+ type=b.dataset.t;document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+ document.querySelectorAll('[data-f]').forEach(f=>f.hidden=f.dataset.f!==type);draw();
+});
+document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>{$('#pxv').textContent=v('px')+' px';draw()}));
+draw();
+}
+</script>
+</body>
+</html>

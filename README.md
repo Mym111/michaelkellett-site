@@ -1,2 +1,20 @@
 # michaelkellett-site
 Portfolio site
+
+## Free tools
+
+`tools.html` lists every tool. All of them run in the visitor's browser; no files are uploaded.
+
+| Page | What it does | Libraries (loaded from jsDelivr / cdnjs) |
+|---|---|---|
+| preview.html | Spreadsheet to report demo | SheetJS |
+| query.html | SQL on your own files | DuckDB-WASM, SheetJS |
+| convert.html | CSV / Excel / JSON / PDF converter | SheetJS, jsPDF |
+| json.html | JSON formatter and validator | none |
+| pdf.html | Merge, split, reorder PDFs; images to PDF (`pdf.html#images`) | pdf-lib, PDF.js, fflate, heic2any |
+| image.html | Compress, resize, convert images (HEIC to JPG) | heic2any, fflate |
+| bg.html | Background remover | @imgly/background-removal (AGPL-3.0; model files from IMG.LY's CDN) |
+| qr.html | QR code generator | qrcode-generator |
+| text.html | Word and character counter | none |
+
+New tool pages share `assets/tool.css` and `assets/tool.js`.

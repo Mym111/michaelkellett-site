@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON formatter and validator · Michael Kellett</title>
+<meta name="description" content="Format, minify and validate JSON, sort the keys, and find the exact line and column where it breaks, with a plain-English explanation. Free, and your data never leaves your browser.">
+<link rel="canonical" href="https://michaelkellett.com/json.html">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="JSON formatter and validator · Michael Kellett">
+<meta property="og:description" content="Format, minify and validate JSON, and find exactly where it breaks. Your data never leaves your browser.">
+<meta property="og:url" content="https://michaelkellett.com/json.html">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON formatter and validator · Michael Kellett">
+<meta name="twitter:description" content="Format, minify and validate JSON, and find exactly where it breaks. Your data never leaves your browser.">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+.jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.jgrid .tile{display:flex;flex-direction:column;gap:12px;padding:24px}
+.jgrid textarea{flex:1;min-height:460px;white-space:pre;overflow:auto;tab-size:2}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hd .k{margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding:16px 24px}
+.ctl select{width:auto}
+.ctl .seg{min-width:230px}
+.msg{padding:12px 14px;border-radius:14px;font-weight:600;background:var(--panel);border-left:4px solid var(--bar2)}
+.msg.ok{border-color:var(--ok)}
+.msg.ok b{color:var(--ok)}
+.msg.bad{border-color:var(--err)}
+.msg.bad b{color:var(--err)}
+.msg pre{margin:8px 0 0;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre;font-weight:400}
+.msg .mute{font-weight:500}
+.msg a,.msg button.lnk{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--ochre);text-decoration-thickness:2px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+@media(max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}.jgrid textarea{min-height:280px}}
+</style>
+</head>
+<body>
+<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/#contact" style="font-weight:600">Contact</a></nav></div></div>
+
+<header class="hero"><div class="wrap"><div class="tile" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+ <div>
+  <h1>JSON formatter <span class="serif">and</span> validator.</h1>
+  <p class="lead" style="margin-bottom:0">Paste JSON or open a file. It's checked as you type, tidied or minified, and if something's wrong you get the exact line and column with a plain-English reason.</p>
+ </div>
+ <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your data never leaves your computer.</b> It's checked and formatted in your browser. Nothing is uploaded, stored or sent anywhere.</span></div>
+</div></div></header>
+
+<main class="work"><div class="wrap">
+ <section class="tile ctl" aria-label="Options" style="margin-bottom:14px">
+  <div><span class="lab" id="mLab" style="font-size:14px">Output</span><div class="seg" role="radiogroup" aria-labelledby="mLab"><label><input type="radio" name="mode" value="pretty" checked><span>Formatted</span></label><label><input type="radio" name="mode" value="min"><span>Minified</span></label></div></div>
+  <div><label class="lab" for="ind" style="font-size:14px">Indent</label><select id="ind"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="t">Tabs</option></select></div>
+  <label class="chk"><input type="checkbox" id="sort"> Sort keys A to Z</label>
+  <span style="flex:1"></span>
+  <button class="btn ghost sm" id="open" type="button">Open a file</button>
+  <button class="btn ghost sm" id="sample" type="button">Try an example with a mistake</button>
+  <input type="file" id="file" accept=".json,.txt,.geojson,application/json" hidden>
+ </section>
+ <div class="jgrid">
+  <section class="tile" aria-label="Input"><div class="hd"><label class="k" for="in">Your JSON</label><button class="btn ghost sm" id="clr" type="button">Clear</button></div>
+   <textarea id="in" spellcheck="false" autocomplete="off" placeholder='Paste JSON here, e.g. {"name": "Mike", "tools": 10}'></textarea>
+   <div class="msg" id="msg" role="status" aria-live="polite">Paste some JSON to check it.</div>
+  </section>
+  <section class="tile" aria-label="Output"><div class="hd"><span class="k">Result</span><div class="row"><button class="btn ghost sm" id="copy" type="button" disabled>Copy</button><button class="btn go sm" id="dl" type="button" disabled>Download .json</button></div></div>
+   <textarea id="out" spellcheck="false" readonly aria-label="Formatted JSON"></textarea>
+  </section>
+ </div>
+</div></main>
+
+<footer><div class="wrap">Built by Michael Kellett. Got a JSON array you want as a spreadsheet? Use the <a href="/convert.html">CSV, Excel and JSON converter</a>. <a href="/tools.html">More free tools</a>.</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const {$,esc}=T;
+let parsed,fileBase='formatted';
+
+/* Walks the text the way a JSON parser does, to point at the first mistake with a plain-English reason. */
+function locate(s){
+ let i=0;const fail=m=>{throw {pos:i,msg:m}};
+ const ws=()=>{while(i<s.length&&' \t\n\r'.includes(s[i]))i++;if(s[i]==='/'&&(s[i+1]==='/'||s[i+1]==='*'))fail('JSON doesn\'t allow comments. Remove the // or /* */ note.')};
+ const str=()=>{i++;for(;;){if(i>=s.length)fail('A piece of text is missing its closing double quote.');const c=s[i];
+  if(c==='"'){i++;return}
+  if(c==='\\'){const e=s[i+1];if('"\\/bfnrt'.includes(e)){i+=2;continue}if(e==='u'&&/^[0-9a-fA-F]{4}$/.test(s.substr(i+2,4))){i+=6;continue}fail('This backslash starts an escape JSON doesn\'t allow. Use \\\\ for a real backslash.')}
+  if(c.charCodeAt(0)<32)fail(c==='\n'?'A line break inside text must be written as \\n, or the closing quote is missing.':'Tabs and control characters inside text must be escaped, e.g. \\t.');
+  i++}};
+ const num=()=>{const r=/-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;r.lastIndex=i;const m=r.exec(s);if(!m)fail('This number isn\'t written the way JSON expects.');i=r.lastIndex;if(/[0-9.]/.test(s[i]||''))fail('Numbers can\'t have leading zeros or a trailing dot.')};
+ const val=()=>{ws();const c=s[i];
+  if(i>=s.length)fail('The JSON ends too early. Something is missing at the end.');
+  if(c==='{'){i++;ws();if(s[i]==='}'){i++;return}
+   for(;;){ws();
+    if(s[i]==='}')fail('There\'s a comma before this }. JSON doesn\'t allow a trailing comma.');
+    if(s[i]==="'")fail('Keys need double quotes ("name"), not single quotes.');
+    if(s[i]!=='"')fail(i>=s.length?'The JSON ends before this object is closed with }.':/[A-Za-z_$]/.test(s[i])?'Keys need double quotes around them, like "name".':'Expected a key in double quotes here.');
+    str();ws();if(s[i]!==':')fail('Expected a colon (:) after the key.');i++;val();ws();
+    if(s[i]===','){i++;continue}if(s[i]==='}'){i++;return}
+    fail(i>=s.length?'The JSON ends before this object is closed with }.':'Expected a comma or a closing }. Is a comma missing before this?')}}
+  if(c==='['){i++;ws();if(s[i]===']'){i++;return}
+   for(;;){ws();if(s[i]===']')fail('There\'s a comma before this ]. JSON doesn\'t allow a trailing comma.');val();ws();
+    if(s[i]===','){i++;continue}if(s[i]===']'){i++;return}
+    fail(i>=s.length?'The JSON ends before this list is closed with ].':'Expected a comma or a closing ]. Is a comma missing before this?')}}
+  if(c==='"')return str();
+  if(c==="'")fail('Text needs double quotes ("like this"), not single quotes.');
+  if(c==='-'||(c>='0'&&c<='9'))return num();
+  for(const w of ['true','false','null'])if(s.startsWith(w,i)){i+=w.length;return}
+  if(c==='/')fail('JSON doesn\'t allow comments.');
+  if(/^(True|False|None|TRUE|FALSE|NULL)\b/.test(s.slice(i,i+6)))fail('Use lowercase true, false or null.');
+  if(/^(undefined|NaN|-?Infinity)/.test(s.slice(i,i+9)))fail('undefined, NaN and Infinity aren\'t allowed in JSON. Use null or a number.');
+  if(/[A-Za-z_]/.test(c))fail('Text values need double quotes around them.');
+  fail('JSON can\'t have '+JSON.stringify(c)+' here.')};
+ if(s.charCodeAt(0)===0xFEFF)i=1;
+ val();ws();if(i<s.length)fail('There\'s extra text after the end of the JSON. Is a comma or bracket missing, or are there two JSON values?');
+ return null;
+}
+function where(s,pos){const before=s.slice(0,pos),line=before.split('\n').length,col=pos-before.lastIndexOf('\n');const text=s.split('\n')[line-1];return {line,col,text}}
+function sortKeys(v){if(Array.isArray(v))return v.map(sortKeys);if(v&&typeof v==='object'){const o={};for(const k of Object.keys(v).sort((a,b)=>a.localeCompare(b)))o[k]=sortKeys(v[k]);return o}return v}
+function stats(v){let keys=0,depth=0;const walk=(x,d)=>{depth=Math.max(depth,d);if(Array.isArray(x))x.forEach(y=>walk(y,d+1));else if(x&&typeof x==='object'){const k=Object.keys(x);keys+=k.length;k.forEach(y=>walk(x[y],d+1))}};walk(v,0);return {keys,depth}}
+const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+
+function run(){
+ const s=$('#in').value,m=$('#msg');
+ if(!s.trim()){parsed=undefined;m.className='msg';m.textContent='Paste some JSON to check it.';$('#out').value='';btns();return}
+ try{parsed=JSON.parse(s.charCodeAt(0)===0xFEFF?s.slice(1):s)}
+ catch(e){
+  parsed=undefined;let err;try{locate(s)}catch(x){err=x}
+  err=err&&err.pos!==undefined?err:{pos:0,msg:e.message};
+  const w=where(s,err.pos),pad=w.text.slice(0,w.col-1).replace(/[^\t]/g,' ');
+  const shown=w.text.length>140?w.text.slice(Math.max(0,w.col-70),w.col+70):w.text,cut=w.text.length>140?Math.max(0,w.col-70):0;
+  m.className='msg bad';
+  m.innerHTML=`<b>Not valid JSON.</b> Line ${w.line}, column ${w.col}: ${esc(err.msg)} <button class="lnk" type="button" id="jump">Show me</button><pre>${esc(shown)}\n${esc(pad.slice(cut))}^</pre>`;
+  $('#jump').onclick=()=>{const t=$('#in');t.focus();t.setSelectionRange(err.pos,Math.min(s.length,err.pos+1));const lh=parseFloat(getComputedStyle(t).lineHeight)||20;t.scrollTop=Math.max(0,(w.line-4)*lh)};
+  $('#out').value='';btns();return;
+ }
+ let v=$('#sort').checked?sortKeys(parsed):parsed;
+ const ind=$('#ind').value==='t'?'\t':+$('#ind').value;
+ $('#out').value=val('mode')==='min'?JSON.stringify(v):JSON.stringify(v,null,ind);
+ const st=stats(parsed),kind=Array.isArray(parsed)?`a list of ${parsed.length.toLocaleString()} item${parsed.length===1?'':'s'}`:parsed&&typeof parsed==='object'?'an object':'a single '+(parsed===null?'null':typeof parsed)+' value';
+ const table=Array.isArray(parsed)&&parsed.length&&parsed.every(r=>r&&typeof r==='object'&&!Array.isArray(r));
+ m.className='msg ok';
+ m.innerHTML=`<b>Valid JSON.</b> <span class="mute">It's ${kind} with ${st.keys.toLocaleString()} key${st.keys===1?'':'s'}, nested ${st.depth} level${st.depth===1?'':'s'} deep · ${T.size(new Blob([s]).size)} in, ${T.size(new Blob([$('#out').value]).size)} out.</span>${table?' <a href="/convert.html">Turn it into a spreadsheet →</a>':''}`;
+ btns();
+}
+function btns(){const has=!!$('#out').value;$('#copy').disabled=$('#dl').disabled=!has;$('#ind').disabled=val('mode')==='min'}
+let t;$('#in').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,$('#in').value.length>200000?400:120)});
+document.querySelectorAll('.ctl input,.ctl select').forEach(el=>el.addEventListener('input',run));
+$('#in').addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const el=e.target;if(el.selectionStart===el.selectionEnd){e.preventDefault();el.setRangeText('  ',el.selectionStart,el.selectionEnd,'end');run()}}});
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').value)}catch(e){$('#out').select();document.execCommand('copy')}$('#copy').textContent='Copied';setTimeout(()=>$('#copy').textContent='Copy',1500)};
+$('#dl').onclick=()=>T.save(new Blob([$('#out').value+'\n'],{type:'application/json'}),fileBase+(val('mode')==='min'?'.min':'')+'.json');
+$('#clr').onclick=()=>{$('#in').value='';fileBase='formatted';run();$('#in').focus()};
+$('#open').onclick=()=>$('#file').click();
+$('#file').addEventListener('change',async()=>{const f=$('#file').files[0];if(!f)return;$('#in').value=await f.text();fileBase=f.name.replace(/\.[^.]+$/,'')+'-formatted';$('#file').value='';run()});
+$('#sample').onclick=()=>{$('#in').value='{\n  "name": "Starless",\n  "type": "game",\n  "tags": ["space", "match-3"],\n  "released": false,\n  "platforms": [\n    "PC",\n    "Mobile",\n  ]\n}';fileBase='example';run()};
+['dragover','drop'].forEach(ev=>$('#in').addEventListener(ev,async e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();if(ev==='drop'){const f=e.dataTransfer.files[0];if(f){$('#in').value=await f.text();fileBase=f.name.replace(/\.[^.]+$/,'')+'-formatted';run()}}}));
+run();
+}
+</script>
+</body>
+</html>

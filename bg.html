@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background remover · Michael Kellett</title>
+<meta name="description" content="Remove the background from a photo automatically, free, with an AI model that runs on your own device. Your photo never leaves your browser.">
+<link rel="canonical" href="https://michaelkellett.com/bg.html">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="Background remover · Michael Kellett">
+<meta property="og:description" content="Remove the background from a photo with an AI model that runs on your own device. Your photo never leaves your browser.">
+<meta property="og:url" content="https://michaelkellett.com/bg.html">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Background remover · Michael Kellett">
+<meta name="twitter:description" content="Remove the background from a photo with an AI model that runs on your own device. Your photo never leaves your browser.">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pane{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;display:grid;place-items:center;position:relative;background:var(--panel)}
+.pane img{max-width:100%;max-height:100%;display:block}
+.pane .lbl{position:absolute;left:10px;top:10px;background:#0c1112cc;color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px}
+.chk-bg{background-color:#fff;background-image:linear-gradient(45deg,#d9dde3 25%,transparent 25%,transparent 75%,#d9dde3 75%),linear-gradient(45deg,#d9dde3 25%,transparent 25%,transparent 75%,#d9dde3 75%);background-size:22px 22px;background-position:0 0,11px 11px}
+.prog{height:10px;border-radius:99px;background:var(--panel);overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
+.swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--ochre);outline-offset:2px}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/#contact" style="font-weight:600">Contact</a></nav></div></div>
+
+<header class="hero"><div class="wrap"><div class="tile">
+ <div>
+  <h1>Remove the background <span class="serif">from a</span> photo.</h1>
+  <p class="lead">Drop in a photo of a person, pet or product. An AI model cuts out the background automatically, and you download a transparent PNG or put it on a new colour.</p>
+  <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your photo never leaves your computer.</b> The AI runs inside your browser. Your image is not uploaded, stored or sent anywhere.</span></div>
+ </div>
+ <div>
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a photo here, or press Enter to choose one">
+   <span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 14.5-6 6M14 4l6 6-8.5 8.5-6-6z"/><path d="M17 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span>
+   <strong>Drop a photo here</strong>
+   <span class="mute">or click to choose · JPG, PNG, WebP or HEIC</span>
+  </div>
+  <input type="file" id="file" accept="image/*,.heic,.heif" hidden>
+  <p class="note" style="margin-top:14px"><b>Heads up:</b> the first time you use it, your browser downloads the AI model: about 90 MB for best quality, or about 45 MB for the smaller one. Your browser keeps it, so after that it starts much faster. Only the model is downloaded. Your photo stays on your device.</p>
+  <div style="margin-top:14px"><span class="lab" id="mLab" style="font-size:14px">Model</span>
+   <div class="seg" role="radiogroup" aria-labelledby="mLab">
+    <label><input type="radio" name="model" value="medium" checked><span>Best quality · 90 MB</span></label>
+    <label><input type="radio" name="model" value="small"><span>Smaller · 45 MB</span></label>
+   </div>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="prog" id="prog" hidden><i id="bar"></i></div>
+ </div>
+</div></div></header>
+
+<main class="work" id="work" hidden><div class="wrap"><section class="tile">
+ <div class="stage">
+  <div class="pane"><span class="lbl">Before</span><img id="before" alt="Your original photo"></div>
+  <div class="pane chk-bg" id="afterPane"><span class="lbl">After</span><img id="after" alt="Your photo with the background removed"></div>
+ </div>
+ <div class="row" style="justify-content:space-between;margin-top:20px;gap:16px">
+  <div class="swatches" role="group" aria-label="Background"><span class="lab" style="margin:0 6px 0 0">Background</span>
+   <button class="sw chk-bg" type="button" data-bg="" aria-pressed="true" aria-label="Transparent"></button>
+   <button class="sw" type="button" data-bg="#ffffff" style="background:#fff" aria-pressed="false" aria-label="White"></button>
+   <button class="sw" type="button" data-bg="#0d1320" style="background:#0d1320" aria-pressed="false" aria-label="Black"></button>
+   <button class="sw" type="button" data-bg="#e8b450" style="background:#e8b450" aria-pressed="false" aria-label="Ochre"></button>
+   <button class="sw" type="button" data-bg="#1f4f8a" style="background:#1f4f8a" aria-pressed="false" aria-label="Blue"></button>
+   <label class="row" style="gap:6px;font-weight:600;font-size:14px">Custom <input type="color" id="custom" value="#7fa6dc"></label>
+  </div>
+  <div class="row"><button class="btn ghost" id="again" type="button">Try another photo</button><button class="btn go" id="dl" type="button" disabled>Download PNG</button></div>
+ </div>
+</section></div></main>
+
+<footer><div class="wrap">Built by Michael Kellett with IMG.LY's open-source <a href="https://github.com/imgly/background-removal-js">background-removal</a> library (AGPL-3.0). Results are best on clear photos with one main subject. <a href="/tools.html">More free tools</a>.</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const {$}=T;
+const LIB='https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
+const st=(m,e)=>T.status($('#status'),m,e);
+let lib=null,cut=null,name='photo',bg='',busy=false;
+
+function progress(key,cur,total){
+ if(!/^fetch/.test(key)||!total)return;
+ $('#prog').hidden=false;$('#bar').style.width=Math.round(cur/total*100)+'%';
+ st(`Downloading the AI model (first time only)… ${T.size(cur)} of ${T.size(total)}`);
+}
+async function run(file){
+ if(busy)return;
+ if(!T.isImage(file)){st("That doesn't look like a photo. Try a JPG, PNG, WebP or HEIC.",true);return}
+ busy=true;$('#dl').disabled=true;
+ try{
+  st('Opening '+file.name+'…');
+  const bmp=await T.decode(file,()=>st('Converting from HEIC…'));const [w,h]=T.dims(bmp);
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0);
+  const input=await T.blob(c,'image/png');
+  name=file.name.replace(/\.[^.]+$/,'')||'photo';
+  $('#before').src=URL.createObjectURL(input);$('#after').removeAttribute('src');$('#work').hidden=false;
+  st('Loading the background remover…');
+  try{lib=lib||await import(LIB)}catch(e){lib=null;throw new Error('The background remover could not load. Check your connection and try again.')}
+  st('Finding the background… this can take a few seconds.');
+  const out=await lib.removeBackground(input,{model:document.querySelector('input[name=model]:checked').value,progress,output:{format:'image/png'}});
+  $('#prog').hidden=true;
+  cut=await T._bitmap(out);
+  $('#after').src=URL.createObjectURL(out);
+  st('Done. Pick a background, or download it transparent.');
+  $('#dl').disabled=false;
+ }catch(e){console.error(e);$('#prog').hidden=true;st(e.message&&/could not|couldn't|doesn't/.test(e.message)?e.message:'Sorry, that did not work. Your browser may not support this tool. Try an up-to-date Chrome, Edge, Firefox or Safari.',true)}
+ finally{busy=false}
+}
+function setBg(v){
+ bg=v;document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bg===v)));
+ const p=$('#afterPane');p.classList.toggle('chk-bg',!v);p.style.background=v||'';
+ $('#dl').textContent=v?'Download JPG':'Download PNG';
+}
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>setBg(b.dataset.bg));
+$('#custom').addEventListener('input',e=>{setBg(e.target.value)});
+$('#dl').onclick=async()=>{
+ if(!cut)return;const [w,h]=T.dims(cut);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.drawImage(cut,0,0);
+ T.save(await T.blob(c,bg?'image/jpeg':'image/png',.92),name+(bg?'-new-background.jpg':'-no-background.png'));
+};
+$('#again').onclick=()=>$('#file').click();
+T.drop($('#drop'),$('#file'),f=>run(f[0]));
+}
+</script>
+</body>
+</html>
