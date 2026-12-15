@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query your spreadsheet with SQL · Michael Kellett</title>
+<meta name="description" content="Drop in CSV or Excel files and run SQL on them, free. Each file or sheet becomes a table you can query and join. Runs in your browser; your files never leave your computer.">
+<link rel="canonical" href="https://michaelkellett.com/query.html">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="Query your spreadsheet with SQL · Michael Kellett">
+<meta property="og:description" content="Drop in CSV or Excel files and run SQL on them, right in your browser. Your files never leave your computer.">
+<meta property="og:url" content="https://michaelkellett.com/query.html">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Query your spreadsheet with SQL · Michael Kellett">
+<meta name="twitter:description" content="Drop in CSV or Excel files and run SQL on them, right in your browser.">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--bar2:light-dark(#bcc8d9,#34445c);--y:#e8b450;--blue-d:#15335c;--ochre:#c8862a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.03em}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:28px}
+button,select,textarea{font:inherit;font-size:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.go{background:var(--y);border-color:var(--y);color:#0d1320}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,textarea:focus-visible,.q:focus-visible,.drop:focus-visible,.x:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.mute{color:var(--mute)}
+.k{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.k::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--ochre)}
+.back{background:var(--blue-d)}
+.back .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
+.back a{font-weight:700;text-decoration:none;color:#eef3fb;padding:10px 0}
+.back a:hover{text-decoration:underline}
+.hero{padding:16px 0 0}
+.hero .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,62px)}
+.lead{font-size:18px;max-width:32em;margin:18px 0 22px}
+.priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:16px;max-width:30em}
+.priv svg{flex:none;margin-top:3px}
+.drop{border:2px dashed var(--bar2);border-radius:22px;padding:40px 28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--ochre);background:light-dark(#fbf1dd,#2a2110)}
+.drop strong{font-size:20px;display:block;margin-top:14px}
+.drop .ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--blue-d);color:var(--y);font:700 22px ui-monospace,Menlo,monospace}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
+#status{min-height:24px;margin-top:12px;font-weight:600;font-size:15px}
+#status.err,#qstatus.err{color:light-dark(#b42318,#ff8a80);white-space:pre-wrap}
+main{padding:14px 0 30px}
+.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px}
+.side{display:grid;gap:24px;align-content:start}
+.tbl{border-top:1px solid var(--line);padding:8px 0}
+.tbl:first-child{border-top:0;padding-top:0}
+.tbl summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;list-style:none}
+.tbl summary::-webkit-details-marker{display:none}
+.tbl summary b{font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.tbl summary span{font-size:13px;color:var(--mute);white-space:nowrap}
+.tbl .src{font-size:13px;color:var(--mute);margin:0 0 6px;overflow-wrap:anywhere}
+.tbl ul{list-style:none;margin:0;padding:0;font-size:14px}
+.tbl li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.tbl li code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);white-space:nowrap}
+.x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;text-decoration:underline;padding:6px 0;min-height:32px}
+.qs{display:grid;gap:8px}
+.q{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px;font-size:15px;font-weight:600}
+.ed{display:grid;gap:12px;align-content:start}
+textarea{width:100%;min-height:200px;resize:vertical;padding:16px;border-radius:16px;border:1px solid var(--line);background:#0d1320;color:#eef2f8;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:2}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bar>div{display:flex;flex-wrap:wrap;gap:10px}
+#qstatus{font-weight:600;font-size:14px}
+.scroll{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+th{position:sticky;top:0;background:var(--tile);font-weight:700;font-size:13px;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.null{color:var(--mute);font-style:italic}
+tr:last-child td{border-bottom:0}
+.help{font-size:14px;color:var(--mute);margin:0}
+.help code{font:13px ui-monospace,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:6px;color:var(--ink)}
+footer{padding:4px 0 34px;font-size:14px;color:var(--mute)}
+footer a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickness:2px}
+@media(max-width:900px){.hero .tile,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tile{padding:22px;border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="back"><div class="wrap"><a href="index.html">← Michael Kellett</a><a href="index.html#contact" style="font-weight:600">Contact</a></div></div>
+
+<header class="hero"><div class="wrap"><div class="tile">
+ <div>
+  <h1>Ask your spreadsheet <span class="serif">anything</span>, in SQL.</h1>
+  <p class="lead">Drop in CSV or Excel files. Every file, or every sheet, becomes a table you can query and join. Starter queries are written from your own columns, and you can download any result.</p>
+  <div class="priv">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+   <span><b>Your files never leave your computer.</b> The database runs inside your browser. Nothing is uploaded, stored or sent anywhere.</span>
+  </div>
+ </div>
+ <div>
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop CSV or Excel files here, or press Enter to choose them">
+   <span class="ic" aria-hidden="true">SQL</span>
+   <strong>Drop files here</strong>
+   <span class="mute">or click to choose · .csv, .xlsx, .xls or .json · several at once is fine</span>
+  </div>
+  <input type="file" id="file" multiple accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,.ods,.json,text/csv,application/json" hidden>
+  <div class="acts"><button class="btn ghost" id="sample" type="button">Try with sample files</button></div>
+  <div id="status" role="status" aria-live="polite">Starting the database…</div>
+ </div>
+</div></div></header>
+
+<main id="work" hidden><div class="wrap"><div class="grid">
+ <aside class="tile side" aria-label="Your tables and starter queries">
+  <div><div class="k">Your tables</div><div id="tables"></div><button class="x" id="more" type="button">+ Add more files</button></div>
+  <div><div class="k">Starter queries</div><div class="qs" id="qs"></div></div>
+ </aside>
+ <section class="tile ed" aria-label="SQL editor and results">
+  <label for="sql" class="k" style="margin:0">SQL · Ctrl/⌘ + Enter to run</label>
+  <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <div class="bar"><div><button class="btn go" id="run" type="button">Run query</button><button class="btn ghost" id="dlcsv" type="button" disabled>CSV</button><button class="btn ghost" id="dlxlsx" type="button" disabled>Excel</button></div><div id="qstatus" role="status" aria-live="polite"></div></div>
+  <div id="out"></div>
+  <p class="help">Wrap names with spaces or capitals in double quotes, like <code>"Unit price"</code>. Handy extras: <code>SUMMARIZE table</code> profiles every column, <code>QUALIFY</code> filters window functions, and <code>GROUP BY ALL</code> groups by every non-aggregated column.</p>
+ </section>
+</div></div></main>
+
+<footer><div class="wrap">Built by Michael Kellett. Files you add are processed only in this browser tab and are gone when you close it. Powered by <a href="https://duckdb.org/docs/api/wasm/overview">DuckDB-WASM</a> and <a href="https://sheetjs.com">SheetJS</a>. Also try the <a href="convert.html">file converter</a> and the <a href="preview.html">spreadsheet-to-report demo</a>.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qi=s=>'"'+String(s).replace(/"/g,'""')+'"';
+const DUCKDB='1.32.0', MAX_SHOW=500;
+const status=(m,err)=>{const s=$('#status');s.textContent=m;s.className=err?'err':''};
+const qstatus=(m,err)=>{const s=$('#qstatus');s.textContent=m;s.className=err?'err':''};
+
+let db=null,conn=null,last=null,fileNo=0;
+const tables=[]; // {name, source, rows, cols:[{name,type}], file}
+
+/* ---------- database ---------- */
+const ready=(async()=>{
+ const duckdb=await import(`https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${DUCKDB}/+esm`);
+ const bundle=await duckdb.selectBundle(duckdb.getJsDelivrBundles());
+ const url=URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker}");`],{type:'text/javascript'}));
+ db=new duckdb.AsyncDuckDB(new duckdb.VoidLogger(),new Worker(url));
+ await db.instantiate(bundle.mainModule,bundle.pthreadWorker);
+ URL.revokeObjectURL(url);
+ conn=await db.connect();
+})();
+ready.then(()=>status('Ready. Drop in a file to start.'),e=>{console.error(e);status('The database could not start in this browser. Try a recent Chrome, Edge, Firefox or Safari.',true)});
+
+/* ---------- naming ---------- */
+function tableName(base){
+ let n=String(base).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'table';
+ if(/^[0-9]/.test(n))n='t_'+n;
+ n=n.slice(0,48);
+ let out=n,i=2;while(tables.some(t=>t.name===out))out=`${n}_${i++}`;
+ return out;
+}
+
+/* ---------- turning files into CSV text for DuckDB ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const isoDate=d=>{const day=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;return d.getHours()||d.getMinutes()||d.getSeconds()?`${day} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`:day};
+const csvCell=v=>{
+ if(v===null||v===undefined||v==='')return'';
+ if(v instanceof Date)return isNaN(v)?'':isoDate(v);
+ if(typeof v==='object')v=JSON.stringify(v);
+ const s=String(v);return/[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+};
+function aoaToCSV(aoa){
+ let w=0;for(const r of aoa)if(r.length>w)w=r.length;
+ const head=aoa[0]||[];const seen=new Map();
+ const cols=Array.from({length:w},(_,i)=>{let h=String(head[i]??'').trim()||`column_${i+1}`;const k=h.toLowerCase();const c=seen.get(k)||0;seen.set(k,c+1);return c?`${h}_${c+1}`:h});
+ const lines=[cols.map(csvCell).join(',')];
+ for(let r=1;r<aoa.length;r++){const row=aoa[r];if(!row||row.every(v=>v===null||v===undefined||v===''))continue;lines.push(Array.from({length:w},(_,i)=>csvCell(row[i])).join(','))}
+ return lines.length>1?lines.join('\n'):null;
+}
+async function fileToSources(file){
+ const name=file.name||'data';
+ const ext=(name.match(/\.([^.]+)$/)||[])[1]?.toLowerCase()||'';
+ const base=name.replace(/\.[^.]+$/,'');
+ if(['csv','tsv','txt'].includes(ext))return[{base,source:name,csv:await file.text(),raw:true}];
+ if(ext==='json'){
+  let data=JSON.parse(await file.text());
+  if(!Array.isArray(data)){const a=data&&typeof data==='object'&&Object.values(data).find(Array.isArray);if(!a)throw new Error(`${name}: the JSON needs to be an array of objects.`);data=a}
+  if(!data.length||!data.every(r=>r&&typeof r==='object'&&!Array.isArray(r)))throw new Error(`${name}: the JSON needs to be an array of objects.`);
+  const keys=[...new Set(data.flatMap(Object.keys))];
+  return[{base,source:name,csv:aoaToCSV([keys,...data.map(r=>keys.map(k=>r[k]))])}];
+ }
+ if(typeof XLSX==='undefined')throw new Error('The spreadsheet reader did not load. Check your connection and refresh.');
+ const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true,dense:true});
+ const out=[];
+ for(const s of wb.SheetNames){
+  const csv=aoaToCSV(XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:null,blankrows:false}));
+  if(csv)out.push({base:wb.SheetNames.length>1?`${base}_${s}`:base,source:wb.SheetNames.length>1?`${name} › ${s}`:name,csv});
+ }
+ if(!out.length)throw new Error(`${name}: no data found.`);
+ return out;
+}
+
+async function addFiles(files){
+ files=[...files];if(!files.length)return;
+ try{await ready}catch{return}
+ status(`Loading ${files.length===1?files[0].name:files.length+' files'}…`);
+ const added=[],errs=[];
+ for(const f of files){
+  try{
+   for(const src of await fileToSources(f)){
+    const name=tableName(src.base),path=`f${++fileNo}.csv`;
+    await db.registerFileText(path,src.csv);
+    await conn.query(`CREATE TABLE ${qi(name)} AS SELECT * FROM read_csv_auto('${path}', header=true, sample_size=-1${src.raw?'':", nullstr=''"})`);
+    const cols=(await conn.query(`DESCRIBE ${qi(name)}`)).toArray().map(r=>({name:r.column_name,type:r.column_type}));
+    const rows=Number((await conn.query(`SELECT COUNT(*) AS n FROM ${qi(name)}`)).toArray()[0].n);
+    tables.push({name,source:src.source,rows,cols,path});added.push(name);
+   }
+  }catch(e){console.error(e);errs.push(String(e.message||e).replace(/^\w+ Error:\s*/,''))}
+ }
+ render();
+ if(added.length){
+  status(`Added ${added.map(n=>n).join(', ')}.${errs.length?' Some files could not be read: '+errs.join(' '):''}`,!!errs.length);
+  $('#work').hidden=false;
+  starters(true);
+  run();
+  if(!window._scrolled){window._scrolled=1;$('#work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ }else status(errs.join(' ')||'Nothing could be read from that file.',true);
+}
+
+async function dropTable(name){
+ const i=tables.findIndex(t=>t.name===name);if(i<0)return;
+ await conn.query(`DROP TABLE IF EXISTS ${qi(name)}`);
+ try{await db.dropFile(tables[i].path)}catch{}
+ tables.splice(i,1);render();starters(false);
+ if(!tables.length){$('#work').hidden=true;status('Ready. Drop in a file to start.')}
+}
+
+/* ---------- side panel ---------- */
+function render(){
+ $('#tables').innerHTML=tables.map((t,i)=>`<details class="tbl"${i===tables.length-1?' open':''}><summary><b>${esc(t.name)}</b><span>${t.rows.toLocaleString()} rows</span></summary>
+  <p class="src">from ${esc(t.source)}</p>
+  <ul>${t.cols.map(c=>`<li><span>${esc(c.name)}</span><code>${esc(c.type.toLowerCase())}</code></li>`).join('')}</ul>
+  <button class="x" type="button" data-drop="${esc(t.name)}">Remove table</button></details>`).join('');
+}
+$('#tables').addEventListener('click',e=>{const b=e.target.closest('[data-drop]');if(b)dropTable(b.dataset.drop)});
+
+const isNum=t=>/INT|DOUBLE|FLOAT|DECIMAL|REAL|NUMERIC|HUGEINT/i.test(t);
+const isDate=t=>/DATE|TIMESTAMP/i.test(t);
+const isText=t=>/VARCHAR|TEXT|STRING/i.test(t);
+let STARTERS=[];
+function starters(fill){
+ const S=[];const t=tables.reduce((m,x)=>!m||x.rows*x.cols.length>m.rows*m.cols.length?x:m,null);
+ if(t){
+  const T=qi(t.name),num=t.cols.find(c=>isNum(c.type)&&!/(^|_)id$/i.test(c.name))||t.cols.find(c=>isNum(c.type));
+  const txt=t.cols.find(c=>isText(c.type)&&!/(^|_)id$|name$|email|note|comment|description/i.test(c.name))||t.cols.find(c=>isText(c.type));
+  const dt=t.cols.find(c=>isDate(c.type));
+  S.push([`First rows of ${t.name}`,`SELECT *\nFROM ${T}\nLIMIT 100;`]);
+  S.push([`Profile every column`,`-- Min, max, distinct values, nulls and more for each column\nSUMMARIZE ${T};`]);
+  if(txt&&num)S.push([`Total ${num.name} by ${txt.name}`,`SELECT ${qi(txt.name)},\n       COUNT(*)            AS rows,\n       SUM(${qi(num.name)})   AS total,\n       ROUND(AVG(${qi(num.name)}), 2) AS average\nFROM ${T}\nGROUP BY ALL\nORDER BY 3 DESC\nLIMIT 20;`]);
+  else if(txt)S.push([`Count by ${txt.name}`,`SELECT ${qi(txt.name)}, COUNT(*) AS rows\nFROM ${T}\nGROUP BY ALL\nORDER BY rows DESC\nLIMIT 20;`]);
+  if(dt&&num)S.push([`${num.name} per month`,`SELECT DATE_TRUNC('month', ${qi(dt.name)}) AS month,\n       SUM(${qi(num.name)}) AS total,\n       SUM(SUM(${qi(num.name)})) OVER (ORDER BY month) AS running_total\nFROM ${T}\nGROUP BY 1\nORDER BY 1;`]);
+  else if(dt)S.push([`Rows per month`,`SELECT DATE_TRUNC('month', ${qi(dt.name)}) AS month, COUNT(*) AS rows\nFROM ${T}\nGROUP BY 1\nORDER BY 1;`]);
+  if(txt&&num){const others=t.cols.filter(c=>c!==txt&&c!==num);const lab=others.find(c=>isText(c.type))||others[0];
+   if(lab)S.push([`Top 3 per ${txt.name}`,`-- The three largest ${num.name} values in each ${txt.name}\nSELECT ${qi(txt.name)}, ${qi(lab.name)}, ${qi(num.name)}\nFROM ${T}\nQUALIFY ROW_NUMBER() OVER (PARTITION BY ${qi(txt.name)} ORDER BY ${qi(num.name)} DESC) <= 3\nORDER BY ${qi(txt.name)}, ${qi(num.name)} DESC;`]);}
+ }
+ // a join, when two tables share a column name
+ outer: for(let a=tables.length-1;a>=0;a--)for(let b=0;b<tables.length;b++){if(a===b)continue;
+  const A=tables[a],B=tables[b];const k=A.cols.find(c=>B.cols.some(d=>d.name.toLowerCase()===c.name.toLowerCase()&&(/id$|code|key|name/i.test(c.name))));
+  if(k){const bk=B.cols.find(d=>d.name.toLowerCase()===k.name.toLowerCase());
+   S.push([`Join ${A.name} to ${B.name}`,`SELECT a.*, b.* EXCLUDE (${qi(bk.name)})\nFROM ${qi(A.name)} a\nJOIN ${qi(B.name)} b ON a.${qi(k.name)} = b.${qi(bk.name)}\nLIMIT 100;`]);break outer}}
+ STARTERS=S;
+ $('#qs').innerHTML=S.map(([l],i)=>`<button type="button" class="q" data-i="${i}">${esc(l)}</button>`).join('');
+ if(fill&&S.length)$('#sql').value=S[0][1];
+}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;$('#sql').value=STARTERS[+b.dataset.i][1];run()});
+
+/* ---------- running queries ---------- */
+function toRows(table){
+ const fields=table.schema.fields,cols=fields.map(f=>f.name);
+ const kind=fields.map(f=>{const t=String(f.type);return/^Date/.test(t)?'date':/^Timestamp/.test(t)?'ts':/^Decimal/.test(t)?'dec':''});
+ const scale=fields.map(f=>f.type.scale||0);
+ const rows=table.toArray().map(r=>{const o=r.toJSON();return cols.map((c,i)=>{let v=o[c];if(v===null||v===undefined)return null;
+  if(kind[i]==='date'||kind[i]==='ts'){const d=new Date(Number(v));return isNaN(d)?null:kind[i]==='date'||d.getUTCHours()+d.getUTCMinutes()+d.getUTCSeconds()===0?d.toISOString().slice(0,10):d.toISOString().slice(0,19).replace('T',' ')}
+  if(kind[i]==='dec'){let n;try{n=Number(typeof v==='bigint'?v:BigInt(String(v)))}catch{n=Number(v)}return n/10**scale[i]}
+  if(typeof v==='bigint')return Number(v)<=Number.MAX_SAFE_INTEGER&&Number(v)>=-Number.MAX_SAFE_INTEGER?Number(v):String(v);
+  if(typeof v==='object')return JSON.stringify(v,(k,x)=>typeof x==='bigint'?Number(x):x);
+  return v})});
+ return{cols,rows};
+}
+const fmt=(v,c)=>{
+ if(v===null)return['null','null'];
+ if(typeof v==='number'){const id=/(^|_)id$/i.test(c)||/year/i.test(c);return[id||!isFinite(v)?String(v):Number.isInteger(v)?v.toLocaleString():v.toLocaleString(undefined,{maximumFractionDigits:4}),'n']}
+ if(typeof v==='boolean')return[String(v),''];
+ return[String(v),''];
+};
+async function run(){
+ const sql=$('#sql').value.trim();if(!sql||!conn)return;
+ $('#run').disabled=true;qstatus('Running…');
+ const t0=performance.now();
+ try{
+  last=toRows(await conn.query(sql));
+  const n=last.rows.length,shown=last.rows.slice(0,MAX_SHOW);
+  $('#out').innerHTML=n?`<div class="scroll"><table><thead><tr>${last.cols.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${shown.map(r=>`<tr>${r.map((v,i)=>{const[t,cl]=fmt(v,last.cols[i]);return`<td${cl?` class="${cl}"`:''} title="${esc(t)}">${esc(t)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="mute">The query ran and returned no rows.</p>';
+  $('#dlcsv').disabled=$('#dlxlsx').disabled=!n;
+  qstatus(`${n.toLocaleString()} row${n===1?'':'s'}${n>MAX_SHOW?` · first ${MAX_SHOW} shown, downloads include all`:''} · ${Math.round(performance.now()-t0)} ms`);
+ }catch(e){last=null;$('#out').innerHTML='';$('#dlcsv').disabled=$('#dlxlsx').disabled=true;qstatus(String(e.message||e),true)}
+ $('#run').disabled=false;
+}
+$('#run').addEventListener('click',run);
+$('#sql').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}});
+
+const save=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+$('#dlcsv').addEventListener('click',()=>{if(!last)return;save(new Blob(['﻿'+[last.cols.map(csvCell).join(','),...last.rows.map(r=>r.map(csvCell).join(','))].join('\n')],{type:'text/csv;charset=utf-8'}),'query-results.csv')});
+$('#dlxlsx').addEventListener('click',()=>{if(!last||typeof XLSX==='undefined')return;const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([last.cols,...last.rows]),'Results');XLSX.writeFile(wb,'query-results.xlsx',{compression:true})});
+
+/* ---------- file input ---------- */
+const drop=$('#drop'),inp=$('#file');
+drop.addEventListener('click',()=>inp.click());
+$('#more').addEventListener('click',()=>inp.click());
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+inp.addEventListener('change',()=>{addFiles(inp.files);inp.value=''});
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+
+/* ---------- sample files: fictional orders and customers ---------- */
+$('#sample').addEventListener('click',()=>{
+ let s=42;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const regions=['East','West','North','South'],segs=['Retail','Wholesale','Online'];
+ const a=['Northwind','Blue Heron','Maple','Lakeside','Riverstone','Juniper','Copper Kettle','Harbour','Foxglove','Granite'],b=['Cafe','Books','& Co.','Gym','Studio','Market','Bakery','Hotel'];
+ const prods=[['Espresso beans',18.5],['Green tea',9.5],['Oat milk',3.8],['Ceramic mug',14],['Cold brew kit',42],['Grinder',129]];
+ let cust='customer_id,customer_name,region,segment\n';
+ for(let i=1;i<=40;i++)cust+=`C${String(i).padStart(3,'0')},${a[Math.floor(r()*a.length)]} ${b[Math.floor(r()*b.length)]},${regions[Math.floor(r()*4)]},${segs[Math.floor(r()*3)]}\n`;
+ let ord='order_id,order_date,customer_id,product,quantity,unit_price\n';
+ const start=Date.UTC(2025,0,1);
+ for(let i=1;i<=1200;i++){const p=prods[Math.floor(r()*prods.length)];const d=new Date(start+Math.floor(r()*700)*864e5).toISOString().slice(0,10);ord+=`${1000+i},${d},C${String(1+Math.floor(r()*40)).padStart(3,'0')},${p[0]},${1+Math.floor(r()*20)},${p[1]}\n`}
+ addFiles([new File([ord],'orders.csv',{type:'text/csv'}),new File([cust],'customers.csv',{type:'text/csv'})]);
+});
+</script>
+</body>
+</html>
