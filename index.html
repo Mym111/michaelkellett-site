@@ -80,9 +80,6 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:1/-1!important}.t{padding:22px;border-radius:22px}}
 .t.hi{padding:clamp(30px,4.2vw,56px);display:flex;flex-direction:column;justify-content:center}
 .t.hi .k{margin-bottom:18px}
-.ul{position:relative;display:inline-block;white-space:nowrap}.squig{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.2em;color:var(--sun);overflow:visible}
-.squig path{stroke-dasharray:240;stroke-dashoffset:240;animation:ink 1.2s .6s cubic-bezier(.6,0,.2,1) forwards}
-@media (prefers-reduced-motion:reduce){.squig path{stroke-dashoffset:0}}
 .hi h1{font-size:clamp(46px,6.6vw,96px);line-height:.94;margin:0;letter-spacing:-.02em}
 .hi p{font-size:clamp(18px,1.8vw,21px);max-width:30em;margin:22px 0 26px;color:var(--mute)}
 .hi p b{color:var(--ink);font-weight:600}
@@ -102,7 +99,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 <main class="wrap bento" id="top">
  <section class="t s7 hi">
   <div class="k">Hi, I'm Michael</div>
-  <h1>Data, <span class="serif">and</span> the <span class="ul">stories<svg class="squig" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C28 3 46 12 72 7S118 3 142 8 182 6 197 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span> inside it.</h1>
+  <h1>Data, <span class="serif">and</span> the stories inside it.</h1>
   <p><b>Business intelligence analyst</b> by day: Power BI, Fabric and the automation behind them. Writer and storyteller the rest of the time, from articles to the tabletop worlds on Mym's Well. I studied psychology and philosophy, so it's always been about people: the numbers they leave behind and the stories they tell.</p>
   <div class="acts"><a class="pill solid" href="preview.html">Try my data demo →</a><a class="pill" href="#contact">Say hello</a></div>
  </section>
