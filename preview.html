@@ -82,7 +82,6 @@ pre,.scroll{overflow-x:auto}
    <div class="acts">
     <button class="btn" id="pick" type="button">Choose a file</button>
     <button class="btn ghost" id="trySample" type="button">Try sample data</button>
-    <button class="btn ghost" id="tryMessy" type="button">Try a messy file</button>
    </div>
   </div>
   <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop an Excel or CSV file here, or press Enter to choose one">
@@ -435,25 +434,6 @@ function sample(){
  return out;
 }
 
-/* a deliberately messy export of the same sample, to show the clean-up */
-function messy(){
- const recs=sample(),money=v=>(v<0?'($'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2})+')':'$'+v.toLocaleString('en-US',{minimumFractionDigits:2}));
- const head=['Order Date','Customer','Category','Region','Units','Sales',null,'Notes'];
- const a=[['Copper Kettle Coffee Roasters: sales export'],['Exported from the till system, Dec 12 2026'],[],head];
- let month=-1,sub=0,page=0;
- recs.forEach((r,i)=>{
-  const m=r['Order Date'].getMonth();
-  if(month!==-1&&m!==month){a.push(['Subtotal',null,null,null,null,money(Math.round(sub*100)/100)]);a.push([]);sub=0}
-  month=m;sub+=r.Sales;
-  if(++page%400===0)a.push(head.slice());
-  const d=r['Order Date'];
-  const ds=i%3===0?`${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()}`:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  a.push([ds,i%7===0?'  '+r.Customer+' ':r.Customer,r.Category,r.Region,String(r.Units),money(r.Sales),null,null]);
- });
- a.push(['Subtotal',null,null,null,null,money(Math.round(sub*100)/100)],[],['Grand total',null,null,null,null,'(see finance)'],['Source: POS export. Figures exclude tax.']);
- return a;
-}
-
 /* ---------- report ---------- */
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const mkey=d=>d.getFullYear()*12+d.getMonth();
@@ -571,7 +551,6 @@ file.addEventListener('change',()=>{readFile(file.files[0]);file.value=''});
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
 $('#trySample').addEventListener('click',()=>{rows=sample();isSample=true;aoa=null;$('#clean').hidden=true;$('#sheetBox').style.display='none';startMapping('the sample file (a fictional coffee roaster\'s orders)')});
-$('#tryMessy').addEventListener('click',()=>{isSample=true;aoa=messy();aoaBase=0;cleanLabel='the messy sample file';$('#sheetBox').style.display='none';runClean()});
 $('#hdrRow').addEventListener('change',e=>runClean(+e.target.value));
 $('#sheet').addEventListener('change',e=>loadSheet(e.target.value));
 $('#go').addEventListener('click',build);
