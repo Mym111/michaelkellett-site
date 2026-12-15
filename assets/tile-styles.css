@@ -1,0 +1,135 @@
+/* Tile style previews. Each direction is scoped to html[data-style=...];
+   with no data-style the page looks exactly like the live site. */
+
+/* ---------- shared: style switcher (preview only) ---------- */
+.stylesw{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:50;display:flex;align-items:center;gap:4px;padding:6px;background:#0d1320ee;color:#eef2f8;border-radius:14px;box-shadow:0 10px 30px #0005;font:600 14px "Hanken Grotesk",sans-serif;backdrop-filter:blur(8px);max-width:calc(100vw - 20px);overflow-x:auto}
+.stylesw span{padding:0 10px 0 8px;color:#97a1b2;white-space:nowrap}
+.stylesw button{all:unset;cursor:pointer;padding:8px 14px;border-radius:9px;white-space:nowrap}
+.stylesw button:hover{background:#ffffff1a}
+.stylesw button[aria-pressed=true]{background:#e8b450;color:#0d1320}
+.stylesw button:focus-visible{outline:2px solid #e8b450;outline-offset:2px}
+html[data-style] footer{padding-bottom:90px}
+
+/* =========================================================
+   1. EDITORIAL: square edges, ink rules, numbered sections
+   ========================================================= */
+html[data-style=editorial] .bgl{display:none}
+html[data-style=editorial] .bento{gap:40px 32px;padding-top:8px;counter-reset:sec}
+html[data-style=editorial] .t{border-radius:0;border:0;border-top:3px solid var(--ink);background:transparent;padding:22px 0 8px;overflow:visible}
+html[data-style=editorial] .t::after{content:"";position:absolute;left:0;top:-3px;height:3px;width:0;background:var(--coral);transition:width .5s cubic-bezier(.6,0,.2,1)}
+html[data-style=editorial] .t:hover::after{width:100%}
+html[data-style=editorial] .k{counter-increment:sec;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:var(--ink)}
+html[data-style=editorial] .k::before{content:counter(sec,decimal-leading-zero);width:auto;height:auto;border-radius:0;background:none;color:var(--coral);font-family:"Young Serif",serif;letter-spacing:0;font-size:15px;font-weight:400;margin-right:4px}
+html[data-style=editorial] .k::after{content:"";width:30px;height:12px;flex:none;background:var(--coral);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 12'%3E%3Cpolyline points='1,11 7,6 12,8 18,3 23,5 29,1' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 12'%3E%3Cpolyline points='1,11 7,6 12,8 18,3 23,5 29,1' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-style=editorial] .k>span::before,html[data-style=editorial] #resume>.k::before{display:none}
+html[data-style=editorial] #resume>.k{counter-increment:none}
+html[data-style=editorial] .t.hi{padding:26px 0 10px}
+html[data-style=editorial] .hi h1{font-size:clamp(52px,7.4vw,110px);line-height:.9}
+html[data-style=editorial] .hi p{border-left:3px solid var(--coral);padding-left:18px}
+/* image and colour tiles keep their fill, square cornered, with a caption strip under */
+html[data-style=editorial] .art,html[data-style=editorial] .me{border-top:0;padding:0;overflow:hidden}
+html[data-style=editorial] .art .cap,html[data-style=editorial] .me figcaption{border-radius:0;left:0;bottom:0;max-width:100%}
+html[data-style=editorial] .me figcaption{width:100%;right:0}
+html[data-style=editorial] .demo,html[data-style=editorial] .stat.sun,html[data-style=editorial] .stat.coral,html[data-style=editorial] .contact{padding:26px;border-top:0}
+html[data-style=editorial] .demo{background:var(--teal)}
+html[data-style=editorial] .stat.sun{background:var(--sun)}html[data-style=editorial] .stat.coral{background:var(--coral)}
+html[data-style=editorial] #resume>.k::after{display:none}
+html[data-style=editorial] .demo .k,html[data-style=editorial] .contact .k{color:#fff}
+html[data-style=editorial] .stat.sun .k,html[data-style=editorial] .stat.coral .k{color:var(--dark)}
+html[data-style=editorial] .stat.sun .k::before,html[data-style=editorial] .stat.coral .k::before{color:var(--dark);background:none}
+html[data-style=editorial] .stat.sun .k::after,html[data-style=editorial] .stat.coral .k::after{background:var(--dark)}
+html[data-style=editorial] .stat .n{font-size:clamp(60px,6.4vw,88px)}
+html[data-style=editorial] .contact{background:var(--dark)}
+html[data-style=editorial] .pill,html[data-style=editorial] .demo .go{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700}
+html[data-style=editorial] .spark,html[data-style=editorial] .vid,html[data-style=editorial] .vid span,html[data-style=editorial] .chips span,html[data-style=editorial] .now li b,html[data-style=editorial] .dayb,html[data-style=editorial] .edcard,html[data-style=editorial] .cecard,html[data-style=editorial] .cecard .hi li,html[data-style=editorial] .cecard .hi .iss,html[data-style=editorial] .job .when.now,html[data-style=editorial] .allc summary,html[data-style=editorial] .cl a,html[data-style=editorial] .cl button,html[data-style=editorial] .game .frame{border-radius:0}
+html[data-style=editorial] .chips span{background:transparent;border-color:var(--ink)}
+/* the tools and Mym's Well lists read like a contents page */
+html[data-style=editorial] .tools{padding:22px 0 8px;gap:0}
+html[data-style=editorial] .tools .intro{padding:0 24px 0 0}
+html[data-style=editorial] .tools .ft,html[data-style=editorial] .mw li a{border-radius:0;background:transparent;border:0;border-left:1px solid var(--line);padding:4px 22px 10px}
+html[data-style=editorial] .tools .ft.y{background:transparent;color:inherit}
+html[data-style=editorial] .tools .ft.y b{color:var(--coral)}
+html[data-style=editorial] .tools .ft.y span{color:var(--mute)}
+html[data-style=editorial] .tools .ft b,html[data-style=editorial] .mw li h3{font-family:"Young Serif",serif;font-weight:400;font-size:21px}
+html[data-style=editorial] .tools .ft:hover b,html[data-style=editorial] .mw li a:hover h3{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+html[data-style=editorial] .mw ol{gap:0}
+html[data-style=editorial] .wr h3{font-family:"Young Serif",serif;font-weight:400;font-size:22px}
+html[data-style=editorial] .wr .arr{border-radius:0}
+@media(max-width:980px){html[data-style=editorial] .tools .ft{border-left:0;border-top:1px solid var(--line);padding:14px 0}}
+@media(max-width:600px){html[data-style=editorial] .t{padding:18px 0 6px;border-radius:0}html[data-style=editorial] .demo,html[data-style=editorial] .stat.sun,html[data-style=editorial] .stat.coral,html[data-style=editorial] .contact{padding:22px}}
+
+/* =========================================================
+   2. RIDGE: every row of tiles shares one climbing ridge line;
+      tiles are the ground under it, peaks are data points
+   ========================================================= */
+html[data-style=ridge] .bento{position:relative;row-gap:26px}
+html[data-style=ridge] .t{border-radius:0;border:0;padding-top:calc(28px + var(--rh,0px))}
+html[data-style=ridge] .t.hi{padding-top:calc(clamp(30px,4.2vw,56px) + var(--rh,0px))}
+html[data-style=ridge] .art,html[data-style=ridge] .me{padding-top:0}
+html[data-style=ridge] .ridgefx{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
+html[data-style=ridge] .ridgefx polyline{fill:none;stroke:var(--coral);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.6,.2,1)}
+html[data-style=ridge] .ridgefx circle{fill:var(--bg);stroke:var(--coral);stroke-width:2.5;transition:r .25s,opacity .5s;opacity:0}
+html[data-style=ridge] .ridgefx g.on circle{opacity:1}
+html[data-style=ridge] .ridgefx circle.hot{r:8;fill:var(--sun)}
+html[data-style=ridge] .ridgefx text{font:700 11px "Hanken Grotesk",sans-serif;fill:var(--mute);opacity:0;transition:opacity .25s}
+html[data-style=ridge] .ridgefx text.hot{opacity:1}
+html[data-style=ridge] .pill,html[data-style=ridge] .demo .go{border-radius:4px}
+html[data-style=ridge] .tools .ft,html[data-style=ridge] .mw li a,html[data-style=ridge] .cl a,html[data-style=ridge] .cl button,html[data-style=ridge] .spark,html[data-style=ridge] .vid,html[data-style=ridge] .edcard,html[data-style=ridge] .cecard,html[data-style=ridge] .cecard .hi li,html[data-style=ridge] .art .cap,html[data-style=ridge] .me figcaption,html[data-style=ridge] .chips span,html[data-style=ridge] .now li b,html[data-style=ridge] .allc summary{border-radius:4px}
+html[data-style=ridge] .tools .ft{clip-path:polygon(0 10px,100% 0,100% 100%,0 100%);padding-top:24px}
+html[data-style=ridge] .mw li a{clip-path:polygon(0 10px,100% 0,100% 100%,0 100%);padding-top:24px}
+html[data-style=ridge] .k::before,html[data-style=ridge] .k>span::before{width:12px;height:8px;border-radius:0;clip-path:polygon(0 100%,40% 30%,60% 60%,100% 0,100% 100%)}
+html[data-style=ridge] .demo:hover{transform:none}
+html[data-style=ridge].lift .bento>.t{opacity:1;translate:none}
+html[data-style=ridge] .t{transition:filter .2s}
+html[data-style=ridge] .t:hover{filter:brightness(1.03)}
+
+/* =========================================================
+   3. NOTEBOOK: index cards on a desk, ruled and taped
+   ========================================================= */
+html[data-style=notebook]{--paper:light-dark(#fffdf6,#1b2029);--rule:light-dark(#d7e2f0,#26303f);--margin:light-dark(#e9b9a0,#5a3c2a)}
+html[data-style=notebook] body{background:light-dark(#ebe6dc,#0b0e14)}
+html[data-style=notebook] .bgl{opacity:.25}
+html[data-style=notebook] .bento{gap:26px 22px;padding-top:10px}
+html[data-style=notebook] .t{border-radius:2px;border:0;box-shadow:0 1px 1px #0000000d,0 8px 20px -8px #00000040;overflow:visible;transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+html[data-style=notebook] .t:not(.art):not(.me):not(.demo):not(.stat):not(.contact){background-color:var(--paper);background-image:linear-gradient(90deg,transparent 0 30px,var(--margin) 30px 31.5px,transparent 31.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 14px;padding-left:52px}
+html[data-style=notebook] .t:hover{transform:rotate(0) translateY(-4px);box-shadow:0 2px 2px #0000000f,0 18px 34px -10px #00000055;z-index:3}
+html[data-style=notebook] .bento>.t:nth-child(4n+1){--tilt:-.7deg}
+html[data-style=notebook] .bento>.t:nth-child(4n+2){--tilt:.5deg}
+html[data-style=notebook] .bento>.t:nth-child(4n+3){--tilt:-.3deg}
+html[data-style=notebook] .bento>.t:nth-child(4n){--tilt:.8deg}
+html[data-style=notebook] .bento>.t.s12{--tilt:-.2deg}
+/* tape strip, with a tiny ridge drawn on it */
+html[data-style=notebook] .t::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:24px;translate:-50% 0;rotate:-2deg;background:light-dark(#e8b4507a,#e8b45055) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24'%3E%3Cpolyline points='22,17 34,11 42,14 54,7 62,10 74,5' fill='none' stroke='%230d132066' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100%;z-index:4;box-shadow:0 1px 2px #0002;pointer-events:none}
+html[data-style=notebook] .bento>.t:nth-child(odd)::before{left:22%;rotate:3deg}
+html[data-style=notebook] .t.hi::before,html[data-style=notebook] .art::before{left:auto;right:-14px;top:14px;rotate:42deg;translate:0 0;width:84px}
+html[data-style=notebook] .art,html[data-style=notebook] .me{padding:10px 10px 46px;background:var(--paper)}
+html[data-style=notebook] .art svg,html[data-style=notebook] .me img{border-radius:0}
+html[data-style=notebook] .me img{inset:10px 10px 46px;width:calc(100% - 20px);height:calc(100% - 56px)}
+html[data-style=notebook] .art{flex-direction:column;padding-bottom:72px}
+html[data-style=notebook] .art svg{flex:1;height:auto;min-height:300px}
+html[data-style=notebook] .art .wx{inset:10px 10px 72px;width:calc(100% - 20px);height:calc(100% - 82px)}
+html[data-style=notebook] .art .cap,html[data-style=notebook] .me figcaption{background:none;color:var(--ink);backdrop-filter:none;left:10px;right:10px;bottom:6px;border-radius:0;padding:6px 4px;max-width:none;width:auto}
+html[data-style=notebook] .art .cap .cm{color:var(--mute)}
+html[data-style=notebook] .art .dayb{background:transparent;color:var(--ink);border:1.5px solid currentColor;border-radius:3px}
+html[data-style=notebook] .k{text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:700;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+html[data-style=notebook] .k::before,html[data-style=notebook] .k>span::before{border-radius:50%;width:8px;height:8px}
+html[data-style=notebook] .hi h1,html[data-style=notebook] .t h2{line-height:1.05}
+html[data-style=notebook] .hi p{line-height:32px;margin:16px 0 28px}
+html[data-style=notebook] .wr li a{border-top:0;padding:12px 0}
+html[data-style=notebook] .pill,html[data-style=notebook] .demo .go{border-radius:3px}
+html[data-style=notebook] .tools .ft,html[data-style=notebook] .mw li a{border-radius:2px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 4px 10px -6px #0004;transition:transform .25s}
+html[data-style=notebook] .tools .ft:nth-of-type(2),html[data-style=notebook] .mw li:nth-child(2) a{transform:rotate(1deg)}
+html[data-style=notebook] .tools .ft:nth-of-type(3),html[data-style=notebook] .mw li:nth-child(3) a{transform:rotate(-1deg)}
+html[data-style=notebook] .tools .ft:hover,html[data-style=notebook] .mw li a:hover{transform:rotate(0) translateY(-3px);border-color:var(--coral)}
+html[data-style=notebook] .tools .ft.y{background:var(--sun)}
+html[data-style=notebook] .chips span{border-radius:2px;background:var(--paper);border:1px dashed var(--mute)}
+html[data-style=notebook] .chips.data span:nth-child(-n+3){border-style:solid}
+html[data-style=notebook] .chips.cr span:nth-child(-n+2){border-style:solid}
+html[data-style=notebook] .spark,html[data-style=notebook] .vid,html[data-style=notebook] .vid span,html[data-style=notebook] .now li b,html[data-style=notebook] .edcard,html[data-style=notebook] .cecard,html[data-style=notebook] .cecard .hi li,html[data-style=notebook] .cl a,html[data-style=notebook] .cl button,html[data-style=notebook] .allc summary,html[data-style=notebook] .wr .arr,html[data-style=notebook] .game .frame{border-radius:3px}
+html[data-style=notebook] .demo:hover{transform:rotate(0) translateY(-4px)}
+@media(max-width:600px){html[data-style=notebook] .t:not(.art):not(.me):not(.demo):not(.stat):not(.contact){padding-left:44px;background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}html[data-style=notebook] .t{border-radius:2px}}
+
+/* the scroll lift uses translate, which composes with the tilt above */
+@media (prefers-reduced-motion:reduce){html[data-style=notebook] .t{transform:none}}
+html[data-style=ridge] .bento>.ridgefx{grid-column:auto!important;grid-row:auto!important}
+@media(max-width:560px){.stylesw span{display:none}.stylesw button{padding:8px 10px}}
