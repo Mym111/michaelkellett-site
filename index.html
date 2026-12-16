@@ -66,8 +66,18 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .clock i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px #2ecc7133;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #2ecc7111}}
 @media(max-width:520px){.clock span.where{display:none}}
+/* nav: index-card divider tabs */
+.bar .name{margin-right:0}
+.tabs{display:flex;gap:6px;margin:0 auto 0 18px;align-self:flex-end;padding-top:10px}
+.tabs a{position:relative;display:block;padding:9px 14px 10px;font:700 11.5px ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mute);background:light-dark(#fffdf6,#1b2029);border-radius:4px 4px 0 0;box-shadow:0 -1px 0 light-dark(#0000000d,#ffffff10),0 -4px 10px -6px #00000030;translate:0 4px;transition:translate .2s,color .2s}
+.tabs a::before{content:"";position:absolute;left:8px;right:8px;top:0;height:3px;background:var(--coral);transform:scaleX(0);transition:transform .25s}
+.tabs a:hover,.tabs a:focus-visible,.tabs a.on{translate:0 0;color:var(--ink)}
+.tabs a:hover::before,.tabs a.on::before{transform:scaleX(1)}
+.tabs a:nth-child(2){rotate:-.6deg}.tabs a:nth-child(4){rotate:.5deg}
+@media(max-width:900px){header.bar .wrap{flex-wrap:wrap;row-gap:0}.bar .name{margin-right:auto}.tabs{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tabs a{flex:none;padding:9px 11px 10px;letter-spacing:.08em}}
+#demo,#tools,#writing,#resume,#contact,#insta{scroll-margin-top:24px}
 </style>
-<header class="bar"><div class="wrap"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%"><polyline class="mm" points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mk" d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="md" cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></span><span class="name">Michael Kellett</span><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
+<header class="bar"><div class="wrap"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%"><polyline class="mm" points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mk" d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="md" cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></span><span class="name">Michael Kellett</span><nav class="tabs" aria-label="Sections"><a href="#demo">Demo</a><a href="#tools">Tools</a><a href="#writing">Writing</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
 <style>
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-bottom:14px}
@@ -154,7 +164,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
   <img src="me.jpg" alt="Michael Kellett" width="800" height="800">
   <figcaption><b>That's me.</b> Stratford, Ontario</figcaption>
  </figure>
- <a class="t s6 demo" href="preview.html">
+ <a class="t s6 demo" id="demo" href="preview.html">
   <div>
    <div class="k">Live demo</div>
    <h2>Drop in a spreadsheet. Get a report back.</h2>
@@ -180,7 +190,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:980px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools .intro{grid-column:1/-1}}
 @media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr)}}
 </style>
- <div class="t s12 tools"><div class="intro"><div><div class="k">Free tools · nothing leaves your browser</div><h2>Useful tools, <span class="serif">free.</span></h2></div><a class="all" href="tools.html">See all free tools →</a></div><a class="ft y" href="preview.html"><b>Spreadsheet to report</b><span>Drop in a sheet, get a one-page report with charts.</span><i>Try it →</i></a><a class="ft" href="query.html"><b>Query a file with SQL</b><span>Ask questions of your own spreadsheets.</span><i>Open →</i></a><a class="ft" href="convert.html"><b>CSV, Excel, JSON and PDF</b><span>Convert a spreadsheet in any direction.</span><i>Open →</i></a></div>
+ <div class="t s12 tools" id="tools"><div class="intro"><div><div class="k">Free tools · nothing leaves your browser</div><h2>Useful tools, <span class="serif">free.</span></h2></div><a class="all" href="tools.html">See all free tools →</a></div><a class="ft y" href="preview.html"><b>Spreadsheet to report</b><span>Drop in a sheet, get a one-page report with charts.</span><i>Try it →</i></a><a class="ft" href="query.html"><b>Query a file with SQL</b><span>Ask questions of your own spreadsheets.</span><i>Open →</i></a><a class="ft" href="convert.html"><b>CSV, Excel, JSON and PDF</b><span>Convert a spreadsheet in any direction.</span><i>Open →</i></a></div>
  <div class="t s3 stat coral"><div class="k">Before BI</div><div class="n">11 yrs</div><p>IT specialist and data analyst at Impres Pharma.</p></div>
 
 <style>
@@ -208,7 +218,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .vid span{position:absolute;inset:auto auto 10px 10px;background:#0c1112cc;color:#fff;font-size:13px;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 .vid::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-40%,-50%);border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;filter:drop-shadow(0 2px 6px #0008)}
 </style>
- <div class="t s7 wr"><div class="k">Writing · on Mym111</div><ol id="arts"></ol><a class="pill" style="margin-top:18px" href="https://mym111.com/blog/">All articles</a></div>
+ <div class="t s7 wr" id="writing"><div class="k">Writing · on Mym111</div><ol id="arts"></ol><a class="pill" style="margin-top:18px" href="https://mym111.com/blog/">All articles</a></div>
  <div class="t s5"><div class="k">Video & 3D</div><div class="vids" id="vids"></div><a class="pill" style="margin-top:16px" href="https://www.youtube.com/channel/UC7XkWT21eS0eCG8sJqH46zw">YouTube channel</a></div>
 <style>
 .mw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
@@ -225,6 +235,25 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:700px){.mw ol{grid-template-columns:minmax(0,1fr)}}
 </style>
  <section class="t s12 mw" aria-labelledby="mwH"><div class="intro"><div class="k">Writing · on Mym's Well</div><div class="mwt"><img src="mymswell-logo.webp" width="64" height="64" alt="Mym's Well logo"><h2 id="mwH">Mym's <span class="serif">Well</span></h2></div><p>A tabletop RPG and storytelling blog I run.</p><a class="pill" href="https://mymswell.com/">Visit Mym's Well</a></div><ol id="mwPosts" aria-label="Latest posts on Mym's Well"></ol></section>
+
+<style>
+/* Instagram: a few chosen photos, pinned like prints. Photos live in assets/ig/; each links to its post. */
+.ig{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center}
+.ig h2{font-size:clamp(28px,3.2vw,38px)}
+.ig .intro p{color:var(--mute);margin:12px 0 18px}
+.ig ol{list-style:none;margin:0;padding:8px 0 4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.ig li a{display:block;padding:8px 8px 10px;background:light-dark(#fff,#232a35);box-shadow:0 1px 1px #0000000f,0 8px 18px -8px #00000050;text-decoration:none;rotate:var(--r,0deg);transition:rotate .3s,translate .3s}
+.ig li a:hover,.ig li a:focus-visible{rotate:0deg;translate:0 -6px}
+.ig li:nth-child(1){--r:-2.2deg}.ig li:nth-child(2){--r:1.6deg}.ig li:nth-child(3){--r:-1deg}.ig li:nth-child(4){--r:2.4deg}.ig li:nth-child(5){--r:-1.6deg}
+.ig .ph{display:block;aspect-ratio:4/5;overflow:hidden;position:relative;background:linear-gradient(150deg,var(--sun),var(--coral) 55%,var(--teal))}
+.ig li:nth-child(even) .ph{background:linear-gradient(200deg,#2f6aa3,var(--teal-d) 60%,#0d1320)}
+.ig .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ig .ph em{position:absolute;inset:0;display:grid;place-items:center;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#fff9;font-style:normal}
+.ig .cap{display:block;margin-top:8px;font-family:"Young Serif",serif;font-size:14px;line-height:1.25;color:var(--ink)}
+@media(max-width:980px){.ig{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ig ol{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;padding:14px 6px 18px;margin:0 -6px;scroll-snap-type:x mandatory;scrollbar-width:thin}.ig li{scroll-snap-align:start}}
+</style>
+ <section class="t s12 ig" id="insta" aria-labelledby="igH"><div class="intro"><div class="k">Off the clock · on Instagram</div><h2 id="igH">The frog <span class="serif">and</span> the mushroom</h2><p>A few of my favourite posts.</p><a class="pill" href="https://www.instagram.com/thefrogandthemushroom/">See more on Instagram ↗</a></div><ol id="igPosts" aria-label="Some of my Instagram posts"></ol></section>
 
 <style>
 .game[hidden]{display:none!important}
@@ -349,7 +378,11 @@ fetch('https://mymswell.com/wp-json/wp/v2/posts?per_page=3&_fields=title,link,da
 }).catch(()=>{});
 }
 
-$('#vids').innerHTML=[['qoNc28gbaIE','3D modelling'],['OOMWKbtgpSg','Video'],['zPsZVyLmkY0','Video'],['KooeWBho3PI','Video']].map(([id,t])=>`<a class="vid" href="https://www.youtube.com/watch?v=${esc(id)}" aria-label="Watch: ${esc(t)}"><img loading="lazy" alt="" src="https://img.youtube.com/vi/${esc(id)}/hqdefault.jpg" onerror="this.remove()"><span>${esc(t)}</span></a>`).join('');
+/* Instagram picks: [photo in assets/ig/, link to the post, short caption]. To change one, replace its photo and link. */
+const IG=[['assets/ig/neigh.jpg','https://www.instagram.com/p/DW5W-B_j8J5/','Neigh'],['assets/ig/daisies.jpg','https://www.instagram.com/p/DUzpdVHDWiG/','Daisies'],['assets/ig/garden-flowers.jpg','https://www.instagram.com/p/DUrrprmjKBw/','Garden flowers'],['assets/ig/peony.jpg','https://www.instagram.com/p/DMBbV4kyORW/','Peony'],['assets/ig/hydrangea.jpg','https://www.instagram.com/p/DL4-C2YMnFp/','Hydrangea']];
+$('#igPosts').innerHTML=IG.map(([img,u,c],i)=>`<li><a href="${esc(u)}"><span class="ph">${img?`<img src="${esc(img)}" alt="${esc(c)}" loading="lazy" width="480" height="600">`:`<em>Photo ${i+1}</em>`}</span><span class="cap">${esc(c)}</span></a></li>`).join('');
+
+$('#vids').innerHTML=[['qoNc28gbaIE','3D modelling'],['N1Lq_X1Gcb4','Art study'],['zPsZVyLmkY0','Video'],['KooeWBho3PI','Video']].map(([id,t])=>`<a class="vid" href="https://www.youtube.com/watch?v=${esc(id)}" aria-label="Watch: ${esc(t)}"><img loading="lazy" alt="" src="https://img.youtube.com/vi/${esc(id)}/hqdefault.jpg" onerror="this.remove()"><span>${esc(t)}</span></a>`).join('');
 
 $('#jobs').innerHTML=[
  ['Feb 2025 – now','Business Intelligence Analyst','OTIP · Waterloo, Ontario','Power BI reports and semantic models, Microsoft Fabric engineering, and Power Platform automation for teams across the organisation.',1],
