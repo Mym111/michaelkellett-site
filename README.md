@@ -18,3 +18,10 @@ Portfolio site
 | text.html | Word and character counter | none |
 
 New tool pages share `assets/tool.css` and `assets/tool.js`.
+
+## Demos
+
+| Page | What it does |
+|---|---|
+| preview.html | Spreadsheet to report (analytics demo) |
+| shop.html | Shop builder: edit a sample store's name, products, prices and colours and watch it update live. No libraries; share links put the shop's text in the URL hash, photos stay in the browser. |
