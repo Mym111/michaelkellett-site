@@ -175,6 +175,22 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
  </a>
  <div class="t s3 stat sun"><div class="k">Certifications</div><div class="n">87</div><p>Power BI, Fabric, SQL, AI, leadership, writing and psychology. I like learning things properly.</p></div>
 <style>
+.shopd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;text-decoration:none;color:inherit}
+.shopd p{color:var(--mute);margin:12px 0 18px;max-width:34em}
+.shopd h2{font-size:clamp(26px,3vw,36px)}
+.shopd .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px;border-radius:6px;background:#fbf6ee;border:1px solid #3a2a1424;box-shadow:0 10px 24px -16px #0006;rotate:.6deg}
+.shopd .mini b{grid-column:1/-1;font:400 19px "Young Serif",serif;color:#221d17;display:flex;justify-content:space-between;align-items:center}
+.shopd .mini b span{font:700 12px "Hanken Grotesk",sans-serif;background:#b5653a;color:#fff;border-radius:99px;padding:3px 10px}
+.shopd .mini i{display:block;aspect-ratio:1;border-radius:8px;background:#f1e1d3 center/62% no-repeat}
+.shopd .mini small{display:block;font:600 12px "Hanken Grotesk",sans-serif;color:#6c645a;margin-top:5px}
+.shopd:hover .mini{rotate:0deg}
+@media(max-width:700px){.shopd{grid-template-columns:minmax(0,1fr)}}
+</style>
+ <a class="t s12 shopd" id="shop" href="shop.html">
+  <div><div class="k">Live demo · shop websites</div><h2>Build a shop <span class="serif">in a</span> minute.</h2><p>Type in a shop name, products and prices, pick your colours, and watch a small online store build itself as you go. Then try it like a customer, on a computer or a phone.</p><span class="pill solid">Try the shop builder →</span></div>
+  <div class="mini" aria-hidden="true"><b>Ridge &amp; Kiln <span>Cart 2</span></b><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 34h38v30a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z' fill='%23b5653a'/%3E%3Cpath d='M66 42h6a8 8 0 0 1 0 16h-6' fill='none' stroke='%23b5653a' stroke-width='5'/%3E%3C/svg%3E&quot;)"></i><small>Morning mug · $34</small></div><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M42 20h16v8c0 4 12 10 12 26 0 14-8 24-20 24S30 68 30 54c0-16 12-22 12-26z' fill='%23b5653a'/%3E%3C/svg%3E&quot;)"></i><small>Bud vase · $42</small></div><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 46h60c0 18-14 30-30 30S20 64 20 46z' fill='%23b5653a'/%3E%3Cellipse cx='50' cy='46' rx='30' ry='6' fill='%23b5653a'/%3E%3C/svg%3E&quot;)"></i><small>Serving bowl · $58</small></div></div>
+ </a>
+<style>
 .tools{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1.1fr));gap:14px;align-items:stretch;padding:22px}
 .tools .intro{padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .tools .k{margin:0 0 8px}
