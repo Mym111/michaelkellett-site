@@ -60,16 +60,16 @@
 <header class="hero"><div class="wrap"><div class="tile">
  <div>
   <h1 id="h1">Merge, split <span class="serif">and</span> reorder PDFs.</h1>
-  <p class="lead" id="lead">Drop in PDFs or images. Drag pages into order, rotate or remove them, then download one PDF, just the pages you picked, or every page as its own file.</p>
+  <p class="lead" id="lead">Drop in PDFs, Word documents, spreadsheets or images. Drag pages into order, rotate or remove them, then download one PDF, just the pages you picked, or every page as its own file.</p>
   <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your files never leave your computer.</b> Everything happens in your browser. Nothing is uploaded, stored or sent anywhere.</span></div>
  </div>
  <div>
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop PDFs or images here, or press Enter to choose files">
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop PDFs, documents or images here, or press Enter to choose files">
    <span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></span>
-   <strong>Drop PDFs or images here</strong>
-   <span class="mute">or click to choose · .pdf, .jpg, .png, .heic, .webp</span>
+   <strong id="dropTitle">Drop PDFs, documents or images here</strong>
+   <span class="mute" id="dropHint">or click to choose · PDFs, Word, Excel, CSV, text and images</span>
   </div>
-  <input type="file" id="file" multiple accept=".pdf,application/pdf,image/*,.heic,.heif" hidden>
+  <input type="file" id="file" multiple accept=".pdf,application/pdf,image/*,.heic,.heif,.docx,.docm,.xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.md,.markdown,.html,.htm" hidden>
   <div class="status" id="status" role="status" aria-live="polite"></div>
  </div>
 </div></div></header>
@@ -81,7 +81,7 @@
    <div><label class="lab" for="range">Select pages</label><div class="row"><input type="text" id="range" placeholder="e.g. 1-3, 5" inputmode="numeric"><button class="btn ghost sm" id="rangeGo" type="button">Select</button></div></div>
    <button class="btn ghost sm" id="all" type="button">Select all</button>
    <button class="btn ghost sm" id="none" type="button">Clear</button>
-   <div id="sizeBox" hidden><label class="lab" for="size">Image page size</label><select id="size"><option value="fit">Fit to the image</option><option value="letter">Letter (8.5 × 11 in)</option><option value="a4">A4</option></select></div>
+   <div id="sizeBox" hidden><label class="lab" for="size">Page size</label><select id="size"><option value="fit">Auto</option><option value="letter">Letter (8.5 × 11 in)</option><option value="a4">A4</option></select></div>
    <button class="btn ghost sm" id="more" type="button">+ Add files</button>
   </div>
  </div>
@@ -96,9 +96,10 @@
  <div class="status" id="status2" role="status" aria-live="polite"></div>
 </section></div></main>
 
-<footer><div class="wrap">Built by Michael Kellett with the open-source pdf-lib and PDF.js libraries. Files you add are processed only in this browser tab and are gone when you close it. <a href="/tools.html">More free tools</a>.</div></footer>
+<footer><div class="wrap">Built by Michael Kellett with the open-source pdf-lib, PDF.js, pdfmake, Mammoth and SheetJS libraries. Files you add are processed only in this browser tab and are gone when you close it. <a href="/tools.html">More free tools</a>.</div></footer>
 
 <script src="/assets/tool.js"></script>
+<script src="/assets/topdf.js"></script>
 <script>
 {
 const {$,esc}=T;
@@ -107,16 +108,18 @@ const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.mi
 const PDFJS_WORKER='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs';
 const FFLATE='https://cdn.jsdelivr.net/npm/fflate@0.8.4/umd/index.js';
 const st=(m,e)=>T.status($('#status'),m,e), st2=(m,e)=>T.status($('#status2'),m,e);
-const imagesMode=location.hash==='#images';
-if(imagesMode){$('#h1').innerHTML='Turn images <span class="serif">into a</span> PDF.';$('#lead').textContent='Drop in photos, scans or screenshots, including iPhone HEIC photos. Drag them into order, rotate any that are sideways, and download one PDF with an image on each page.';document.title='Images to PDF · Michael Kellett'}
+const convertMode=/^#(images|convert)$/.test(location.hash);
+if(convertMode){$('#h1').innerHTML='Turn anything <span class="serif">into a</span> PDF.';$('#lead').textContent='Drop in Word documents, spreadsheets, CSV or text files, photos, scans or screenshots (iPhone HEIC photos too). Put them in order, rotate anything sideways, and download one PDF.';$('#dropTitle').textContent='Drop documents or images here';$('#dropHint').textContent='or click to choose · .docx, .xlsx, .csv, .txt, .md, .jpg, .png, .heic';document.title='PDF converter: Word, Excel and images to PDF · Michael Kellett'}
 
-const files=[];      // {name, kind:'pdf'|'img', bytes, doc(pdf-lib), pjs(pdf.js), img:{bytes,type,w,h}}
+const files=[];      // {name, kind:'pdf'|'img', bytes, doc(pdf-lib), pjs(pdf.js), img:{bytes,type,w,h}, src(original document), paper}
 let pages=[];        // {id, f, i, rot, sel, base}
 let uid=0, pdfjs=null;
 
 const pdfjsLib=()=>pdfjs||(pdfjs=import(PDFJS).then(m=>{m.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;return m}).catch(()=>null));
 
+const docPaper=()=>$('#size').value==='fit'?ToPDF.paper():$('#size').value;
 async function addFiles(list){
+ const notes=[];
  st('Opening '+(list.length>1?list.length+' files':list[0].name)+'…');
  try{await T.script(PDFLIB)}catch(e){st(e.message,true);return}
  let added=0;const errs=[];
@@ -132,16 +135,24 @@ async function addFiles(list){
     const n=doc.getPageCount();
     for(let i=0;i<n;i++)pages.push({id:++uid,f,i,rot:0,sel:false,base:doc.getPage(i).getRotation().angle||0});
     added+=n;
+   }else if(ToPDF.kind(file)){
+    st('Converting '+file.name+' to PDF…');
+    const paper=docPaper(),bytes=await ToPDF.convert(file,paper,m=>notes.push(m));
+    const doc=await PDFLib.PDFDocument.load(bytes);
+    const f=files.push({name:file.name,kind:'pdf',bytes,doc,src:file,paper})-1;
+    const n=doc.getPageCount();
+    for(let i=0;i<n;i++)pages.push({id:++uid,f,i,rot:0,sel:false,base:0});
+    added+=n;
    }else if(T.isImage(file)){
     files.push(null);const f=files.length-1;
     files[f]={name:file.name,kind:'img',img:await prepImage(file)};
     pages.push({id:++uid,f,i:0,rot:0,sel:false,base:0});added++;
-   }else throw new Error(file.name+' is not a PDF or an image.');
-  }catch(e){errs.push(e.message)}
+   }else{const u=ToPDF.unsupported(file);throw new Error(u?`${file.name}: ${u} can't be converted here yet. Save it as .docx or PDF from the app that made it, then add it again.`:file.name+' is not a PDF, document or image this tool can open.')}
+  }catch(e){console.error(e);errs.push(e.message.includes(file.name)||/could not load/.test(e.message)?e.message:file.name+" couldn't be converted.")}
  }
  render();
  st(errs.length?errs.join(' '):'',!!errs.length);
- if(added){$('#work').hidden=false;if(!errs.length)st(`Added ${added} page${added===1?'':'s'}.`)}
+ if(added){$('#work').hidden=false;if(!errs.length)st(`Added ${added} page${added===1?'':'s'}.`+(notes.length?' '+notes.join(' '):''))}
  thumbs();
 }
 
@@ -175,7 +186,7 @@ function render(){
  const sel=pages.filter(p=>p.sel).length;
  $('#count').textContent=`${pages.length} page${pages.length===1?'':'s'}`+(sel?` · ${sel} selected`:'');
  $('#dlSel').disabled=!sel;$('#dlAll').disabled=$('#dlSplit').disabled=!pages.length;
- $('#sizeBox').hidden=!pages.some(p=>files[p.f].kind==='img');
+ $('#sizeBox').hidden=!pages.some(p=>files[p.f].kind==='img'||files[p.f].src);
 }
 function turn(p){const el=$('#th'+p.id)?.firstElementChild;if(el&&!el.classList.contains('ph'))el.style.transform=p.rot?`rotate(${p.rot}deg) scale(${p.rot%180?.75:1})`:''}
 
@@ -255,6 +266,20 @@ $('#more').onclick=()=>$('#file').click();
 $('#reset').onclick=()=>{pages=[];files.length=0;$('#work').hidden=true;st('');st2('')};
 
 const SIZES={letter:[612,792],a4:[595.28,841.89]};
+/* Documents are laid out for a paper size, so lay them out again when it changes. */
+let relaying=null;
+async function relayDocs(){
+ const paper=docPaper(),todo=files.map((f,k)=>f&&f.src&&f.paper!==paper&&pages.some(p=>p.f===k)?k:-1).filter(k=>k>=0);
+ for(const k of todo){
+  const f=files[k];st2('Laying out '+f.name+' again…');
+  const bytes=await ToPDF.convert(f.src,paper),doc=await PDFLib.PDFDocument.load(bytes);
+  Object.assign(f,{bytes,doc,paper,pjs:null});
+  const at=pages.findIndex(p=>p.f===k);pages=pages.filter(p=>p.f!==k);
+  pages.splice(at,0,...Array.from({length:doc.getPageCount()},(_,i)=>({id:++uid,f:k,i,rot:0,sel:false,base:0})));
+ }
+ if(todo.length){render();thumbs();st2('')}
+}
+$('#size').addEventListener('change',()=>{relaying=relayDocs().catch(e=>{console.error(e);st2('Sorry, that did not work: '+e.message,true)})});
 async function build(list){
  const {PDFDocument,degrees}=PDFLib;const out=await PDFDocument.create();
  const embeds=new Map();
@@ -278,16 +303,16 @@ async function build(list){
 }
 function outName(suffix){
  const used=[...new Set(pages.map(p=>p.f))].map(i=>files[i]);
- const base=used.length===1?used[0].name.replace(/\.[^.]+$/,''):used.every(f=>f.kind==='img')?'images':'merged';
+ const base=used.length===1?used[0].name.replace(/\.[^.]+$/,''):used.every(f=>f.kind==='img')?'images':used.every(f=>f.kind==='img'||f.src)?'converted':'merged';
  return base+suffix+'.pdf';
 }
 async function run(btn,fn){
  const all=document.querySelectorAll('.outs button');all.forEach(b=>b.disabled=true);
  st2('Building your PDF…');
- try{await fn();st2('Done. Check your downloads.')}catch(e){console.error(e);st2('Sorry, that did not work: '+e.message,true)}
- finally{render()}
+ try{if(relaying)await relaying;await fn();st2('Done. Check your downloads.')}catch(e){console.error(e);st2('Sorry, that did not work: '+e.message,true)}
+ finally{render();$('#reset').disabled=false}
 }
-$('#dlAll').onclick=()=>run(0,async()=>{const used=new Set(pages.map(p=>p.f));const one=used.size===1&&files[[...used][0]].kind==='pdf';T.save(new Blob([await build(pages)],{type:'application/pdf'}),outName(one?'-edited':''))});
+$('#dlAll').onclick=()=>run(0,async()=>{const used=new Set(pages.map(p=>p.f));const one=used.size===1&&files[[...used][0]].kind==='pdf'&&!files[[...used][0]].src;T.save(new Blob([await build(pages)],{type:'application/pdf'}),outName(one?'-edited':''))});
 $('#dlSel').onclick=()=>run(0,async()=>{const sel=pages.filter(p=>p.sel);T.save(new Blob([await build(sel)],{type:'application/pdf'}),outName('-pages'))});
 $('#dlSplit').onclick=()=>run(0,async()=>{
  await T.script(FFLATE);
