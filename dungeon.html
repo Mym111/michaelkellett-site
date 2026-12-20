@@ -755,15 +755,18 @@ function frame(t){
     const i=ty*S.w+tx;let c=white?S.white[i]:S.lv[stun?Math.min(7,l+2):l][i];if(!c)continue;const j=y*VW+x;
     if(S.trans&&!white){const b=buf[j];c=((((c&0xfefefe)>>>1)+((b&0xfefefe)>>>1))|0xff000000)>>>0}
     if(stun&&((x+y+((t/120)|0))&3)===0)c=0xffffc07a;buf[j]=c}}}
- ctx.putImageData(img,0,0);
- // held weapon
- if(state!=='title'){const W=SP[P.weapon].cv;const sw=t-swingT<200?Math.sin((t-swingT)/200*Math.PI):0;const wb=t-walkT<260?Math.sin((t-walkT)/260*Math.PI)*3:0;
-  ctx.save();ctx.translate(VW-14-sw*46,VH+10-sw*34+wb);ctx.rotate(-sw*.5);ctx.scale(-2.2,2.2);ctx.drawImage(W,-2,-30);ctx.restore()}
+ // held weapon, written straight into the frame (flipped, 2x) so there's only one draw per frame
+ if(state!=='title'){const S=SP[P.weapon],A=S.lv[0];const sw=t-swingT<200?Math.sin((t-swingT)/200*Math.PI):0;const wb=t-walkT<260?Math.sin((t-walkT)/260*Math.PI)*3:0;
+  const left=Math.round(VW-76-sw*46),top=Math.round(VH-52-sw*34+wb);
+  for(let y=0;y<64;y++){const yy=top+y;if(yy<0||yy>=VH)continue;const row=(y>>1)*S.w;for(let x=0;x<64;x++){const xx=left+x;if(xx<0||xx>=VW)continue;const c=A[row+(S.w-1-(x>>1))];if(c)buf[yy*VW+xx]=c}}}
  // popups
  pops=pops.filter(p=>t-p.t0<800);for(const p of pops){const k=(t-p.t0)/800;drawText(p.text,VW/2,p.y-k*16,2,p.color,k>.7?1-(k-.7)/.3:1)}
+ ctx.putImageData(img,0,0);
 }
-function drawText(s,x,y,sc,col,alpha=1){const w=s.length*4*sc-sc;let px=Math.round(x-w/2);ctx.globalAlpha=alpha;
- for(const pass of [0,1]){let xx=px;ctx.fillStyle=pass?col:'#000';for(const ch of s){const g=FONT[ch]||(ch==='<'?'001010100010001':ch==='3'?FONT['3']:null);if(g)for(let i=0;i<15;i++)if(g[i]==='1')ctx.fillRect(xx+(i%3)*sc+(pass?0:sc*.5),Math.round(y)+((i/3)|0)*sc+(pass?0:sc*.5),sc,sc);xx+=4*sc}}ctx.globalAlpha=1}
+const colU={};const toU=c=>colU[c]||(colU[c]=(()=>{const [r,g,b]=hex(c);return pack(r,g,b)})());
+function drawText(s,x,y,sc,col,alpha=1){const w=s.length*4*sc-sc;const px0=Math.round(x-w/2),py=Math.round(y);const cu=toU(col),bk=0xff000000;
+ for(const pass of [0,1]){let xx=px0;const c=pass?cu:bk,o=pass?0:1;for(const ch of s){const g=FONT[ch]||(ch==='<'?'001010100010001':null);if(g)for(let i=0;i<15;i++)if(g[i]==='1'){const bx=xx+(i%3)*sc+o,by=py+((i/3)|0)*sc+o;
+  for(let j=0;j<sc;j++)for(let k=0;k<sc;k++){const X=bx+k,Y=by+j;if(X<0||Y<0||X>=VW||Y>=VH)continue;if(alpha<1&&((X+Y)&1)&&alpha<.5)continue;buf[Y*VW+X]=c}}xx+=4*sc}}}
 function loop(t){frame(t);requestAnimationFrame(loop)}
 
 /* ---------- input ---------- */
