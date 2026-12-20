@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text from image (free OCR) · Michael Kellett</title>
+<meta name="description" content="Pull the text out of a photo, screenshot or scan, free. Copy it or download it as a text file. The OCR runs in your browser, so your images never leave your computer.">
+<link rel="canonical" href="https://michaelkellett.com/ocr.html">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="Text from image (free OCR) · Michael Kellett">
+<meta property="og:description" content="Pull the text out of a photo, screenshot or scan. Your images never leave your browser.">
+<meta property="og:url" content="https://michaelkellett.com/ocr.html">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text from image (free OCR) · Michael Kellett">
+<meta name="twitter:description" content="Pull the text out of a photo, screenshot or scan. Your images never leave your browser.">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+.prog{height:10px;border-radius:99px;background:var(--panel);overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
+.ogrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px;align-items:start}
+.side{display:grid;gap:14px}
+.thumbs{display:grid;gap:10px}
+.th{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border-radius:16px;background:var(--panel)}
+.th img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+.th b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.th .m{font-size:13px;color:var(--mute)}
+.th .er{font-size:13px;color:var(--err);font-weight:600}
+#out{min-height:440px;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:16px 18px;border-radius:18px}
+.hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hd b{font-size:20px}
+kbd{font:600 13px ui-monospace,Menlo,monospace;padding:1px 6px;border-radius:6px;border:1px solid var(--line);background:var(--tile)}
+@media(max-width:900px){.ogrid{grid-template-columns:minmax(0,1fr)}#out{min-height:280px}}
+</style>
+</head>
+<body>
+<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/#contact" style="font-weight:600">Contact</a></nav></div></div>
+
+<header class="hero"><div class="wrap"><div class="tile">
+ <div>
+  <h1>Text <span class="serif">from</span> image.</h1>
+  <p class="lead">Pull the words out of a screenshot, a photo of a page, or a scanned letter, then copy them or save them as a text file. Free, with no sign-up.</p>
+  <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your images never leave your computer.</b> The text is read inside your browser. Nothing is uploaded, stored or sent anywhere.</span></div>
+ </div>
+ <div>
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop images here, or press Enter to choose them">
+   <span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8h8M12 8v8"/></svg></span>
+   <strong>Drop an image here</strong>
+   <span class="mute">or click to choose, or paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> · JPG, PNG, WebP, HEIC</span>
+  </div>
+  <input type="file" id="file" multiple accept="image/*,.heic,.heif" hidden>
+  <div style="margin-top:14px"><label class="lab" for="lang" style="font-size:14px">Language of the text</label>
+   <select id="lang">
+    <option value="eng" selected>English</option>
+    <option value="fra">French</option>
+    <option value="eng+fra">English and French</option>
+    <option value="spa">Spanish</option>
+    <option value="deu">German</option>
+    <option value="ita">Italian</option>
+    <option value="por">Portuguese</option>
+    <option value="nld">Dutch</option>
+   </select>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="prog" id="prog" hidden><i id="bar"></i></div>
+ </div>
+</div></div></header>
+
+<main class="work" id="work" hidden><div class="wrap"><div class="ogrid">
+ <aside class="side">
+  <section class="tile" aria-label="Your images" style="padding:22px">
+   <div class="k">Images</div>
+   <div class="thumbs" id="thumbs"></div>
+   <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="more" type="button">+ Add images</button><button class="btn ghost sm" id="clear" type="button">Start over</button></div>
+  </section>
+  <section class="tile opts" aria-label="Options" style="padding:22px">
+   <label class="chk"><input type="checkbox" id="join"> Join lines into paragraphs</label>
+   <p class="note">Works best on clear printed text that's straight and in focus. Messy handwriting, tiny print and busy backgrounds may come out garbled, so give the result a quick read.</p>
+  </section>
+ </aside>
+ <section class="tile" aria-label="Text found">
+  <div class="hd"><div><div class="k" style="margin:0 0 4px">Text found</div><b id="sum">Reading…</b></div>
+   <div class="row"><button class="btn ghost sm" id="copy" type="button" disabled>Copy</button><button class="btn go" id="dl" type="button" disabled>Download .txt</button></div></div>
+  <label class="lab" for="out" style="position:absolute;left:-9999px">Text found in your images</label>
+  <textarea id="out" spellcheck="false" placeholder="The text will appear here. You can edit it before you copy or download it."></textarea>
+ </section>
+</div></div></main>
+
+<footer><div class="wrap">Built by Michael Kellett with the open-source <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a> library (Apache-2.0). The reading engine and language file download once, then your browser keeps them. <a href="/tools.html">More free tools</a>.</div></footer>
+
+<script src="/assets/tool.js"></script>
+<script>
+{
+const {$,esc}=T;
+const LIB='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
+const st=(m,e)=>T.status($('#status'),m,e);
+let items=[],uid=0,worker=null,wlang='',queue=Promise.resolve();
+
+function prog(p){$('#prog').hidden=p==null;if(p!=null)$('#bar').style.width=Math.round(p*100)+'%'}
+
+async function getWorker(lang){
+ if(worker&&wlang===lang)return worker;
+ await T.script(LIB);
+ if(worker){await worker.terminate().catch(()=>{});worker=null}
+ st('Loading the text reader (first time only)…');prog(0);
+ /* If the language file can't download, Tesseract.js reports it here but never settles createWorker, so fail it ourselves. */
+ let fail;const failed=new Promise((_,no)=>fail=no);
+ try{worker=await Promise.race([failed,Tesseract.createWorker(lang.split('+'),1,{errorHandler:e=>{console.error(e);fail(e)},logger:m=>{
+  if(/loading|initializ/.test(m.status||'')&&m.progress!=null){prog(m.progress)}
+  else if(m.status==='recognizing text'&&cur){prog(m.progress);st(`Reading ${cur}… ${Math.round(m.progress*100)}%`)}
+ }})])}catch(e){worker=null;wlang='';throw new Error('The text reader could not load. Check your connection and try again.')}
+ wlang=lang;return worker;
+}
+let cur='';
+
+/* Draw the image on a canvas: fixes phone rotation, handles HEIC, and enlarges small screenshots so small text reads better. */
+async function prepare(file){
+ const bmp=await T.decode(file,()=>st('Converting '+file.name+' from HEIC…'));
+ let [w,h]=T.dims(bmp);const s=Math.max(w,h)<1200?2:Math.max(w,h)>4000?4000/Math.max(w,h):1;
+ const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,c.width,c.height);
+ return c;
+}
+
+function add(list){
+ const imgs=list.filter(T.isImage);
+ if(!imgs.length){st("That doesn't look like an image. Try a JPG, PNG, WebP or HEIC.",true);return}
+ $('#work').hidden=false;
+ for(const file of imgs){const it={id:++uid,file,url:URL.createObjectURL(file),state:'Waiting…'};items.push(it);queue=queue.then(()=>read(it))}
+ draw();
+}
+
+async function read(it){
+ if(!items.includes(it))return;
+ const lang=$('#lang').value;
+ try{
+  it.state='Getting ready…';drawOne(it);
+  const c=await prepare(it.file);
+  const w=await getWorker(lang);
+  cur=it.file.name;it.state='Reading…';drawOne(it);st(`Reading ${cur}…`);prog(0);
+  const {data}=await w.recognize(c);
+  if(!items.includes(it))return;
+  it.text=(data.text||'').replace(/\n{3,}/g,'\n\n').trim();it.conf=Math.round(data.confidence||0);it.lang=lang;
+  it.state=it.text?`${it.text.split(/\s+/).filter(Boolean).length.toLocaleString()} words · ${it.conf}% confident`:'No text found';
+  it.err='';
+ }catch(e){
+  console.error(e);it.err=/could not load|connection/i.test(e.message||'')?e.message:(e.message&&/couldn't/.test(e.message)?e.message:'Could not read this image.');
+  if(!worker){wlang=''}
+ }
+ cur='';prog(null);drawOne(it);render();
+ const left=items.filter(i=>i.text==null&&!i.err).length;
+ st(left?`Reading… ${left} to go.`:items.every(i=>i.err)?it.err:items.some(i=>i.err)?'Done, but one or more images could not be read.':'Done. Check the text, then copy or download it.',!left&&items.every(i=>i.err));
+}
+
+function thumb(it){
+ return `<img src="${it.url}" alt=""><div><b title="${esc(it.file.name)}">${esc(it.file.name)}</b>${it.err?`<span class="er">${esc(it.err)}</span>`:`<span class="m">${esc(it.state)}</span>`}</div>`;
+}
+function draw(){$('#thumbs').innerHTML=items.map(it=>`<div class="th" id="th${it.id}">${thumb(it)}</div>`).join('')}
+function drawOne(it){const el=$('#th'+it.id);if(el)el.innerHTML=thumb(it)}
+
+const tidy=t=>$('#join').checked?t.split(/\n\s*\n/).map(p=>p.replace(/-\n(?=\p{Ll})/gu,'').replace(/\s*\n\s*/g,' ')).join('\n\n'):t;
+function render(){
+ const done=items.filter(i=>i.text);
+ const many=items.length>1;
+ $('#out').value=done.map(i=>(many?`----- ${i.file.name} -----\n`:'')+tidy(i.text)).join('\n\n');
+ const words=done.reduce((s,i)=>s+i.text.split(/\s+/).filter(Boolean).length,0);
+ $('#sum').textContent=done.length?`${words.toLocaleString()} word${words===1?'':'s'}`+(many?` from ${done.length} image${done.length===1?'':'s'}`:''):items.some(i=>i.text==null&&!i.err)?'Reading…':'No text found';
+ $('#copy').disabled=$('#dl').disabled=!$('#out').value;
+}
+
+$('#out').addEventListener('input',()=>{$('#copy').disabled=$('#dl').disabled=!$('#out').value});
+$('#join').addEventListener('change',render);
+$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText($('#out').value)}catch(e){$('#out').select();document.execCommand('copy')}b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};
+$('#dl').onclick=()=>{const n=items.length===1?items[0].file.name.replace(/\.[^.]+$/,''):'text-from-images';T.save(new Blob([$('#out').value.replace(/\n/g,'\r\n')],{type:'text/plain;charset=utf-8'}),n+'.txt')};
+$('#more').onclick=()=>$('#file').click();
+$('#clear').onclick=()=>{items.forEach(i=>URL.revokeObjectURL(i.url));items=[];$('#work').hidden=true;$('#out').value='';st('');prog(null)};
+$('#lang').addEventListener('change',()=>{
+ const redo=items.filter(i=>i.text!=null||i.err);if(!redo.length)return;
+ redo.forEach(i=>{i.text=null;i.err='';i.state='Waiting…';drawOne(i);queue=queue.then(()=>read(i))});render();
+});
+document.addEventListener('paste',e=>{
+ if(e.target.closest&&e.target.closest('textarea,input'))return;
+ const f=[...(e.clipboardData?.files||[])].filter(T.isImage);
+ if(f.length){e.preventDefault();add(f.map((x,i)=>x.name&&x.name!=='image.png'?x:new File([x],`pasted-image-${uid+i+1}.png`,{type:x.type})))}
+});
+T.drop($('#drop'),$('#file'),add);
+}
+</script>
+</body>
+</html>
