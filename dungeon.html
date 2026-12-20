@@ -124,6 +124,7 @@ button{font:inherit;color:inherit}
 .sp{background:#1f3a63;box-shadow:inset 3px 3px 0 #3a64a0,inset -3px -3px 0 #0c1a30,0 0 0 2px #000;font-size:14px;text-align:start;padding:6px 9px}
 .sp:hover:not(:disabled){background:#264676}
 .sp small{color:#a9c3e6}
+.sp:last-child{grid-column:1/-1}
 .sp i{font-style:normal;color:var(--gold);font-size:12px;float:right}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pad .btn{font-size:24px;color:var(--gold);min-height:50px;font-family:system-ui,sans-serif}
@@ -207,7 +208,7 @@ button{font:inherit;color:inherit}
     <p>Somewhere under the office, a spreadsheet called FINAL_v2_REALFINAL(3).xlsx is still running. You're the analyst who has to retire it.</p>
     <p class="sub">One short dungeon. About ten minutes. Bring snacks.</p>
     <div class="row"><button class="big" id="startBtn" type="button">Start</button></div>
-    <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to move · <kbd>Q</kbd><kbd>E</kbd> to turn · <kbd>Space</kbd> to attack · <kbd>1</kbd>–<kbd>4</kbd> for spells · <kbd>R</kbd> to wait</div>
+    <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to move · <kbd>Q</kbd><kbd>E</kbd> to turn · <kbd>Space</kbd> to attack · <kbd>1</kbd>–<kbd>5</kbd> for spells · <kbd>R</kbd> to wait</div>
    </div>
   </div>
   <div class="ov" id="ovEnd" hidden>
@@ -251,8 +252,8 @@ button{font:inherit;color:inherit}
    <kbd>W</kbd>/<kbd>↑</kbd> forward · <kbd>S</kbd>/<kbd>↓</kbd> back<br>
    <kbd>A</kbd> <kbd>D</kbd> step sideways<br>
    <kbd>Q</kbd> <kbd>E</kbd> or <kbd>←</kbd> <kbd>→</kbd> turn<br>
-   <kbd>Space</kbd> attack · <kbd>1</kbd>–<kbd>4</kbd> spells · <kbd>R</kbd> wait<br>
-   Walk into a door to open it. Walk into a friend to say hi.
+   <kbd>Space</kbd> attack · <kbd>1</kbd>–<kbd>5</kbd> spells · <kbd>R</kbd> wait<br>
+   Walk into a door to open it, a friend to say hi, or a shelf or picture to look closer.
   </div>
  </aside>
 </main>
@@ -323,10 +324,35 @@ function floorTex(){seed=21;const nz=[];for(let i=0;i<1024;i++)nz.push((srand()-
 function floor2Tex(){seed=23;return tex((x,y)=>{const lx=x&15,ly=y&15;if(lx===0||ly===0)return [28,30,34];let c=add([88,94,102],(srand()-.5)*8);if((lx%4===2)&&(ly%4===2))c=[46,50,56];if(lx===1||ly===1)c=add(c,14);return c})}
 function ceilTex(){const p=stone([70,62,55],13);box(p,0,0,32,6,(x,y)=>add([66,44,28],(y===0?16:y===5?-18:0)+((x*7)%5)));return p}
 
+function ttext(p,str,x,y,c){for(const ch of str){const g=FONT[ch];if(g)for(let i=0;i<15;i++)if(g[i]==='1')box(p,x+i%3,y+(i/3|0),1,1,c);x+=4}}
+function framed(x0,y0,x1,y1,frame,inner){const p=stone(STONE,11);box(p,x0,y0,x1-x0,y1-y0,frame);box(p,x0,y0,x1-x0,1,add(frame,50));box(p,x0,y1-1,x1-x0,1,mul(frame,.6));box(p,x0+2,y0+2,x1-x0-4,y1-y0-4,inner);return p}
+function flowerTex(){const p=framed(6,4,26,25,[201,162,39],[239,228,208]);box(p,13,17,6,6,[70,110,170]);box(p,13,17,6,1,[120,160,210]);
+ for(const [x,y] of [[11,10],[16,8],[20,11]]){box(p,x,y+3,1,17-(y+3),[80,130,70]);}
+ for(const [x,y] of [[11,10],[20,11]]){box(p,x-1,y,3,1,[250,250,245]);box(p,x,y-1,1,3,[250,250,245]);box(p,x,y,1,1,[240,190,40])}
+ for(let i=0;i<9;i++){const a=i*.7;box(p,Math.round(16+Math.cos(a)*1.6),Math.round(8+Math.sin(a)*1.4),1,1,i%2?[150,130,210]:[110,150,220])}
+ box(p,9,14,2,1,[120,170,90]);box(p,21,14,2,1,[120,170,90]);return p}
+function treeTex(){const p=framed(6,4,26,25,[201,162,39],[0,0,0]);box(p,8,6,16,17,(x,y)=>mix(hex('#cfe4f0'),hex('#f3dcc0'),(y-6)/12));box(p,8,19,16,4,[120,165,95]);
+ box(p,15,13,2,7,[110,75,45]);for(let y=6;y<16;y++)for(let x=9;x<23;x++){const a=(x-16)/6.2,b=(y-11)/4.6;if(a*a+b*b<=1)box(p,x,y,1,1,((x*3+y*5)%7===0)?[120,180,90]:[70,128,62])}
+ box(p,19,10,1,1,[230,130,40]);return p}
+function videoTex(){const p=framed(4,5,28,24,[40,44,50],[0,0,0]);box(p,6,7,20,15,(x,y)=>mix(hex('#24365a'),hex('#0e1626'),(y-7)/15));
+ for(let x=7;x<26;x+=3){box(p,x,7,2,1,[200,200,210]);box(p,x,21,2,1,[200,200,210])}
+ box(p,10,10,1,7,[230,230,240]);for(let i=1;i<5;i++)box(p,10+i,10+i,1,7-2*i,[230,230,240]);
+ box(p,17,11,5,5,[120,170,230]);box(p,18,10,5,1,[170,210,250]);box(p,22,10,1,5,[80,120,180]);
+ box(p,6,19,20,1,[60,60,70]);box(p,6,19,13,1,[220,60,50]);return p}
+function dashTex(){const p=framed(3,4,29,25,[30,34,40],[244,246,248]);box(p,5,6,22,2,[31,79,138]);box(p,6,9,7,6,[255,255,255]);ttext(p,'87',7,10,[31,79,138]);
+ const h=[3,5,4,7,9];h.forEach((v,i)=>box(p,15+i*2,15-v,1,v,[31,79,138]));
+ const pts=[[6,22],[10,20],[14,21],[18,18],[22,17],[26,13]];for(let i=0;i<pts.length-1;i++){const [a,b]=pts[i],[c,d]=pts[i+1];const n=Math.max(Math.abs(c-a),Math.abs(d-b));for(let k=0;k<=n;k++)box(p,Math.round(a+(c-a)*k/n),Math.round(b+(d-b)*k/n),1,1,[200,134,42])}
+ box(p,5,17,22,1,[220,224,230]);return p}
+function certTex(){const p=framed(6,5,26,25,[92,60,36],[239,226,192]);box(p,10,8,12,1,[90,80,60]);for(const y of [11,13,15])box(p,9,y,14,1,[160,150,125]);box(p,11,18,6,1,[60,60,90]);
+ box(p,19,17,4,4,[190,40,40]);box(p,20,16,2,1,[210,70,60]);box(p,19,21,1,2,[160,30,30]);box(p,22,21,1,2,[160,30,30]);return p}
+function mapTex(){const p=framed(4,4,28,26,[110,80,50],[0,0,0]);box(p,6,6,20,18,(x,y)=>{const a=(x-15)/8,b=(y-15)/7,r=a*a+b*b+Math.sin(x*1.7)*.12+Math.cos(y*1.3)*.1;return r<1?(r>.82?[150,115,70]:[232,214,168]):[120,160,190]});
+ for(const [x,y] of [[10,12],[12,14],[14,15],[16,15],[18,17]])box(p,x,y,1,1,[190,40,40]);box(p,20,17,1,1,[190,40,40]);box(p,19,18,3,1,[190,40,40]);box(p,20,19,1,1,[190,40,40]);box(p,21,16,1,1,[190,40,40]);box(p,19,16,1,1,[190,40,40]);
+ box(p,11,9,2,2,[90,120,70]);box(p,16,10,3,2,[90,120,70]);box(p,8,20,3,1,[60,60,60]);return p}
 const TX={};
 function buildTex(){
  TX['#']=levels(stone(STONE,11));TX.S0=levels(rackTex(0));seed=31;TX.S1=levels(rackTex(1));
  TX.B=levels(booksTex());TX.A=levels(artTex());TX.W=levels(boardTex());TX.D=levels(doorTex());TX.L=levels(lockTex());
+ TX.F=levels(flowerTex());TX.T=levels(treeTex());TX.V=levels(videoTex());TX.K=levels(dashTex());TX.C=levels(certTex());TX.M=levels(mapTex());
  TX.f=levels(floorTex());TX.f2=levels(floor2Tex());TX.c=levels(ceilTex());
 }
 
@@ -406,38 +432,64 @@ function buildSprites(){
 
 /* ---------- the dungeon ---------- */
 const MAP=[
-"###W###SSSSSSS#BBBBBBB#",
+"#F#W#T#SSSSSSS#BBBBBBB#",
 "#.....S.......S.......B",
 "#.....D.......S.......B",
 "#.....S.......D.......B",
 "#.....S.......S.......B",
 "###.##############.####",
 "###.##############.####",
-"###.#########AAAAA.AAA#",
-"#.........###.........#",
-"#.........###.........#",
-"#.........D.D.........#",
-"#.........#.#.........#",
-"#.........#L#.........#",
-"###########.###########",
+"#C#.#C#C#C###MAFVT.MFA#",
+"B.........###.........#",
+"B.........###.........#",
+"B.........D.D.........#",
+"B.........#.#.........#",
+"B.........#L#.........#",
+"#######K#K#.#K#K#######",
 "#####.............#####",
 "#####.............#####",
-"#####.............#####",
+"####K.............V####",
 "#####.............#####",
 "#####.............#####",
 "#####SSSSSSSSSSSSS#####"];
 const MW=MAP[0].length,MH=MAP.length;
 const REGIONS=[
  ["The Onboarding Room",1,1,5,4,""],
- ["The Help Desk",7,1,13,4,"The Help Desk. Forty unread tickets, all marked urgent."],
- ["The Editor's Study",15,1,21,4,"The Editor's Study. It smells like old paper and strong opinions about commas."],
- ["The Archive",1,8,9,12,"The Archive. Rows and rows of files nobody has opened since 2009."],
- ["Game Night",13,8,21,12,"Game Night. Dice on the table, snacks on the floor, an argument already in progress."],
- ["The Server Room",5,14,17,18,"The Server Room. It's warm in here, and something is breathing."]];
-const FLAVOR={W:"A whiteboard. Someone drew a chart going up and to the right, then circled it twice.",
- A:"A small pastel landscape. A ridge, climbing. You feel a little better about everything.",
- B:"Style guides, three thesauruses and a well-thumbed book on writing fiction. Good shelf.",
- S:"The servers hum. One light blinks amber. It has always blinked amber."};
+ ["The Help Desk",7,1,13,4,"The Help Desk. Eleven years of tickets, new laptops and first-day accounts live in here. Forty are unread, all marked urgent."],
+ ["The Editor's Study",15,1,21,4,"The Editor's Study, which is also your library. Psychology, philosophy and writing, floor to ceiling. Walk into a shelf to read it."],
+ ["The Archive",1,8,9,12,"The Archive. Old reports, old queries, and a wall of framed certificates. Some of these files haven't been opened since 2009."],
+ ["Game Night",13,8,21,12,"Game Night. Dice on the table, a campaign map on the wall, and an argument about the rules already in progress."],
+ ["The Server Room",5,14,17,18,"The Server Room, where the modern reports live. It's warm in here, and something is breathing."]];
+const LIBRARY=[
+ ["Psychology. Your old Wilfrid Laurier textbooks, still full of highlighter. Memory, perception, and why people believe the first number they see.",'psych'],
+ ["Cognitive behavioural therapy. Thought records, a list of cognitive distortions, and a worksheet titled What's the evidence? You learn Reframe (key 5).",'cbt'],
+ ["Epistemology. How do we know what we know, and how sure should we be? It turns out to be very useful when someone says the numbers are wrong. You feel ready for the next person who says Actually.",'epi'],
+ ["Philosophy. A cave with shadows on the wall, a man doubting everything except that he's doubting, and a lot of arguments about what counts as true.",''],
+ ["Style guides, three thesauruses and a well-thumbed book on writing fiction.",''],
+ ["Drafts of Mym111 articles about BI, AI and art history, sorted by how close they are to done.",''],
+ ["Storytelling and fiction-writing notes, with sticky tabs on all the bits about endings.",''],
+ ["English and psychology notes from Conestoga College. Where the reading habit got serious.",'']];
+const FLAV={
+ W:["A whiteboard. Someone drew a chart going up and to the right, then circled it twice.","Under the chart, in smaller writing: Word of the day: deprecated. Use it in a sentence. Old habits from teaching English to kids."],
+ F:["A pastel drawing of daisies. You can see where a thumb blended the petals.","A soft pastel hydrangea, blue going to purple, the way they do.","A peony in pastel, so full it's almost falling over."],
+ T:["A pastel tree on a hill. Mostly greens, and one stubborn orange leaf.","A drawing of a big old tree. The bark took longer than the leaves."],
+ A:["A small pastel landscape. A ridge, climbing. You feel a little better about everything.","A landscape with farmland, a big sky and a river that knows where it's going. A nod to Homer Watson."],
+ V:["A screen loops a video compilation: 3D models turning slowly on a pedestal.","Same screen, next clip: an art study sped up, a blank page becoming a drawing in forty seconds."],
+ K:["A Power BI dashboard on a wall screen. Every visual has a clear title. Somebody cared.","A Fabric pipeline diagram. Every arrow goes where it says it goes, with green ticks all the way down.","A KPI card that just says 87. That's the number of certificates in the Archive."],
+ C:["A wall of framed certificates, eighty-seven of them. Learning things properly takes wall space.","A framed certificate: Certified Cognitive Behavioural Therapy Practitioner.","A framed certificate: Microsoft Power BI Data Analyst (PL-300) prep.","A framed certificate: How to Analyze Business Metrics with SQL.","A framed certificate: Root Cause Analysis. Fitting, down here.","A framed certificate: Foundations of Fiction, Writing Mastery."],
+ M:["A hand-drawn world map for a tabletop campaign. Half the coastline is labelled here be ideas.","Notes pinned to the map: towns, factions, and a dragon who just wants to be left alone."],
+ Barchive:["Binders of monthly reports from the Impres years. Every one balanced, eventually.","A binder labelled Onboarding checklists. Eleven years of new laptops, new accounts and new people.","Old SQL queries printed out and marked up in pencil. Some of them are still running somewhere."],
+ Shelp:["The servers hum. One light blinks amber. It has always blinked amber.","A sticky note on the rack in your handwriting: Did you restart it?","Eleven years of help desk tickets, and the most common fix is still turning it off and on again.","A spare laptop being set up for someone's first day. You've done this a lot."],
+ Sserver:["These servers run the real reports now. Power BI refreshes overnight. The legacy workbook refuses to.","Fans roar. Somewhere a semantic model is refreshing."]};
+const flavCount={};
+function wallFlavor(c,x,y){const k=x+','+y,n=flavCount[k]=(flavCount[k]||0)+1;
+ if(c==='B'&&x>=15){const i0=x===22?y-1:(x-15+4)%8;const [t,eff]=LIBRARY[(i0+n-1)%LIBRARY.length];
+  if(eff==='cbt'&&!P.spells.reframe){P.spells.reframe=1;SFX.pick();log(t,'good');ui();return}
+  if(eff==='cbt'){log("Cognitive behavioural therapy. You already know Reframe. Notice the thought, check the evidence, carry on.",'dim');return}
+  if(eff==='epi'&&!P.episteme){P.episteme=1;SFX.pick();log(t,'good');return}
+  log(t,'dim');return}
+ const list=c==='B'?FLAV.Barchive:c==='S'?(y>=13?FLAV.Sserver:FLAV.Shelp):FLAV[c];if(!list)return;
+ log(list[(x*7+y*3+n-1)%list.length],'dim')}
 
 const MON={
  quokka:{name:'quokka',friendly:1,size:.42},
@@ -457,7 +509,8 @@ const SPELLS=[
  {id:'undo',name:'Ctrl+Z',cost:3,desc:'Heal'},
  {id:'reboot',name:'Reboot',cost:4,desc:'Stun'},
  {id:'select',name:'SELECT *',cost:5,desc:'Big hit'},
- {id:'nat20',name:'Natural 20',cost:4,desc:'Triple next hit'}];
+ {id:'nat20',name:'Natural 20',cost:4,desc:'Triple next hit'},
+ {id:'reframe',name:'Reframe',cost:3,desc:'Halve the next 3 hits'}];
 const TITLES=['','Junior Analyst','Analyst','Senior Analyst','BI Wizard','Data Archmage'];
 const LV_XP=[0,15,40,75,120,1e9];
 
@@ -472,14 +525,14 @@ let swingT=-1e9,walkT=-1e9,pops=[];
 
 function reset(){
  map=MAP.map(r=>r.split(''));seen=new Uint8Array(MW*MH);
- P={x:3,y:3,f:0,hp:30,maxHp:30,fo:10,maxFo:10,lvl:1,xp:0,weapon:'pen',shield:null,armour:null,key:false,spells:{undo:1},nat20:false,petted:false};
+ P={x:3,y:3,f:0,hp:30,maxHp:30,fo:10,maxFo:10,lvl:1,xp:0,weapon:'pen',shield:null,armour:null,key:false,spells:{undo:1},nat20:false,petted:false,reframe:0,episteme:0};
  mons=START_MONS.map(([type,x,y])=>{const T=MON[type];return {type,x,y,rx:x+.5,ry:y+.5,fx:x+.5,fy:y+.5,mt0:0,hp:T.hp||1,max:T.hp||1,awake:false,stun:0,tick:0,flash:0,dead:false,deadT:0,enr:false}});
  items=START_ITEMS.map(([type,x,y])=>({type,x,y}));
- turn=0;kills=0;shownType={};bumped={};regionsSeen={};regionName='';queued=null;pops=[];winAt=0;
+ turn=0;kills=0;shownType={};bumped={};for(const k in flavCount)delete flavCount[k];regionsSeen={};regionName='';queued=null;pops=[];winAt=0;
  setCam(true);$('#log').innerHTML='';
  log("You wake up in the Onboarding Room. Your badge says MIKE, JUNIOR ANALYST.",'sys');
  log("Somewhere down here, a legacy spreadsheet is still running. Time to retire it.",'sys');
- log(FLAVOR.W,'dim');
+ log(FLAV.W[0],'dim');
  checkRegion();ui();
 }
 const cell=(x,y)=>(x<0||y<0||x>=MW||y>=MH)?'#':map[y][x];
@@ -504,7 +557,7 @@ function ui(){
  slot('#slWeapon',P.weapon,WEAPONS[P.weapon].name);slot('#slShield',P.shield?'buckler':null,P.shield&&'Freeze Panes Buckler');
  slot('#slArmour',P.armour?'hoodie':null,P.armour&&'Help Desk Hoodie');slot('#slKey',P.key?'note':null,P.key&&'Sticky note');
  $('#atkW').textContent=WEAPONS[P.weapon].name;
- SPELLS.forEach((s,i)=>{const b=$('#sp'+i);const k=!!P.spells[s.id];b.disabled=!k||P.fo<s.cost||state!=='play';b.innerHTML=k?`<i>${s.cost}</i>${i+1}. ${s.name}<small>${s.desc}${s.id==='nat20'&&P.nat20?' · ready':''}</small>`:`<i></i>${i+1}. ???<small>Not learned</small>`;b.setAttribute('aria-label',k?`${s.name}, costs ${s.cost} focus: ${s.desc}`:'Spell not learned yet')});
+ SPELLS.forEach((s,i)=>{const b=$('#sp'+i);const k=!!P.spells[s.id];b.disabled=!k||P.fo<s.cost||state!=='play';b.innerHTML=k?`<i>${s.cost}</i>${i+1}. ${s.name}<small>${s.desc}${s.id==='nat20'&&P.nat20?' · ready':''}${s.id==='reframe'&&P.reframe?' · '+P.reframe+' left':''}</small>`:`<i></i>${i+1}. ???<small>Not learned</small>`;b.setAttribute('aria-label',k?`${s.name}, costs ${s.cost} focus: ${s.desc}`:'Spell not learned yet')});
  $('#facing').textContent=FACE[P.f];
  drawMini();
 }
@@ -513,7 +566,7 @@ function compass(){const target=-P.f*90;let d=target-ringRot;d=((d+180)%360+360)
 const mini=$('#mini').getContext('2d');
 function drawMini(){const s=6;mini.fillStyle='#0a0806';mini.fillRect(0,0,138,120);
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!seen[y*MW+x])continue;const c=map[y][x];
-  mini.fillStyle=c==='.'||c==='d'?'#3a3129':c==='D'?'#8a5a2b':c==='L'?'#c0392b':c==='S'?'#2c3440':c==='B'?'#5b3a22':'#6b5d50';mini.fillRect(x*s,y*s,s,s);
+  mini.fillStyle=c==='.'||c==='d'?'#3a3129':c==='D'?'#8a5a2b':c==='L'?'#c0392b':c==='S'?'#2c3440':c==='B'?'#5b3a22':'FTAVKCMW'.includes(c)?'#8a7340':'#6b5d50';mini.fillRect(x*s,y*s,s,s);
   if(c==='.'||c==='d'){mini.fillStyle='#2e2620';mini.fillRect(x*s,y*s,s,1);mini.fillRect(x*s,y*s,1,s)}}
  for(const it of items)if(seen[it.y*MW+it.x]){mini.fillStyle='#e8b450';mini.fillRect(it.x*s+2,it.y*s+2,2,2)}
  for(const m of mons)if(!m.dead&&seen[m.y*MW+m.x]){mini.fillStyle=MON[m.type].friendly?'#c9a37a':'#ff5a48';mini.fillRect(m.x*s+1,m.y*s+1,4,4)}
@@ -551,7 +604,7 @@ function tryMove(d,isFwd){
  if(c==='D'){map[ny][nx]='d';SFX.door();log('The door creaks open.','dim');return endTurn()}
  if(c==='L'){if(P.key){map[ny][nx]='d';SFX.door();log("You type P@ssw0rd1 into the keypad. The door slides open. Somewhere, someone in IT sighs.",'warn');return endTurn()}
   doBump(d);if(!bumped.L){log("A steel door with a keypad. The sign says SERVER ROOM, AUTHORISED STAFF ONLY. You need the password.",'warn');bumped.L=1}else log('Still locked. You need the password.','dim');return}
- if(solid(c)){doBump(d);const k=nx+','+ny;if(FLAVOR[c]&&!bumped[k]){bumped[k]=1;log(FLAVOR[c],'dim')}return}
+ if(solid(c)){doBump(d);if(c!=='#')wallFlavor(c,nx,ny);return}
  const m=monAt(nx,ny);
  if(m){if(isFwd)return attack();doBump(d);log("Something's in the way.",'dim');return}
  P.x=nx;P.y=ny;setCam(false);walkT=performance.now();SFX.step();pickup();checkRegion();endTurn();
@@ -583,7 +636,8 @@ function attack(){
  if(P.nat20){P.nat20=false;dmg*=3;log(`Natural 20! You hit ${the(m)} with the ${W.name} for ${dmg}.`,'warn');pop('NAT 20','#ffd27a',48);hurtMon(m,dmg);return endTurn()}
  if(Math.random()>.88){SFX.miss();pop('MISS','#cfc6b4');log(pick(['You miss. It happens to the best of us.','You miss. In your defence, it moved.']),'dim');return endTurn()}
  if(T.dodge&&Math.random()<T.dodge){SFX.miss();pop('NULL','#cfc6b4');log('Your attack returns NULL.','dim');return endTurn()}
- if(T.object&&Math.random()<T.object){SFX.miss();pop('OBJECTION','#cfc6b4');log('"Objection." The Rules Lawyer cites page 212. Your hit does not count.','dim');return endTurn()}
+ if(T.object&&Math.random()<T.object&&P.episteme&&Math.random()<.6){log('"Objection," says the Rules Lawyer. "How do you know that\'s the rule?" you ask. It can\'t justify it. Your hit counts.','good')}
+ else if(T.object&&Math.random()<T.object){SFX.miss();pop('OBJECTION','#cfc6b4');log('"Objection." The Rules Lawyer cites page 212. Your hit does not count.'+(P.episteme?'':' (There might be something in the library about how we know things.)'),'dim');return endTurn()}
  let crit=Math.random()<.08;if(crit){dmg*=2;pop('CRIT','#ffd27a',48)}
  log(crit?`Critical hit! ${W.name} for ${dmg}.`:`You hit ${the(m)} with the ${W.name} for ${dmg}.`,crit?'warn':'');
  hurtMon(m,dmg);endTurn();
@@ -608,6 +662,7 @@ function cast(i){
  const m=front(),hostile=m&&!MON[m.type].friendly;
  if(s.id==='undo'){if(P.hp>=P.maxHp){log("Nothing to undo. You're at full HP.",'dim');return}const h=12+P.lvl*2;P.fo-=s.cost;P.hp=Math.min(P.maxHp,P.hp+h);SFX.spell();pop('+'+h,'#9ee38c',96);log(`Ctrl+Z. You undo the last few hits. +${h} HP.`,'good');return endTurn()}
  if(s.id==='nat20'){if(P.nat20){log('Natural 20 is already loaded. Go hit something.','dim');return}P.fo-=s.cost;P.nat20=true;SFX.spell();log('You roll a d20 behind your back. It lands on 20. Your next attack hits for triple.','warn');return endTurn()}
+ if(s.id==='reframe'){if(P.reframe){log(`Reframe is still working. ${P.reframe} hits to go.`,'dim');return}P.fo-=s.cost;P.reframe=3;SFX.spell();pop('REFRAME','#a8d4ff',48);log("You notice the thought (this is hopeless), check the evidence (it isn't), and reframe it. The next 3 hits only do half damage.",'good');return endTurn()}
  if(!hostile){log(s.id==='reboot'?"Nothing in front of you to reboot. You turn yourself off and on again. You feel about the same.":'SELECT * FROM nothing. Zero rows returned. Face something first.','dim');return}
  P.fo-=s.cost;SFX.spell();
  if(s.id==='reboot'){const n=m.type==='boss'?2:3;m.stun=n;m.flash=performance.now()+200;pop('REBOOT','#a8d4ff',48);log(`You turn ${the(m)} off and on again. It's frozen for ${n} turns.`,'good');return endTurn()}
@@ -639,9 +694,10 @@ function endTurn(){
  ui();
 }
 function monHit(m){const T=MON[m.type];let dmg=Math.max(1,rnd(T.dmg[0],T.dmg[1])+(m.enr?1:0)-(P.shield?1:0)-(P.armour?1:0));
+ let rf='';if(P.reframe>0){dmg=Math.max(1,Math.ceil(dmg/2));P.reframe--;rf=' Reframed: it was only half as bad as it felt.'}
  P.hp-=dmg;SFX.hurt();flashView('hurt');flashView('shake');pop('-'+dmg,'#ff6a5a',112);
  const dir=Math.abs(m.x-P.x)>0?(m.x>P.x?1:3):(m.y>P.y?2:0);const rel=(dir-P.f+4)%4;sideHit(rel);
- log(pick(T.hits).replace('{n}',dmg)+(rel===1?' (from your right)':rel===3?' (from your left)':rel===2?' (from behind)':''),'bad');
+ log(pick(T.hits).replace('{n}',dmg)+(rel===1?' (from your right)':rel===3?' (from your left)':rel===2?' (from behind)':'')+rf,'bad');
  m.lunge=performance.now();
  if(P.hp<=0){P.hp=0;lose()}}
 function lose(){state='dead';SFX.die();ui();log('You have been deprecated.','bad');
@@ -679,7 +735,7 @@ function frame(t){
   let side=0,c='#',n=0;if(state!=='title')seen[my*MW+mx]=1;
   while(n++<48){if(sdx<sdy){sdx+=ddx;mx+=stx;side=0}else{sdy+=ddy;my+=sty;side=1}c=cell(mx,my);if(mx>=0&&my>=0&&mx<MW&&my<MH&&state!=='title'&&(side?sdy-ddy:sdx-ddx)<7)seen[my*MW+mx]=1;if(solid(c))break}
   const pd=Math.max(.05,side===0?sdx-ddx:sdy-ddy);zb[x]=pd;
-  const lh=PROJ/pd,top=HY-lh/2;let wx=side===0?cy+pd*ry:cx+pd*rx;wx-=Math.floor(wx);let tx=(wx*32)|0;if(side===0&&rx>0)tx=31-tx;if(side===1&&ry<0)tx=31-tx;
+  const lh=PROJ/pd,top=HY-lh/2;let wx=side===0?cy+pd*ry:cx+pd*rx;wx-=Math.floor(wx);let tx=(wx*32)|0;if(side===0&&rx<0)tx=31-tx;if(side===1&&ry>0)tx=31-tx;
   const T=wallT(c,t),lb=pd*fk+(side?.55:0);const y0=Math.max(0,Math.ceil(top)),y1=Math.min(VH,Math.ceil(top+lh));
   for(let y=y0;y<y1;y++){const ty=(((y-top)/lh)*32)&31;let l=(lb+BAY[(x&3)|((y&3)<<2)])|0;if(l>7)l=7;buf[y*VW+x]=T[l][ty*32+tx]}}
  // sprites
@@ -711,7 +767,7 @@ function drawText(s,x,y,sc,col,alpha=1){const w=s.length*4*sc-sc;let px=Math.rou
 function loop(t){frame(t);requestAnimationFrame(loop)}
 
 /* ---------- input ---------- */
-const KEYS={w:'fwd',arrowup:'fwd',s:'back',arrowdown:'back',a:'sl',d:'sr',q:'tl',arrowleft:'tl',e:'tr',arrowright:'tr',' ':'atk',f:'atk',r:'wait','.':'wait','1':'sp0','2':'sp1','3':'sp2','4':'sp3'};
+const KEYS={w:'fwd',arrowup:'fwd',s:'back',arrowdown:'back',a:'sl',d:'sr',q:'tl',arrowleft:'tl',e:'tr',arrowright:'tr',' ':'atk',f:'atk',r:'wait','.':'wait','1':'sp0','2':'sp1','3':'sp2','4':'sp3','5':'sp4'};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const ae=document.activeElement;const k=e.key.toLowerCase();
  if((k===' '||k==='enter')&&ae&&(ae.tagName==='BUTTON'||ae.tagName==='A'))return;
  if(state==='title'&&(k==='enter'||k===' ')){e.preventDefault();start();return}
