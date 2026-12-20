@@ -222,6 +222,9 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
  <div class="t s4 now"><div class="k">Currently</div><ul id="now"></ul></div>
 
 <style>
+.wrh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.wrh .k{margin:0}
+.wrh img{width:56px;height:56px;flex:none;filter:drop-shadow(0 3px 6px #0003)}
 .wr ol{list-style:none;margin:0;padding:0}
 .wr li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
 .wr li a:hover h3{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px}
@@ -234,7 +237,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .vid span{position:absolute;inset:auto auto 10px 10px;background:#0c1112cc;color:#fff;font-size:13px;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 .vid::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-40%,-50%);border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;filter:drop-shadow(0 2px 6px #0008)}
 </style>
- <div class="t s7 wr" id="writing"><div class="k">Writing · on Mym111</div><ol id="arts"></ol><a class="pill" style="margin-top:18px" href="https://mym111.com/blog/">All articles</a></div>
+ <div class="t s7 wr" id="writing"><div class="wrh"><img src="mym111-logo.webp" width="56" height="56" alt="Mym111 logo"><div class="k">Writing · on Mym111</div></div><ol id="arts"></ol><a class="pill" style="margin-top:18px" href="https://mym111.com/blog/">All articles</a></div>
  <div class="t s5"><div class="k">Video & 3D</div><div class="vids" id="vids"></div><a class="pill" style="margin-top:16px" href="https://www.youtube.com/channel/UC7XkWT21eS0eCG8sJqH46zw">YouTube channel</a></div>
 <style>
 .mw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
