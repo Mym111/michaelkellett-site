@@ -254,6 +254,19 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:700px){.mw ol{grid-template-columns:minmax(0,1fr)}}
 </style>
  <section class="t s12 mw" aria-labelledby="mwH"><div class="intro"><div class="k">Writing · on Mym's Well</div><div class="mwt"><img src="mymswell-logo.webp" width="64" height="64" alt="Mym's Well logo"><h2 id="mwH">Mym's <span class="serif">Well</span></h2></div><p>A tabletop RPG and storytelling blog I run.</p><a class="pill" href="https://mymswell.com/">Visit Mym's Well</a></div><ol id="mwPosts" aria-label="Latest posts on Mym's Well"></ol></section>
+<style>
+.crawl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;text-decoration:none;color:inherit}
+.crawl p{color:var(--mute);margin:12px 0 18px;max-width:34em}
+.crawl h2{font-size:clamp(26px,3vw,36px)}
+.crawl .scr{display:block;padding:8px;background:#1a1511;border-radius:4px;box-shadow:0 10px 24px -16px #0008;rotate:-.6deg;transition:rotate .2s}
+.crawl .scr img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:2px}
+.crawl:hover .scr{rotate:0deg}
+@media(max-width:700px){.crawl{grid-template-columns:minmax(0,1fr)}}
+</style>
+ <a class="t s12 crawl" id="crawl" href="dungeon.html">
+  <div><div class="k">Just for fun · a tiny game</div><h2>Legacy <span class="serif">Crypt</span></h2><p>A short, very nerdy dungeon crawl through my skills. Fight Merged Cells, a Printer Gremlin and a #REF! Wraith with a Red Pen and SELECT * FROM, then retire the spreadsheet everyone is scared to close.</p><span class="pill solid">Play in your browser →</span></div>
+  <span class="scr" aria-hidden="true"><img src="assets/dungeon-shot.webp" width="768" height="480" alt="" loading="lazy"></span>
+ </a>
 
 <style>
 /* Instagram: a few chosen photos, pinned like prints. Photos live in assets/ig/; each links to its post. */
