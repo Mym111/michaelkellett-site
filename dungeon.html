@@ -167,7 +167,7 @@ button{font:inherit;color:inherit}
 <header class="top">
  <a class="home" href="/">← michaelkellett.com</a>
  <h1>LEGACY CRYPT<small>a tiny dungeon crawl through my skills</small></h1>
- <div class="tbtns"><button class="chip" id="mute" type="button" aria-pressed="false">Sound: on</button><button class="chip" id="restart" type="button">Restart</button></div>
+ <div class="tbtns"><button class="chip" id="music" type="button" aria-pressed="true">Music: on</button><button class="chip" id="mute" type="button" aria-pressed="false">Sound: on</button><button class="chip" id="restart" type="button">Restart</button></div>
 </header>
 
 <main class="game" id="game">
@@ -253,6 +253,7 @@ button{font:inherit;color:inherit}
    <kbd>A</kbd> <kbd>D</kbd> step sideways<br>
    <kbd>Q</kbd> <kbd>E</kbd> or <kbd>←</kbd> <kbd>→</kbd> turn<br>
    <kbd>Space</kbd> attack · <kbd>1</kbd>–<kbd>5</kbd> spells · <kbd>R</kbd> wait<br>
+   <kbd>N</kbd> music · <kbd>M</kbd> sound effects<br>
    Walk into a door to open it, a friend to say hi, or a shelf or picture to look closer.
   </div>
  </aside>
@@ -582,13 +583,51 @@ const SFX={step:()=>beep(85,.05,'triangle',.05),thud:()=>beep(55,.09,'triangle',
  win:()=>[523,659,784,659,784,1046].forEach((f,i)=>beep(f,.14,'square',.045,0,i*.12)),pet:()=>[880,988,1175].forEach((f,i)=>beep(f,.07,'triangle',.05,0,i*.07))};
 function setMute(m){muted=m;localStorage.setItem('lc-mute',m?'1':'0');$('#mute').textContent='Sound: '+(m?'off':'on');$('#mute').setAttribute('aria-pressed',m?'true':'false')}
 
+/* ---------- music: a slow lofi loop, generated live (chords, bass, brushed drums, vinyl crackle, a wandering melody) ---------- */
+const MU={on:localStorage.getItem('lc-music')!=='0',playing:false,t:0,step:0,timer:0,out:null,keys:null,drums:null,noise:null};
+const BPM=70,E8=60/BPM/2;
+const CHORDS=[[45,60,64,67,71],[41,57,60,64,69],[38,57,60,65,69],[40,55,59,62,67]];
+const PENTA=[69,72,74,76,79,81,84];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function muInit(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(MU.out)return;
+ const out=AC.createGain();out.gain.value=0;out.connect(AC.destination);
+ const len=AC.sampleRate*3.4,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ const rev=AC.createConvolver();rev.buffer=ir;const wet=AC.createGain();wet.gain.value=.42;rev.connect(wet).connect(out);
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;lp.Q.value=.4;lp.connect(out);lp.connect(rev);
+ const drums=AC.createGain();drums.gain.value=.9;drums.connect(out);
+ const nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const cb=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),cd=cb.getChannelData(0);for(let i=0;i<cd.length;i++)cd[i]=(Math.random()*2-1)*.05+(Math.random()<.0006?(Math.random()*2-1)*.9:0);
+ const cr=AC.createBufferSource();cr.buffer=cb;cr.loop=true;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const cg=AC.createGain();cg.gain.value=.05;cr.connect(hp).connect(cg).connect(out);cr.start();
+ Object.assign(MU,{out,keys:lp,rev,drums,noise:nb,lpf:lp})}
+function muNote(m,t,d,vol,dest,type='triangle',det=0){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type=type;o2.type='sine';o.frequency.value=mf(m);o2.frequency.value=mf(m)*1.003+det;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(vol*.35,t+d*.5);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);o2.connect(g);g.connect(dest);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+function muHit(t,f0,f1,d,vol){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(MU.drums);o.start(t);o.stop(t+d+.02)}
+function muNoise(t,type,f,d,vol){const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=MU.noise;fl.type=type;fl.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(MU.drums);s.start(t,Math.random()*.5);s.stop(t+d+.02)}
+let lastMel=-1;
+function muStep(n,t){const bar=(n>>3),e=n&7,ch=CHORDS[bar%4],cyc=bar%16,drumsOn=bar>=2&&cyc!==14&&cyc!==15;
+ const sw=(e&1)?E8*.16:0;t+=sw;
+ if(e===0){ch.slice(1).forEach((m,i)=>muNote(m,t+i*.018,E8*8.6,.022,MU.keys));muNote(ch[0]-12,t,E8*3,.06,MU.keys,'sine')}
+ if(e===5)muNote(ch[0]-12,t,E8*2,.045,MU.keys,'sine');
+ if(drumsOn){if(e===0||e===4||(e===3&&Math.random()<.35))muHit(t,110,42,.28,.32);
+  if(e===2||e===6)muNoise(t,'bandpass',1700,.16,.11);
+  muNoise(t,'highpass',7500,(e===7&&Math.random()<.3)?.12:.035,e&1?.035:.05)}
+ if(bar>=1&&Math.random()<(e===0?.08:.16)){let i;do{i=Math.floor(Math.random()*PENTA.length)}while(i===lastMel);lastMel=i;muNote(PENTA[i],t,E8*5,.026,MU.rev,'sine')}}
+function muTick(){if(!MU.playing)return;while(MU.t<AC.currentTime+.35){muStep(MU.step,MU.t);MU.step++;MU.t+=E8}}
+function musicStart(){if(!MU.on||MU.playing)return;try{muInit();if(AC.state==='suspended')AC.resume();MU.playing=true;MU.step=0;MU.t=AC.currentTime+.1;
+ MU.out.gain.cancelScheduledValues(AC.currentTime);MU.out.gain.setValueAtTime(MU.out.gain.value,AC.currentTime);MU.out.gain.linearRampToValueAtTime(.8,AC.currentTime+3);
+ MU.timer=setInterval(muTick,90);muTick()}catch(e){}}
+function musicStop(fade=1.2){if(!MU.playing)return;MU.playing=false;clearInterval(MU.timer);try{MU.out.gain.cancelScheduledValues(AC.currentTime);MU.out.gain.setValueAtTime(MU.out.gain.value,AC.currentTime);MU.out.gain.linearRampToValueAtTime(0,AC.currentTime+fade)}catch(e){}}
+function musicMood(dark){if(MU.lpf)MU.lpf.frequency.setTargetAtTime(dark?750:1500,AC.currentTime,1.5)}
+function setMusic(on){MU.on=on;localStorage.setItem('lc-music',on?'1':'0');$('#music').textContent='Music: '+(on?'on':'off');$('#music').setAttribute('aria-pressed',on?'true':'false');if(on&&state!=='title')musicStart();else if(!on)musicStop(.4)}
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+
 /* ---------- effects ---------- */
 function flashView(cls){const v=$('#view');v.classList.remove(cls);void v.offsetWidth;v.classList.add(cls)}
 function sideHit(rel){const id=rel===1?'#sideR':rel===3?'#sideL':rel===2?'#sideB':null;if(!id)return;const e=$(id);e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 function pop(text,color,y=70){pops.push({text,color,t0:performance.now(),y})}
 let regionTimer=0;
 function checkRegion(){const r=REGIONS.find(r=>P.x>=r[1]&&P.x<=r[3]&&P.y>=r[2]&&P.y<=r[4]);const n=r?r[0]:'A corridor';
- if(n!==regionName){regionName=n;$('#where').textContent=n;if(r&&state==='play'){const el=$('#region');el.textContent=n;el.classList.add('on');clearTimeout(regionTimer);regionTimer=setTimeout(()=>el.classList.remove('on'),1800);if(!regionsSeen[n]&&r[5])log(r[5],'dim');regionsSeen[n]=1}}}
+ if(n!==regionName){regionName=n;$('#where').textContent=n;if(r&&state==='play'){musicMood(r[0]==='The Server Room');const el=$('#region');el.textContent=n;el.classList.add('on');clearTimeout(regionTimer);regionTimer=setTimeout(()=>el.classList.remove('on'),1800);if(!regionsSeen[n]&&r[5])log(r[5],'dim');regionsSeen[n]=1}}}
 
 /* ---------- turns ---------- */
 function act(a){if(state!=='play')return;if(performance.now()<animEnd){queued=a;return}doAct(a)}
@@ -700,14 +739,14 @@ function monHit(m){const T=MON[m.type];let dmg=Math.max(1,rnd(T.dmg[0],T.dmg[1])
  log(pick(T.hits).replace('{n}',dmg)+(rel===1?' (from your right)':rel===3?' (from your left)':rel===2?' (from behind)':'')+rf,'bad');
  m.lunge=performance.now();
  if(P.hp<=0){P.hp=0;lose()}}
-function lose(){state='dead';SFX.die();ui();log('You have been deprecated.','bad');
+function lose(){state='dead';SFX.die();musicStop(2.5);ui();log('You have been deprecated.','bad');
  showEnd('DEPRECATED',"You fall. The legacy spreadsheet lives on for another quarter.",`You reached level ${P.lvl} and retired ${kills} ${kills===1?'monster':'monsters'}.`,[['Try again',()=>start(),'big']])}
 function win(){state='won';winAt=performance.now();SFX.win();ui();log("You close FINAL_v2_REALFINAL(3).xlsx without saving. Nobody will ever open it again. Probably.",'warn');
  setTimeout(()=>showEnd('RETIRED',"You closed FINAL_v2_REALFINAL(3).xlsx without saving. The office lights flicker back on. Somewhere upstairs, a dashboard loads in under three seconds.",`Level ${P.lvl} ${TITLES[P.lvl]} · ${kills} monsters retired · ${turn} turns`,[['Play again',()=>start(),'big'],['Got a real legacy spreadsheet?','/#contact','big alt']]),900)}
 function showEnd(h,p,s,btns){$('#endH').textContent=h;$('#endP').textContent=p;$('#endS').textContent=s;const row=$('#endRow');row.innerHTML='';
  for(const [t,a,c] of btns){const b=document.createElement(typeof a==='string'?'a':'button');b.className=c;b.textContent=t;if(typeof a==='string')b.href=a;else{b.type='button';b.onclick=a}row.appendChild(b)}
  $('#ovEnd').hidden=false;setTimeout(()=>row.firstChild&&row.firstChild.focus(),50)}
-function start(){state='play';reset();$('#ovTitle').hidden=true;$('#ovEnd').hidden=true;ui();compass();$('#view').focus?.()}
+function start(){state='play';reset();musicStart();musicMood(false);$('#ovTitle').hidden=true;$('#ovEnd').hidden=true;ui();compass();$('#view').focus?.()}
 
 /* ---------- renderer: grid raycaster with dithered torchlight ---------- */
 const cv=$('#v'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
@@ -775,14 +814,15 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const ae
  if((k===' '||k==='enter')&&ae&&(ae.tagName==='BUTTON'||ae.tagName==='A'))return;
  if(state==='title'&&(k==='enter'||k===' ')){e.preventDefault();start();return}
  if(k==='m'){setMute(!muted);return}
+ if(k==='n'){setMusic(!MU.on);return}
  const a=KEYS[k];if(!a||state!=='play')return;e.preventDefault();act(a)});
 const spBox=$('#spells');SPELLS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='btn sp';b.id='sp'+i;b.dataset.a='sp'+i;spBox.appendChild(b)});
 document.querySelectorAll('[data-a]').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>act(b.dataset.a))});
-$('#startBtn').onclick=start;$('#restart').onclick=()=>start();$('#mute').onclick=()=>setMute(!muted);
+$('#startBtn').onclick=start;$('#restart').onclick=()=>start();$('#mute').onclick=()=>setMute(!muted);$('#music').onclick=()=>setMusic(!MU.on);
 $('#v').addEventListener('click',()=>{if(state==='title')start()});
 
-buildTex();buildSprites();setMute(muted);reset();state='title';ui();compass();requestAnimationFrame(loop);
-window.LC={get P(){return P},get mons(){return mons},get items(){return items},get map(){return map},get state(){return state},get turn(){return turn},act,start,doAct};
+buildTex();buildSprites();setMute(muted);setMusic(MU.on);reset();state='title';ui();compass();requestAnimationFrame(loop);
+window.LC={get P(){return P},get mons(){return mons},get items(){return items},get map(){return map},get state(){return state},get turn(){return turn},get MU(){return MU},act,start,doAct};
 })();
 </script>
 </body>
