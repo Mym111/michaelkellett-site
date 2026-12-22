@@ -16,6 +16,7 @@ Portfolio site
 | bg.html | Background remover | @imgly/background-removal (AGPL-3.0; model files from IMG.LY's CDN) |
 | qr.html | QR code generator | qrcode-generator |
 | text.html | Word and character counter | none |
+| inventory.html | Stock and inventory tracker: stock over time, low-stock flags, reorder list. Sample store or your own data, saved in the browser (localStorage). The sums live in `assets/stock.js` | SheetJS |
 
 New tool pages share `assets/tool.css` and `assets/tool.js`.
 
