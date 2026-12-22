@@ -65,10 +65,22 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .why div:nth-child(2){transform:rotate(.6deg)}
 .why b{display:block}
 .why svg{flex:none;margin-top:2px;color:var(--coral)}
-.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;padding-top:18px;padding-bottom:20px}
-.grp{display:grid;gap:30px 22px;align-content:start}
-.grp.data{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
-.grp h2{grid-column:1/-1;font-size:clamp(22px,2.6vw,28px);margin:22px 4px -6px}
+/* section bar: stays at the top while scrolling and marks the section in view */
+.secnav{position:sticky;top:0;z-index:20;background:var(--blue-d);box-shadow:0 6px 16px -8px #00000070}
+.secnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.secnav .wrap::-webkit-scrollbar{display:none}
+.secnav a{flex:none;display:flex;align-items:center;min-height:50px;padding:3px 16px 0;font-weight:700;text-decoration:none;color:#dbe5f4;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.secnav a:hover{color:#fff;border-color:#e8b45080}
+.secnav a.on{color:var(--sun);border-color:var(--sun)}
+.secnav a:focus-visible{outline-offset:-4px}
+/* one full-width section after another, tools side by side in rows of three.
+   A section with only two tools splits its row in half; add a third and it goes back to three. */
+.hub{padding-top:14px;padding-bottom:30px}
+.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;padding-top:34px;scroll-margin-top:50px}
+.grp:not(:has(>.tool:nth-of-type(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+.grp h2{grid-column:1/-1;font-size:clamp(24px,2.8vw,32px);margin:0 4px -4px;display:flex;align-items:center;gap:.28em}
+.grp h2::after{content:"";flex:1;margin-left:.4em;border-top:1px dashed var(--mute);opacity:.6}
+html{scroll-behavior:smooth}
 .tool{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;padding:26px 24px 24px 52px}
 .tool:hover,.tool:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 2px 2px #0000000f,0 18px 34px -10px #00000055;z-index:3}
 .grp>.tool:nth-of-type(4n+1){--tilt:-.7deg}
@@ -91,15 +103,17 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .tool.y .tags span{background:#fff8e6;border-color:#3a332080;color:var(--dark)}
 .tool.y .tags span.new{background:var(--dark);color:var(--sun)}
 footer{padding:20px 0 34px}
-@media(max-width:1100px){.grp.data{grid-template-columns:repeat(2,minmax(0,1fr))}.hub{grid-template-columns:minmax(0,1fr)}.grp:not(.data){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.grp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero .tile{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.grp.data,.grp:not(.data){grid-template-columns:minmax(0,1fr)}.card{background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.tool{padding:22px 20px 22px 44px}.hero .tile{padding:28px 22px 28px 44px;border-radius:2px}}
-@media (prefers-reduced-motion:reduce){.card{transform:none}.clock i{animation:none}}
+@media(max-width:640px){.grp,.grp:not(:has(>.tool:nth-of-type(3))){grid-template-columns:minmax(0,1fr)}.secnav .wrap{padding:0 6px;gap:0}.secnav a{padding:3px 11px 0;font-size:16px}.card{background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.tool{padding:22px 20px 22px 44px}.hero .tile{padding:28px 22px 28px 44px;border-radius:2px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transform:none}.clock i{animation:none}}
 </style>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="bgb"></div><div class="bgl"></div></div>
 <header class="bar"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/#demo">Demo</a><a class="on" href="/tools.html" aria-current="page">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/#contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
+
+<nav class="secnav" aria-label="Tool sections"><div class="wrap"><a href="#data">Spreadsheets</a><a href="#pdfs">PDFs</a><a href="#images">Images</a><a href="#everyday">Everyday</a></div></nav>
 
 <header class="hero"><div class="wrap"><div class="tile card">
  <div>
@@ -114,7 +128,7 @@ footer{padding:20px 0 34px}
 </div></div></header>
 
 <main class="wrap hub">
- <section class="grp data"><h2>Spreadsheets <span class="serif">and</span> data</h2>
+ <section class="grp" id="data"><h2>Spreadsheets <span class="serif">and</span> data</h2>
  <a class="card tool y" href="/preview.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Spreadsheet to report</h3><p>Drop in a sales sheet and get a clean, one-page report with charts and key numbers.</p><div class="tags"><span>Excel</span><span>CSV</span></div><span class="go">Open</span></a>
  <a class="card tool" href="/downloads/monthly-budget-planner.xlsx" download><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9M13 13h4M13 17h4"/></svg></span><h3>Monthly budget planner</h3><p>A free Excel template: add your pay and categories, log spending, and see what's left each month with charts.</p><div class="tags"><span class="new">New</span><span>Excel</span><span>Download</span></div><span class="go">Download</span></a>
 <a class="card tool b" href="/downloads/gl-po-reconciliation.xlsx" download><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M12 9v12M6 14l1.5 1.5L10 13M14.5 13.5l3 3M17.5 13.5l-3 3"/></svg></span><h3>GL and PO reconciliation</h3><p>A free Excel template: match ledger lines to purchase orders, flag missing or over-limit POs, and track budget vs. actual.</p><div class="tags"><span class="new">New</span><span>Excel</span><span>Accounting</span><span>Download</span></div><span class="go">Download</span></a>
@@ -123,16 +137,16 @@ footer{padding:20px 0 34px}
  <a class="card tool" href="/json.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg></span><h3>JSON formatter and validator</h3><p>Tidy up messy JSON, minify it, sort the keys, and find the exact line where it breaks.</p><div class="tags"><span class="new">New</span><span>JSON</span></div><span class="go">Open</span></a>
  <a class="card tool y" href="/inventory.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h3>Stock and inventory tracker</h3><p>Follow a store's stock over time, see what's running low, and get a reorder list. Use the sample store or your own numbers.</p><div class="tags"><span class="new">New</span><span>Excel</span><span>CSV</span></div><span class="go">Open</span></a>
  </section>
- <section class="grp"><h2>PDFs</h2>
+ <section class="grp" id="pdfs"><h2>PDFs</h2>
  <a class="card tool b" href="/pdf.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></span><h3>Merge, split and reorder PDFs</h3><p>Combine PDFs, drag pages into order, rotate or remove pages, or pull out just the pages you need.</p><div class="tags"><span class="new">New</span><span>PDF</span></div><span class="go">Open</span></a>
  <a class="card tool" href="/pdf.html#convert"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><h3>Convert to PDF</h3><p>Turn Word documents, spreadsheets, text files, photos and scans into one PDF, in the order you choose.</p><div class="tags"><span class="new">New</span><span>DOCX</span><span>XLSX</span><span>CSV</span><span>JPG</span><span>HEIC</span></div><span class="go">Open</span></a>
  </section>
- <section class="grp"><h2>Images</h2>
+ <section class="grp" id="images"><h2>Images</h2>
  <a class="card tool y" href="/image.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v6h6M20 10V4h-6M4 20l7-7M20 4l-7 7"/></svg></span><h3>Compress, resize and convert images</h3><p>Shrink photos for email or the web, resize in bulk, and convert HEIC, PNG, WebP and JPG.</p><div class="tags"><span class="new">New</span><span>HEIC → JPG</span><span>WebP</span></div><span class="go">Open</span></a>
  <a class="card tool b" href="/ocr.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8h8M12 8v8"/></svg></span><h3>Text from image</h3><p>Pull the words out of a screenshot, photo or scan, then copy them or save them as a text file.</p><div class="tags"><span class="new">New</span><span>OCR</span><span>JPG</span><span>PNG</span></div><span class="go">Open</span></a>
  <a class="card tool" href="/bg.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 14.5-6 6M14 4l6 6-8.5 8.5-6-6z"/><path d="M17 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span><h3>Background remover</h3><p>Cut the background out of a photo automatically, with an AI model that runs on your own device.</p><div class="tags"><span class="new">New</span><span>AI</span><span>PNG</span></div><span class="go">Open</span></a>
  </section>
- <section class="grp"><h2>Everyday</h2>
+ <section class="grp" id="everyday"><h2>Everyday</h2>
  <a class="card tool b" href="/qr.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><h3>QR code generator</h3><p>Make a QR code for a link, text, Wi-Fi network or email, in your colours. Download as PNG or SVG.</p><div class="tags"><span class="new">New</span><span>PNG</span><span>SVG</span></div><span class="go">Open</span></a>
  <a class="card tool y" href="/text.html"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span><h3>Word and character counter</h3><p>Count words, characters, sentences and reading time, and check a post against common length limits.</p><div class="tags"><span class="new">New</span><span>Text</span></div><span class="go">Open</span></a>
  </section>
@@ -140,6 +154,14 @@ footer{padding:20px 0 34px}
 
 <footer><div class="wrap">Built by Michael Kellett. Got an idea for a tool you'd use? <a href="/#contact">Tell me</a>.</div></footer>
 <script>
+/* Section bar: highlight the section in view */
+(()=>{const bar=document.querySelector('.secnav .wrap'),links=[...bar.children],secs=links.map(a=>document.querySelector(a.hash));let q=0,cur;
+ const go=()=>{q=0;let n=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
+  if(n>=0&&scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=secs.length-1;
+  if(n===cur)return;cur=n;
+  links.forEach((a,i)=>{a.classList.toggle('on',i===n);i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  if(n>=0)bar.scrollLeft=links[n].offsetLeft-(bar.clientWidth-links[n].offsetWidth)/2};
+ for(const e of ['scroll','resize'])addEventListener(e,()=>{if(!q)q=requestAnimationFrame(go)},{passive:true});go();})();
 /* Stratford clock, and the same slow parallax background as the home page */
 (()=>{const c=document.getElementById('clock'),tf=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'}),tick=()=>c.textContent=tf.format(new Date());tick();setInterval(tick,15000);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
