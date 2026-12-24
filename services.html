@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services for small businesses · Michael Kellett</title>
+<meta name="description" content="Better everyday tools for small businesses: spreadsheets, reports, automations and a first try at AI. Fixed prices, from Michael Kellett in Stratford, Ontario.">
+<link rel="canonical" href="https://michaelkellett.com/services.html">
+<meta name="theme-color" content="#15335c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michael Kellett">
+<meta property="og:title" content="Services for small businesses · Michael Kellett">
+<meta property="og:description" content="Better everyday tools for small businesses: spreadsheets, reports, automations and a first try at AI.">
+<meta property="og:url" content="https://michaelkellett.com/services.html">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Services for small businesses · Michael Kellett">
+<meta name="twitter:description" content="Better everyday tools for small businesses: spreadsheets, reports, automations and a first try at AI.">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tool.css">
+<style>
+/* Same look as the home page: desk background with ridge lines, index-card tiles with tape */
+:root{--coral:#c8862a;--sun:#e8b450;--dark:#0d1320;--teal:#1f4f8a;--paper:light-dark(#fffdf6,#1b2029);--rule:light-dark(#d7e2f0,#26303f);--margin:light-dark(#e9b9a0,#5a3c2a)}
+body{background:light-dark(#ebe6dc,#0b0e14);font-size:17px;line-height:1.5}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx>div{position:absolute;left:0;right:0;top:0;will-change:transform}
+.bgb{height:calc(100% + 1400px);background:radial-gradient(520px 420px at 12% 260px,light-dark(#e8b45028,#e8b45016),transparent 70%),radial-gradient(600px 480px at 88% 900px,light-dark(#1f4f8a20,#2f6aa326),transparent 70%);background-size:100% 1400px;filter:blur(8px)}
+.bgl{height:calc(100% + 1000px);background:url(/assets/bg-ridges.svg) center top/1600px 1000px repeat;opacity:.25}
+.wrap{padding:0 16px}
+/* header, as on the home page */
+header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.mark{display:block;width:40px;height:40px;border-radius:11px;background:var(--teal);color:var(--teal);padding:3px;flex:none}
+.bar .name{font-weight:800;text-decoration:none}
+.clock{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap;margin-left:auto}
+.clock i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px #2ecc7133;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #2ecc7111}}
+@media(max-width:520px){.clock span.where{display:none}}
+.bar .tabs{display:flex;gap:6px;margin:0 0 0 18px;align-self:flex-end;padding:10px 0 0;background:none;border:0;border-radius:0}
+.bar .tabs a{position:relative;display:block;padding:9px 14px 10px;font:700 11.5px ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mute);background:var(--paper);border-radius:4px 4px 0 0;box-shadow:0 -1px 0 light-dark(#0000000d,#ffffff10),0 -4px 10px -6px #00000030;translate:0 4px;transition:translate .2s,color .2s}
+.bar .tabs a::before{content:"";position:absolute;left:8px;right:8px;top:0;height:3px;background:var(--coral);transform:scaleX(0);transition:transform .25s}
+.bar .tabs a:hover,.bar .tabs a:focus-visible,.bar .tabs a.on{translate:0 0;color:var(--ink)}
+.bar .tabs a:hover::before,.bar .tabs a.on::before{transform:scaleX(1)}
+.bar .tabs a:nth-child(2){rotate:-.6deg}.bar .tabs a:nth-child(4){rotate:.5deg}
+@media(max-width:1020px){header.bar .wrap{flex-wrap:wrap;row-gap:0}.bar .tabs{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.bar .tabs a{flex:none;padding:9px 11px 10px;letter-spacing:.08em}}
+/* labels */
+.k{text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:700;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+.k::before{border-radius:50%;width:8px;height:8px;background:var(--coral)}
+/* index cards: ruled paper with a red margin line, a slight tilt and a strip of tape */
+.card{position:relative;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 0 30px,var(--margin) 30px 31.5px,transparent 31.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 14px;border:0;border-radius:2px;box-shadow:0 1px 1px #0000000d,0 8px 20px -8px #00000040;transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:24px;translate:-50% 0;rotate:-2deg;background:light-dark(#e8b4507a,#e8b45055) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24'%3E%3Cpolyline points='22,17 34,11 42,14 54,7 62,10 74,5' fill='none' stroke='%230d132066' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100%;z-index:4;box-shadow:0 1px 2px #0002;pointer-events:none}
+.hero{padding:22px 0 0}
+.hero .tile{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:clamp(30px,4.2vw,56px) clamp(30px,4.2vw,56px) clamp(30px,4.2vw,56px) 64px;--tilt:-.3deg}
+.hero .tile::before{left:auto;right:-14px;top:14px;rotate:42deg;translate:0 0;width:84px}
+.hero .lead{color:var(--mute);line-height:32px}
+.hero .tile{align-items:center;gap:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(36px,4.7vw,60px);line-height:1.04}
+.hero .lead{margin:20px 0 26px}
+.acts{margin:0}
+.btn{border-radius:3px}
+/* before and after picture */
+.ba{display:grid;gap:0;color:#0d1320}
+.sheet{background:#fff;border:1px solid #b9c2cf;box-shadow:0 10px 24px -14px #0007;rotate:-1.2deg;font-size:13px}
+.sheet .fn{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#e7ebf0;font-weight:700;font-size:12.5px;overflow-wrap:anywhere}
+.sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sheet td{border:1px solid #d9dee6;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet td:nth-child(3){text-align:right}
+.sheet td:first-child,.sheet .ab td{background:#eef1f5;color:#5d6472;text-align:center;font-size:12px}
+.sheet td:first-child{width:28px;padding:4px 0}
+.sheet .bad{background:#fde3df;color:#9b1c10;font-weight:700}
+.sheet .hl{background:#fff3b0}
+.rep{position:relative;margin:8px 0 0 12%;background:#15335c;color:#eef3fb;border-radius:3px;padding:18px 20px;box-shadow:0 18px 34px -14px #0009;rotate:.8deg}
+.rep .t{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#c5d4ea}
+.rep .t b{font:400 18px/1.2 "Young Serif",Georgia,serif;color:#fff}
+.kp{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px;margin-top:12px}
+.kp div{background:#ffffff14;border-radius:3px;padding:9px 11px}
+.kp small{display:block;font-size:12px;color:#c5d4ea}
+.kp b{display:block;font-size:19px;line-height:1.25;white-space:nowrap}
+.kp i{font-style:normal;font-size:12px;font-weight:700;color:#e8b450;white-space:nowrap}
+.rep .bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:112px;margin-top:12px;font-size:12px;text-align:center}
+.rep .bars i{display:block;height:calc(var(--h)*.68px);background:#7fa6dc;border-radius:3px 3px 0 0;margin:3px 0 4px}
+.rep .top{font-weight:700}
+.rep .top i{background:#e8b450}
+.cap{margin:14px 0 0 12%;font-size:13px;color:var(--mute)}
+/* sections */
+main{padding-bottom:30px}
+.sec{padding-top:46px}
+.sec>h2{font-size:clamp(26px,3vw,36px);margin:0 4px}
+.sec>.sub{margin:10px 4px 0;color:var(--mute);max-width:42em;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px 22px;padding-top:30px}
+.it{grid-column:span 4;display:flex;flex-direction:column;gap:10px;padding:28px 24px 24px 52px;color:inherit;text-decoration:none}
+.it:nth-child(3n+1){--tilt:-.5deg}.it:nth-child(3n+2){--tilt:.5deg}.it:nth-child(3n){--tilt:-.3deg}
+.it:nth-child(odd)::before{left:22%;rotate:3deg}
+a.it:hover,a.it:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 2px 2px #0000000f,0 18px 34px -10px #00000055;z-index:3}
+.it h3{font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.it p{margin:0;color:var(--mute)}
+.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:3px;background:#15335c;color:#e8b450;flex:none}
+.way .ic{width:60px;height:60px;margin-bottom:4px}
+.way h3{font-size:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:2px;background:var(--paper);border:1px dashed var(--mute)}
+.sec>.it-ask{margin-top:22px}
+/* the easy first project */
+.first{margin-top:44px;padding:32px clamp(24px,3vw,40px) 32px 56px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,36px);align-items:center;background-color:var(--sun);color:var(--dark);--rule:#d9a43f;--margin:#b9791f;--tilt:-.3deg}
+.first h2{text-wrap:balance;font-size:clamp(26px,3vw,36px);line-height:1.08}
+.first .ic{width:84px;height:84px;background:var(--dark)}
+.first p{font-size:19px;margin:10px 0 0;color:#3a3320}
+.first .k{color:#3a3320}
+.first .k::before{background:var(--dark)}
+.first .btn{background:var(--dark);border-color:var(--dark);color:#fff}
+.ex{padding:12px 12px 18px;background-image:none!important}
+.ex img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.ex h3,.ex .go{margin-left:8px;margin-right:8px}
+.ex h3{margin-top:6px}
+.it .go{margin-top:auto;padding-top:6px;font-weight:700}
+.it .go::after{content:" →"}
+.steps{list-style:none;margin:0;padding:24px 4px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps b{display:block;font-size:19px;line-height:1.2;margin-bottom:4px}
+.steps p{margin:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px 40px;padding-top:46px;align-items:start}
+.two h2{font-size:clamp(26px,3vw,36px);margin:0 4px 14px}
+details{border-top:1px dashed var(--mute)}
+details:last-of-type{border-bottom:1px dashed var(--mute)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:8px 4px;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--coral)}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+details p{margin:0;padding:0 4px 18px;color:var(--mute);max-width:40em}
+.who{margin:0;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;align-items:center;background:var(--paper);--tilt:.8deg;background-image:none!important}
+.who img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.who h2{font-size:24px;margin:4px 8px 8px}
+.who p{margin:0 8px;color:var(--mute)}
+.who p+p{margin-top:10px}
+/* contact */
+.talk{margin-top:52px;background:#15335c;color:#eef3fb;border-radius:3px;padding:clamp(28px,4.2vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(28px,5vw,64px);align-items:center;box-shadow:0 18px 34px -18px #0008}
+.talk h2{font-size:clamp(30px,3.8vw,46px)}
+.talk h2 .serif{color:var(--sun)}
+.talk p{color:#d3dff0;margin:14px 0 22px;max-width:34em}
+.talk .btn.ghost{border-color:#eef3fb;color:#eef3fb}
+.talk .btn:focus-visible,.talk input:focus-visible{outline-color:var(--sun)}
+.calc{background:#ffffff12;border:1px dashed #ffffff66;border-radius:3px;padding:24px}
+.calc label{display:block;font-weight:700}
+.calc input{accent-color:var(--sun);height:44px;margin:4px 0}
+.calc output{display:block;font:400 clamp(26px,3vw,36px)/1.15 "Young Serif",Georgia,serif;color:var(--sun)}
+.calc p{margin:8px 0 0;font-size:15px}
+footer{padding:26px 0 34px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .tile,.two,.talk,.first{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.it{grid-column:auto;padding:22px 18px 20px 42px}.it.ex{padding:12px 12px 18px}.first{padding:26px 18px 26px 42px}.first .btn{width:100%}.steps{grid-template-columns:minmax(0,1fr)}.card{background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.hero .tile{padding:28px 20px 28px 44px;border-radius:2px}.rep,.cap{margin-left:0}.kp{grid-template-columns:1fr 1fr}.kp div:first-child{grid-column:1/-1}.sheet{font-size:12.5px}.sheet td{padding:4px 5px}.sheet td:nth-child(3){width:25%}.sheet td:nth-child(4){width:36%}.hero .btn,.talk .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.card,.sheet,.rep{transform:none;rotate:none}.clock i{animation:none}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><div class="bgb"></div><div class="bgl"></div></div>
+<header class="bar"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a class="on" href="/services.html" aria-current="page">Services</a><a href="/#demo">Demo</a><a href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/#contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
+
+<header class="hero"><div class="wrap"><div class="tile card">
+ <div>
+  <div class="k">For small businesses</div>
+  <h1>Better tools for the <span class="serif">everyday</span> work.</h1>
+  <p class="lead">Spreadsheets, automations and AI, set up around how you already work. Fixed price, agreed on first.</p>
+  <div class="acts"><a class="btn go" href="#talk">Tell me what you need</a><a class="btn ghost" href="#see">See what's possible</a></div>
+ </div>
+ <figure style="margin:0">
+  <div class="ba" role="img" aria-label="Before and after, with made-up numbers. Before: a messy March sales spreadsheet with mixed-up labels and a broken total. After: a tidy dashboard showing March sales of $17,865, up 8% from February, an average week of $4,466, and week 4 as the best week.">
+   <div class="sheet"><div class="fn"><span>March sales FINAL v3 (2).xlsx</span><span>Before</span></div>
+    <table><tr class="ab"><td></td><td>A</td><td>B</td><td>C</td></tr><tr><td>1</td><td>Week 1</td><td>4,210</td><td>ok</td></tr><tr><td>2</td><td>wk 2</td><td>$3880.00</td><td class="hl">check w/ Pat</td></tr><tr><td>3</td><td>Mar 15-21</td><td>4655</td><td></td></tr><tr><td>4</td><td>Week4</td><td>5,120</td><td class="hl">pasted twice?</td></tr><tr><td>5</td><td><b>TOTAL</b></td><td class="bad">#REF!</td><td></td></tr></table></div>
+   <div class="rep"><div class="t"><b>March sales</b><span>After</span></div>
+    <div class="kp"><div><small>Total</small><b>$17,865</b><i>▲ 8% on February</i></div><div><small>Average week</small><b>$4,466</b></div><div><small>Best week</small><b>Week 4</b></div></div>
+    <div class="bars"><div>4,210<i style="--h:82"></i>Wk 1</div><div>3,880<i style="--h:76"></i>Wk 2</div><div>4,655<i style="--h:91"></i>Wk 3</div><div class="top">5,120<i style="--h:100"></i>Wk 4</div></div></div>
+  </div>
+  <figcaption class="cap">Same numbers, made up for this example.</figcaption>
+ </figure>
+</div></div></header>
+
+<main class="wrap">
+ <section class="sec" id="help"><h2>Three ways I can <span class="serif">help</span></h2>
+  <div class="cards">
+   <div class="card it way"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13.500v7M13.500 17h7"/></svg></span><h3>Better business tools</h3><p>The things you use every day, working the way you need.</p><div class="tags"><span>Spreadsheets</span><span>Reports</span><span>Phone forms</span><span>Microsoft 365</span></div></div>
+   <div class="card it way"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.500-3.500L3 10M3 4v6h6M4 13a8 8 0 0 0 14.500 3.500L21 14M21 20v-6h-6"/></svg></span><h3>Automations</h3><p>The repeat jobs, done without you.</p><div class="tags"><span>Reminders</span><span>Copy-paste</span><span>Approvals</span><span>Month-end</span></div></div>
+   <div class="card it way"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z"/><path d="M19 3v4M17 5h4M19 17v4M17 19h4"/></svg></span><h3>Interested in trying AI?</h3><p>Start small, with one task you already do.</p><div class="tags"><span>Where it helps</span><span>Copilot</span><span>Hands-on training</span></div></div>
+  </div>
+  <p class="sub it-ask">Other IT trouble? Just ask.</p>
+ </section>
+
+ <section class="card first" id="start">
+  <span class="ic" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/><path d="M9 14v-2M12 14V9M15 14v-3"/></svg></span>
+  <div><div class="k">A good place to start</div><h2>Upgrade the spreadsheet you rebuild every month.</h2><p>This month's numbers go in. A finished dashboard comes out.</p></div>
+  <a class="btn" href="#talk">Tell me about yours</a>
+ </section>
+
+ <section class="sec" id="see"><h2>See what's <span class="serif">possible</span></h2><p class="sub">Real examples to click through, with made-up numbers.</p>
+  <div class="cards">
+   <a class="card it ex" href="/preview.html"><img src="/assets/services/report.webp" alt="A line chart of monthly sales from the sample report" width="760" height="447" loading="lazy"><h3>A sheet turned into a report</h3><span class="go">Try it</span></a>
+   <a class="card it ex" href="/inventory.html"><img src="/assets/services/stock.webp" alt="A stock tracker saying 3 products need reordering" width="760" height="447" loading="lazy"><h3>Stock that says what to reorder</h3><span class="go">Try it</span></a>
+   <a class="card it ex" href="/downloads/gl-po-reconciliation.xlsx" download><img src="/assets/services/workbook.webp" alt="An Excel dashboard comparing spending, budget and purchase orders" width="760" height="447" loading="lazy"><h3>Purchase orders matched to the books</h3><span class="go">Download the Excel file</span></a>
+  </div>
+ </section>
+
+ <section class="sec" id="how"><h2>How it <span class="serif">works</span></h2>
+  <ol class="steps">
+   <li><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><b>Show me</b><p>A few lines about what slows you down.</p></div></li>
+   <li><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.4"/></svg></span><div><b>Agree on a price</b><p>Fixed and in writing, before I start.</p></div></li>
+   <li><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M5.5 9h2M5.5 13h2M16 12l1.3 1.5L19.5 11"/></svg></span><div><b>Try it out</b><p>Beside the way you do it now, until you trust it.</p></div></li>
+   <li><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21v4M17 12v3"/></svg></span><div><b>Keep it</b><p>The files are yours. Upkeep is optional.</p></div></li>
+  </ol>
+ </section>
+
+ <div class="two">
+  <section id="questions"><h2>Fair <span class="serif">questions</span></h2>
+   <details><summary>What does it cost?</summary><p>One fixed price for the job. It depends on the size of the job, and you'll know it before you decide.</p></details>
+   <details><summary>Do I need new software?</summary><p>Often not. If something needs a paid licence, I'll tell you before you agree to anything.</p></details>
+   <details><summary>I've never used AI. Where do I start?</summary><p>With one small task you already do. We'll try it with made-up information first, and you decide if it's worth keeping.</p></details>
+   <details><summary>Is my information safe?</summary><p>Please don't email private files to start. If we go ahead, we'll agree first on how I see your data and what happens to it afterwards.</p></details>
+   <details><summary>What if it isn't worth doing?</summary><p>Then I'll tell you.</p></details>
+  </section>
+  <aside class="card who"><img src="/me.jpg" alt="Michael Kellett" width="800" height="800" loading="lazy"><div><h2>Hi, I'm Michael.</h2><p>I'm a business intelligence analyst in Stratford, Ontario, with 11 years in IT and data before that. You'd deal with me the whole way through.</p><p><a href="/#resume">See my résumé</a></p></div></aside>
+ </div>
+
+ <section class="talk" id="talk">
+  <div><h2>What would make your week <span class="serif">easier?</span></h2><p>The button starts an email with a few questions. Skip any you like.</p>
+   <div class="acts"><a class="btn go" id="mail" href="mailto:hello@michaelkellett.com">Email me about it</a><button class="btn ghost" type="button" id="copy">Copy my address</button></div>
+   <p style="margin:14px 0 0" id="addr" role="status">hello@michaelkellett.com</p></div>
+  <div class="calc"><label for="hrs">Hours a month you spend on repeat work: <span id="hv">6</span></label><input type="range" id="hrs" min="1" max="40" value="6"><output id="yr" for="hrs">72 hours a year</output><p id="days">That's about 9 eight-hour days.</p></div>
+ </section>
+</main>
+
+<footer><div class="wrap">Built by Michael Kellett. You can also try my <a href="/tools.html">free tools</a>.</div></footer>
+<script>
+/* Time calculator, the starter email, and copy address */
+(()=>{const $=id=>document.getElementById(id),to='hello@michaelkellett.com';
+ const go=()=>{const h=+$('hrs').value,y=h*12,d=Math.round(y/8*2)/2;
+  $('hv').textContent=h;$('yr').textContent=y+' hours a year';$('days').textContent="That's about "+d+' eight-hour '+(d===1?'day':'days')+'.'};
+ const mail=()=>{const body=['Hi Michael,','','What I\'d like to make easier:','','How we do it now:','','Hours it takes each month:'+(touched?' about '+$('hrs').value:''),'','My name and business:',''].join('\r\n');
+  $('mail').href='mailto:'+to+'?subject='+encodeURIComponent('Making work easier at my business')+'&body='+encodeURIComponent(body)};
+ let touched=false;$('hrs').addEventListener('input',()=>{touched=true;go();mail()});go();mail();
+ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(to);$('addr').textContent='Copied: '+to}catch{$('addr').textContent='Please copy it from here: '+to}});})();
+/* Stratford clock, and the same slow parallax background as the home page */
+(()=>{const c=document.getElementById('clock'),tf=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'}),tick=()=>c.textContent=tf.format(new Date());tick();setInterval(tick,15000);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const bl=document.querySelector('.bgl'),bb=document.querySelector('.bgb');let q=0;
+ const go=()=>{q=0;const y=scrollY;bl.style.transform='translate3d(0,'+(-(y*.4%1000)).toFixed(1)+'px,0)';bb.style.transform='translate3d(0,'+(-(y*.15%1400)).toFixed(1)+'px,0)'};
+ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(go)},{passive:true});go();})();
+</script>
+</body>
+</html>
