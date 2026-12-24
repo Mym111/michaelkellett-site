@@ -152,6 +152,24 @@ details p{margin:0;padding:0 4px 18px;color:var(--mute);max-width:40em}
 .calc input{accent-color:var(--sun);height:44px;margin:4px 0}
 .calc output{display:block;font:400 clamp(26px,3vw,36px)/1.15 "Young Serif",Georgia,serif;color:var(--sun)}
 .calc p{margin:8px 0 0;font-size:15px}
+.talk .calc{margin-top:24px}
+#form label{display:block;font-weight:700;margin:0 0 6px}
+#form input,#form textarea{display:block;width:100%;min-height:46px;margin:0 0 16px;padding:10px 12px;border:1px solid #b9c2cf;border-radius:3px;background:#fffdf6;color:#0d1320;font:inherit;font-size:16px}
+#form [aria-invalid=true]{border-color:#ffb4a8;box-shadow:0 0 0 2px #ffb4a8;margin-bottom:6px}
+#form textarea:focus-visible{outline-color:var(--sun)}
+.talk .fe{margin:0 0 14px;color:#ffcfc7;font-size:15px;font-weight:700}
+.hp{position:absolute;left:-9999px}
+#ts:not(:empty){margin-bottom:16px}
+.talk #fs{margin:12px 0 0;font-weight:700}
+.talk #fs:empty{display:none}
+.talk #fs.ok{margin:0;font:400 26px/1.3 "Young Serif",Georgia,serif;color:var(--sun)}
+.talk #lead{margin-top:0}
+.talk #addr{margin:14px 0 0}
+#direct.small{margin-top:14px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
+#direct.small #lead,#direct.small #mail{display:none}
+#direct.small .acts{order:2}
+#direct.small #copy{width:auto;min-height:44px;padding:4px 0;border:0;background:none;text-decoration:underline;font-weight:600}
+.talk #direct.small #addr{margin:0}
 footer{padding:26px 0 34px}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero .tile,.two,.talk,.first{grid-template-columns:minmax(0,1fr)}}
@@ -227,10 +245,23 @@ footer{padding:26px 0 34px}
  </div>
 
  <section class="talk" id="talk">
-  <div><h2>What would make your week <span class="serif">easier?</span></h2><p>The button starts an email with a few questions. Skip any you like.</p>
-   <div class="acts"><a class="btn go" id="mail" href="mailto:hello@michaelkellett.com">Email me about it</a><button class="btn ghost" type="button" id="copy">Copy my address</button></div>
-   <p style="margin:14px 0 0" id="addr" role="status">hello@michaelkellett.com</p></div>
-  <div class="calc"><label for="hrs">Hours a month you spend on repeat work: <span id="hv">6</span></label><input type="range" id="hrs" min="1" max="40" value="6"><output id="yr" for="hrs">72 hours a year</output><p id="days">That's about 9 eight-hour days.</p></div>
+  <div><h2>What would make your week <span class="serif">easier?</span></h2>
+   <div class="calc"><label for="hrs">Hours a month you spend on repeat work: <span id="hv">6</span></label><input type="range" id="hrs" min="1" max="40" value="6"><output id="yr" for="hrs">72 hours a year</output><p id="days">That's about 9 eight-hour days.</p></div></div>
+  <div>
+   <!-- Shown once the form's settings are in Cloudflare (functions/api/contact.js); until then people see the email button. -->
+   <form id="form" hidden novalidate>
+    <label for="fn">Your name</label><input id="fn" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="fne"><p class="fe" id="fne" hidden>Please add your name.</p>
+    <label for="fc">Email or phone</label><input id="fc" name="contact" type="text" autocomplete="email" maxlength="200" required aria-describedby="fce"><p class="fe" id="fce" hidden>Please add an email or phone number I can reach you at.</p>
+    <label for="fm">What would you like to make easier?</label><textarea id="fm" name="message" rows="4" maxlength="4000" required aria-describedby="fme"></textarea><p class="fe" id="fme" hidden>Please add a few words.</p>
+    <div class="hp" aria-hidden="true"><label for="fw">Leave this empty</label><input id="fw" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div id="ts"></div>
+    <button class="btn go" type="submit" id="send">Send</button>
+   </form>
+   <p id="fs" role="status" tabindex="-1"></p>
+   <div id="direct"><p id="lead">The button starts an email with a few questions. Skip any you like.</p>
+    <div class="acts"><a class="btn go" id="mail" href="mailto:hello@michaelkellett.com">Email me about it</a><button class="btn ghost" type="button" id="copy">Copy my address</button></div>
+    <p id="addr" role="status">hello@michaelkellett.com</p></div>
+  </div>
  </section>
 </main>
 
@@ -244,6 +275,32 @@ footer{padding:26px 0 34px}
   $('mail').href='mailto:'+to+'?subject='+encodeURIComponent('Making work easier at my business')+'&body='+encodeURIComponent(body)};
  let touched=false;$('hrs').addEventListener('input',()=>{touched=true;go();mail()});go();mail();
  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(to);$('addr').textContent='Copied: '+to}catch{$('addr').textContent='Please copy it from here: '+to}});})();
+/* Contact form: appears only when /api/contact says it is set up */
+(()=>{const $=id=>document.getElementById(id),form=$('form'),st=$('fs'),send=$('send');let token='',wid=null,waiting=false;
+ const say=(t,ok)=>{st.textContent=t;st.classList.toggle('ok',!!ok)};
+ const failed="That didn't go through. Your message is still here, so please try again, or email hello@michaelkellett.com.";
+ const digits=v=>v.replace(/\D/g,'').length;
+ const fields=[['fn','fne',v=>!!v],['fc','fce',v=>/^\S+@\S+\.\S+$/.test(v)||digits(v)>=7],['fm','fme',v=>!!v]];
+ const check=([i,e,ok])=>{const good=ok($(i).value.trim());$(e).hidden=good;good?$(i).removeAttribute('aria-invalid'):$(i).setAttribute('aria-invalid','true');return good};
+ for(const f of fields)$(f[0]).addEventListener('input',()=>{if($(f[0]).hasAttribute('aria-invalid'))check(f)});
+ const busy=b=>{send.disabled=b;send.textContent=b?'Sending…':'Send'};
+ const post=async()=>{waiting=false;busy(true);say('');
+  const t=token;token='';
+  try{const r=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),token:t})});
+   if(!r.ok)throw 0;
+   form.hidden=true;say("Thanks, I've got your message. I'll get back to you.",true);st.focus()}
+  catch{turnstile.reset(wid);say(failed)}
+  busy(false)};
+ form.addEventListener('submit',e=>{e.preventDefault();const bad=fields.filter(f=>!check(f));
+  if(bad.length){$(bad[0][0]).focus();return}
+  if(token)post();else{waiting=true;say('Checking that you\'re not a robot. If a box appears above, please tick it.')}});
+ const load=src=>new Promise((y,n)=>{const s=document.createElement('script');s.src=src;s.onload=y;s.onerror=n;document.head.append(s)});
+ (async()=>{try{const c=await(await fetch('/api/contact')).json();if(!c.ready)return;
+  await load('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit');
+  form.hidden=false;$('direct').classList.add('small');
+  wid=turnstile.render('#ts',{sitekey:c.siteKey,theme:'dark',size:'flexible',appearance:'interaction-only','response-field':false,
+   callback:t=>{token=t;if(waiting)post()},'expired-callback':()=>{token=''},'error-callback':()=>{token='';if(waiting){waiting=false;say(failed)}return true}});
+ }catch{form.hidden=true;$('direct').classList.remove('small')}})();})();
 /* Stratford clock, and the same slow parallax background as the home page */
 (()=>{const c=document.getElementById('clock'),tf=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'}),tick=()=>c.textContent=tf.format(new Date());tick();setInterval(tick,15000);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
