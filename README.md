@@ -3,7 +3,7 @@ Portfolio site
 
 ## Services
 
-`services.html` is the page for small-business leads: what I can fix, working examples, how it works, and a starter email. No libraries, and no form backend; contact is by email.
+`services.html` is the page for small-business leads: what I can fix, working examples, how it works, and a starter email. No libraries. The contact form posts to `functions/api/contact.js`, which checks Cloudflare Turnstile and sends the message with Cloudflare Email Sending. The settings it needs are listed at the top of that file; until they are all set, the page shows an email button instead.
 
 ## Free tools
 
