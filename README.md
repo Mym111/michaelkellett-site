@@ -1,6 +1,10 @@
 # michaelkellett-site
 Portfolio site
 
+## Services
+
+`services.html` is the page for small-business leads: what I can fix, working examples, how it works, and a starter email. No libraries, and no form backend; contact is by email.
+
 ## Free tools
 
 `tools.html` lists every tool. All of them run in the visitor's browser; no files are uploaded.

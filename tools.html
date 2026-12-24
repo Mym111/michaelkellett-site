@@ -49,7 +49,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .bar .tabs a:hover,.bar .tabs a:focus-visible,.bar .tabs a.on{translate:0 0;color:var(--ink)}
 .bar .tabs a:hover::before,.bar .tabs a.on::before{transform:scaleX(1)}
 .bar .tabs a:nth-child(2){rotate:-.6deg}.bar .tabs a:nth-child(4){rotate:.5deg}
-@media(max-width:900px){header.bar .wrap{flex-wrap:wrap;row-gap:0}.bar .tabs{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.bar .tabs a{flex:none;padding:9px 11px 10px;letter-spacing:.08em}}
+@media(max-width:1020px){header.bar .wrap{flex-wrap:wrap;row-gap:0}.bar .tabs{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.bar .tabs a{flex:none;padding:9px 11px 10px;letter-spacing:.08em}}
 /* labels */
 .k{text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;font-weight:700;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 .k::before{border-radius:50%;width:8px;height:8px;background:var(--coral)}
@@ -111,7 +111,7 @@ footer{padding:20px 0 34px}
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="bgb"></div><div class="bgl"></div></div>
-<header class="bar"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/#demo">Demo</a><a class="on" href="/tools.html" aria-current="page">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/#contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
+<header class="bar"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a class="on" href="/tools.html" aria-current="page">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/#contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
 <nav class="secnav" aria-label="Tool sections"><div class="wrap"><a href="#data">Spreadsheets</a><a href="#pdfs">PDFs</a><a href="#images">Images</a><a href="#everyday">Everyday</a></div></nav>
 
