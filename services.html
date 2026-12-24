@@ -229,7 +229,9 @@ details p{margin:0;padding:0 4px 18px;color:var(--mute);max-width:40em}
    <form id="form" hidden novalidate>
     <label for="fn">Your name</label><input id="fn" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="fne"><p class="fe" id="fne" hidden>Please add your name.</p>
     <label for="fc">Email or phone</label><input id="fc" name="contact" type="text" autocomplete="email" maxlength="200" required aria-describedby="fce"><p class="fe" id="fce" hidden>Please add an email or phone number I can reach you at.</p>
-    <label for="fm">What would you like to make easier?</label><textarea id="fm" name="message" rows="4" maxlength="4000" required aria-describedby="fme"></textarea><p class="fe" id="fme" hidden>Please add a few words.</p>
+    <label for="fm">What would you like to make easier?</label>
+    <div class="fills" role="group" aria-label="Start with a template"><span>Quick start:</span><button type="button" data-fill="I'd like help with a spreadsheet or report.&#10;&#10;What it's for: &#10;How often we update it: &#10;What I wish it did: ">Spreadsheet or report</button><button type="button" data-fill="I'd like to automate a job we keep repeating.&#10;&#10;The job: &#10;How often we do it: &#10;Programs we use: ">Automation</button><button type="button" data-fill="I'm interested in trying AI.&#10;&#10;What my business does: &#10;A task that eats up time: &#10;AI tools we've tried, if any: ">Trying AI</button><button type="button" data-fill="I'd like help with Microsoft 365.&#10;&#10;What we need: &#10;How many people use it: ">Microsoft 365</button></div>
+    <textarea id="fm" name="message" rows="6" maxlength="4000" required aria-describedby="fme"></textarea><p class="fe" id="fme" hidden>Please add a few words.</p>
     <div class="hp" aria-hidden="true"><label for="fw">Leave this empty</label><input id="fw" name="website" type="text" tabindex="-1" autocomplete="off"></div>
     <div id="ts"></div>
     <button class="btn go" type="submit" id="send">Send</button>

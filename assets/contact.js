@@ -4,8 +4,14 @@
  const say=(t,ok)=>{st.textContent=t;st.classList.toggle('ok',!!ok)};
  const failed="That didn't go through. Your message is still here, so please try again, or email "+to+'.';
  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(to);$('addr').textContent='Copied: '+to}catch{$('addr').textContent='Please copy it from here: '+to}});
+ /* Quick-start buttons (services.html): put a short outline in the message box, ready to fill in */
+ const fills=[...document.querySelectorAll('[data-fill]')],untouched=v=>fills.some(b=>b.dataset.fill.trim()===v.trim());
+ for(const b of fills)b.addEventListener('click',()=>{const m=$('fm'),own=m.value.trim()&&!untouched(m.value)?m.value.trimEnd()+'\n\n':'';
+  m.value=own+b.dataset.fill;m.dispatchEvent(new Event('input'));
+  /* cursor goes to the end of the first line to fill in */
+  const at=m.value.indexOf(': ',own.length)+2;m.focus();m.setSelectionRange(at,at)});
  const digits=v=>v.replace(/\D/g,'').length;
- const fields=[['fn','fne',v=>!!v],['fc','fce',v=>/^\S+@\S+\.\S+$/.test(v)||digits(v)>=7],['fm','fme',v=>!!v]];
+ const fields=[['fn','fne',v=>!!v],['fc','fce',v=>/^\S+@\S+\.\S+$/.test(v)||digits(v)>=7],['fm','fme',v=>!!v&&!untouched(v)]];
  const check=([i,e,ok])=>{const good=ok($(i).value.trim());$(e).hidden=good;good?$(i).removeAttribute('aria-invalid'):$(i).setAttribute('aria-invalid','true');return good};
  for(const f of fields)$(f[0]).addEventListener('input',()=>{if($(f[0]).hasAttribute('aria-invalid'))check(f)});
  const busy=b=>{send.disabled=b;send.textContent=b?'Sending…':'Send'};
