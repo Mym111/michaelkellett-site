@@ -89,7 +89,6 @@ main{padding-bottom:30px}
 .cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px 22px;padding-top:30px}
 .it{grid-column:span 4;display:flex;flex-direction:column;gap:10px;padding:28px 24px 24px 52px;color:inherit;text-decoration:none}
 .it.big{grid-column:span 8}
-.it.half{grid-column:span 6}
 .it:nth-child(3n+1){--tilt:-.5deg}.it:nth-child(3n+2){--tilt:.5deg}.it:nth-child(3n){--tilt:-.3deg}
 .it:nth-child(odd)::before{left:22%;rotate:3deg}
 a.it:hover,a.it:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 2px 2px #0000000f,0 18px 34px -10px #00000055;z-index:3}
@@ -135,9 +134,9 @@ details p{margin:0;padding:0 4px 18px;color:var(--mute);max-width:40em}
 .calc output{display:block;font:400 clamp(26px,3vw,36px)/1.15 "Young Serif",Georgia,serif;color:var(--sun)}
 .calc p{margin:8px 0 0;font-size:15px}
 footer{padding:26px 0 34px}
-@media(max-width:1000px){.it,.it.big,.it.half{grid-column:span 6}.it.big{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.it,.it.big{grid-column:span 6}.it.big{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero .tile,.two,.talk{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.it,.it.big,.it.half{grid-column:auto;padding:24px 20px 22px 44px}.steps{grid-template-columns:minmax(0,1fr)}.card:not(.who){background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.hero .tile{padding:28px 20px 28px 44px;border-radius:2px}.rep,.cap{margin-left:0}.hero .btn,.talk .btn{width:100%}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.it,.it.big{grid-column:auto;padding:24px 20px 22px 44px}.steps{grid-template-columns:minmax(0,1fr)}.card:not(.who){background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.hero .tile{padding:28px 20px 28px 44px;border-radius:2px}.rep,.cap{margin-left:0}.hero .btn,.talk .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.card,.sheet,.rep{transform:none;rotate:none}.clock i{animation:none}}
 </style>
 </head>
@@ -166,20 +165,19 @@ footer{padding:26px 0 34px}
 <main class="wrap">
  <section class="sec" id="help"><h2>What I can <span class="serif">take off</span> your plate</h2>
   <div class="cards">
-   <div class="card it big y"><div class="k">Start here</div><h3>The monthly report that builds itself</h3><p>Drop in this month's export, or connect it to where the numbers already live. The cleanup, the matching and the totals happen on their own, using your rules, the same way every time.</p><p class="eg"><b>Good for:</b> sales summaries, budget against actual, job costing, commissions, month-end anything.</p></div>
+   <div class="card it big y"><div class="k">Start here</div><h3>The monthly report that builds itself</h3><p>Drop in this month's export, or connect it to where the numbers already live. The cleanup, the matching and the totals happen on their own, using your rules, the same way every time. If a dashboard would help you see it, I can build that too.</p><p class="eg"><b>Good for:</b> sales summaries, budget against actual, job costing, commissions, month-end anything.</p></div>
    <div class="card it"><h3>The spreadsheet everyone is afraid of</h3><p>Broken formulas, mystery macros, and one person who knows how it works. I'll repair it, simplify it and write down what it does.</p><p class="eg"><b>Uses:</b> Excel and VBA</p></div>
-   <div class="card it"><h3>The copying and pasting</h3><p>Moving the same details from emails and forms into a sheet, or sending the same reminder each week. A lot of that can run without you.</p><p class="eg"><b>Uses:</b> Power Automate</p></div>
-   <div class="card it"><h3>The numbers you can't see</h3><p>When a report isn't quite enough, a simple dashboard that answers the few questions you ask most, and leaves out the rest.</p><p class="eg"><b>Uses:</b> Power BI</p></div>
-   <div class="card it"><h3>The Excel know-how</h3><p>Hands-on training for you or a small group, using the files you work with instead of a textbook example.</p><p class="eg"><b>Covers:</b> Excel and Copilot</p></div>
+   <div class="card it"><h3>The copying, pasting and paper forms</h3><p>Paper forms become simple ones you fill in on a phone. The details land in the right sheet, and the reminders send themselves.</p><p class="eg"><b>Uses:</b> Power Apps and Power Automate</p></div>
+   <div class="card it"><h3>AI that's useful at work</h3><p>Plain-language help choosing where AI saves you time and where it doesn't, with hands-on training using your own everyday tasks.</p><p class="eg"><b>Covers:</b> Copilot and Excel</p></div>
+   <div class="card it"><h3>Microsoft 365, set up properly</h3><p>A one-time tidy-up of shared files, accounts and new-staff setup, so everyone can find things.</p><p class="eg"><b>Other computer trouble?</b> I spent 11 years in IT, so feel free to ask.</p></div>
   </div>
  </section>
 
  <section class="sec" id="see"><h2>See what's <span class="serif">possible</span></h2><p class="sub">These are working examples you can click around in. Each one opens with sample data, so you don't need to share anything of yours.</p>
   <div class="cards">
-   <a class="card it half" href="/preview.html"><h3>A messy sheet turned into a report</h3><p>Load the sample sales file and watch it become a one-page report with charts and key numbers.</p><span class="go">Try the report</span></a>
-   <a class="card it half" href="/inventory.html"><h3>Stock that tells you what to reorder</h3><p>A sample store with stock over time, low-stock warnings and a reorder list.</p><span class="go">Open the stock tracker</span></a>
-   <a class="card it half" href="/downloads/gl-po-reconciliation.xlsx" download><h3>Purchase orders matched to the books</h3><p>An Excel workbook that matches ledger lines to purchase orders and flags what's missing or over.</p><span class="go">Download the workbook</span></a>
-   <a class="card it half" href="/shop.html"><h3>A small online shop</h3><p>Not a spreadsheet, but handy if you sell things. Change the name, products and colours and see it update.</p><span class="go">Try the shop builder</span></a>
+   <a class="card it" href="/preview.html"><h3>A messy sheet turned into a report</h3><p>Load the sample sales file and watch it become a one-page report with charts and key numbers.</p><span class="go">Try the report</span></a>
+   <a class="card it" href="/inventory.html"><h3>Stock that tells you what to reorder</h3><p>A sample store with stock over time, low-stock warnings and a reorder list.</p><span class="go">Open the stock tracker</span></a>
+   <a class="card it" href="/downloads/gl-po-reconciliation.xlsx" download><h3>Purchase orders matched to the books</h3><p>An Excel workbook that matches ledger lines to purchase orders and flags what's missing or over.</p><span class="go">Download the workbook</span></a>
   </div>
  </section>
 
