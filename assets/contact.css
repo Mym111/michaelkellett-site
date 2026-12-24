@@ -12,6 +12,11 @@
 #form [aria-invalid=true]{border-color:#ffb4a8;box-shadow:0 0 0 2px #ffb4a8;margin-bottom:6px}
 #form textarea:focus-visible{outline-color:var(--sun)}
 .talk .fe{margin:0 0 14px;color:#ffcfc7;font-size:15px;font-weight:700}
+.fills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 12px}
+.fills span{font-size:15px;color:#d3dff0}
+.fills button{min-height:44px;padding:6px 14px;border:1px dashed #ffffff8c;border-radius:3px;background:#ffffff12;color:#eef3fb;font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+.fills button:hover{background:#ffffff26;border-style:solid}
+.fills button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .hp{position:absolute;left:-9999px}
 #ts:not(:empty){margin-bottom:16px}
 .talk #fs{margin:12px 0 0;font-weight:700}
