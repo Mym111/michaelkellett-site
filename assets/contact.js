@@ -1,4 +1,4 @@
-/* Contact form, shared by services.html and contact.html.
+/* Contact form, shared by services.html, contact.html and ai.html.
    The form appears only when /api/contact says it is set up; until then the email button shows. */
 (()=>{const $=id=>document.getElementById(id),form=$('form'),st=$('fs'),send=$('send');const to='hello@michaelkellett.com';let token='',wid=null,waiting=false;
  const say=(t,ok)=>{st.textContent=t;st.classList.toggle('ok',!!ok)};
