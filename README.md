@@ -5,6 +5,10 @@ Portfolio site
 
 `services.html` is the page for small-business leads: what I can fix, working examples, how it works, and a starter email. No libraries. The contact form (also on `contact.html`, served at /contact; shared code in `assets/contact.css` and `assets/contact.js`) posts to `functions/api/contact.js`, which checks Cloudflare Turnstile and sends the message with Cloudflare Email Sending. The settings it needs are listed at the top of that file; until they are all set, the page shows an email button instead.
 
+## AI introduction
+
+`ai.html` (served at /ai) is a ten-minute practice run for people new to AI, with a printable reading version and the coaching contact form. It is all scripted in `assets/ai-course.js`: no AI is called and nothing is saved. Check the links at the last stop now and then.
+
 ## Free tools
 
 `tools.html` lists every tool. All of them run in the visitor's browser; no files are uploaded.

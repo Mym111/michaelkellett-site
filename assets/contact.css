@@ -1,4 +1,4 @@
-/* Contact panel and form, shared by services.html and contact.html */
+/* Contact panel and form, shared by services.html, contact.html and ai.html */
 .talk{margin-top:52px;background:#15335c;color:#eef3fb;border-radius:3px;padding:clamp(28px,4.2vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(28px,5vw,64px);align-items:center;box-shadow:0 18px 34px -18px #0008}
 .talk h2{font-size:clamp(30px,3.8vw,46px)}
 .talk h2 .serif{color:var(--sun)}
