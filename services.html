@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tool.css">
+<link rel="stylesheet" href="/assets/contact.css">
 <style>
 /* Same look as the home page: desk background with ridge lines, index-card tiles with tape */
 :root{--coral:#c8862a;--sun:#e8b450;--dark:#0d1320;--teal:#1f4f8a;--paper:light-dark(#fffdf6,#1b2029);--rule:light-dark(#d7e2f0,#26303f);--margin:light-dark(#e9b9a0,#5a3c2a)}
@@ -140,46 +141,22 @@ details p{margin:0;padding:0 4px 18px;color:var(--mute);max-width:40em}
 .who h2{font-size:24px;margin:4px 8px 8px}
 .who p{margin:0 8px;color:var(--mute)}
 .who p+p{margin-top:10px}
-/* contact */
-.talk{margin-top:52px;background:#15335c;color:#eef3fb;border-radius:3px;padding:clamp(28px,4.2vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(28px,5vw,64px);align-items:center;box-shadow:0 18px 34px -18px #0008}
-.talk h2{font-size:clamp(30px,3.8vw,46px)}
-.talk h2 .serif{color:var(--sun)}
-.talk p{color:#d3dff0;margin:14px 0 22px;max-width:34em}
-.talk .btn.ghost{border-color:#eef3fb;color:#eef3fb}
-.talk .btn:focus-visible,.talk input:focus-visible{outline-color:var(--sun)}
+/* contact: the panel and form are styled in assets/contact.css */
 .calc{background:#ffffff12;border:1px dashed #ffffff66;border-radius:3px;padding:24px}
 .calc label{display:block;font-weight:700}
 .calc input{accent-color:var(--sun);height:44px;margin:4px 0}
 .calc output{display:block;font:400 clamp(26px,3vw,36px)/1.15 "Young Serif",Georgia,serif;color:var(--sun)}
 .calc p{margin:8px 0 0;font-size:15px}
 .talk .calc{margin-top:24px}
-#form label{display:block;font-weight:700;margin:0 0 6px}
-#form input,#form textarea{display:block;width:100%;min-height:46px;margin:0 0 16px;padding:10px 12px;border:1px solid #b9c2cf;border-radius:3px;background:#fffdf6;color:#0d1320;font:inherit;font-size:16px}
-#form [aria-invalid=true]{border-color:#ffb4a8;box-shadow:0 0 0 2px #ffb4a8;margin-bottom:6px}
-#form textarea:focus-visible{outline-color:var(--sun)}
-.talk .fe{margin:0 0 14px;color:#ffcfc7;font-size:15px;font-weight:700}
-.hp{position:absolute;left:-9999px}
-#ts:not(:empty){margin-bottom:16px}
-.talk #fs{margin:12px 0 0;font-weight:700}
-.talk #fs:empty{display:none}
-.talk #fs.ok{margin:0;font:400 26px/1.3 "Young Serif",Georgia,serif;color:var(--sun)}
-.talk #lead{margin-top:0}
-.talk #addr{margin:14px 0 0}
-#direct.small{margin-top:14px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
-#direct.small #lead,#direct.small #mail{display:none}
-#direct.small .acts{order:2}
-#direct.small #copy{width:auto;min-height:44px;padding:4px 0;border:0;background:none;text-decoration:underline;font-weight:600}
-.talk #direct.small #addr{margin:0}
-footer{padding:26px 0 34px}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.hero .tile,.two,.talk,.first{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.it{grid-column:auto;padding:22px 18px 20px 42px}.it.ex{padding:12px 12px 18px}.first{padding:26px 18px 26px 42px}.first .btn{width:100%}.steps{grid-template-columns:minmax(0,1fr)}.card{background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.hero .tile{padding:28px 20px 28px 44px;border-radius:2px}.rep,.cap{margin-left:0}.kp{grid-template-columns:1fr 1fr}.kp div:first-child{grid-column:1/-1}.sheet{font-size:12.5px}.sheet td{padding:4px 5px}.sheet td:nth-child(3){width:25%}.sheet td:nth-child(4){width:36%}.hero .btn,.talk .btn{width:100%}}
+@media(max-width:860px){.hero .tile,.two,.first{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.it{grid-column:auto;padding:22px 18px 20px 42px}.it.ex{padding:12px 12px 18px}.first{padding:26px 18px 26px 42px}.first .btn{width:100%}.steps{grid-template-columns:minmax(0,1fr)}.card{background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.hero .tile{padding:28px 20px 28px 44px;border-radius:2px}.rep,.cap{margin-left:0}.kp{grid-template-columns:1fr 1fr}.kp div:first-child{grid-column:1/-1}.sheet{font-size:12.5px}.sheet td{padding:4px 5px}.sheet td:nth-child(3){width:25%}.sheet td:nth-child(4){width:36%}.hero .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.card,.sheet,.rep{transform:none;rotate:none}.clock i{animation:none}}
 </style>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="bgb"></div><div class="bgl"></div></div>
-<header class="bar"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a class="on" href="/services.html" aria-current="page">Services</a><a href="/#demo">Demo</a><a href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/#contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
+<header class="bar"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a class="on" href="/services.html" aria-current="page">Services</a><a href="/#demo">Demo</a><a href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
 <header class="hero"><div class="wrap"><div class="tile card">
  <div>
@@ -248,7 +225,7 @@ footer{padding:26px 0 34px}
   <div><h2>What would make your week <span class="serif">easier?</span></h2>
    <div class="calc"><label for="hrs">Hours a month you spend on repeat work: <span id="hv">6</span></label><input type="range" id="hrs" min="1" max="40" value="6"><output id="yr" for="hrs">72 hours a year</output><p id="days">That's about 9 eight-hour days.</p></div></div>
   <div>
-   <!-- Shown once the form's settings are in Cloudflare (functions/api/contact.js); until then people see the email button. -->
+   <!-- Shown once the form's settings are in Cloudflare (functions/api/contact.js, assets/contact.js); until then people see the email button. -->
    <form id="form" hidden novalidate>
     <label for="fn">Your name</label><input id="fn" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="fne"><p class="fe" id="fne" hidden>Please add your name.</p>
     <label for="fc">Email or phone</label><input id="fc" name="contact" type="text" autocomplete="email" maxlength="200" required aria-describedby="fce"><p class="fe" id="fce" hidden>Please add an email or phone number I can reach you at.</p>
@@ -267,40 +244,13 @@ footer{padding:26px 0 34px}
 
 <footer><div class="wrap">Built by Michael Kellett. You can also try my <a href="/tools.html">free tools</a>.</div></footer>
 <script>
-/* Time calculator, the starter email, and copy address */
+/* Time calculator and the starter email */
 (()=>{const $=id=>document.getElementById(id),to='hello@michaelkellett.com';
  const go=()=>{const h=+$('hrs').value,y=h*12,d=Math.round(y/8*2)/2;
   $('hv').textContent=h;$('yr').textContent=y+' hours a year';$('days').textContent="That's about "+d+' eight-hour '+(d===1?'day':'days')+'.'};
  const mail=()=>{const body=['Hi Michael,','','What I\'d like to make easier:','','How we do it now:','','Hours it takes each month:'+(touched?' about '+$('hrs').value:''),'','My name and business:',''].join('\r\n');
   $('mail').href='mailto:'+to+'?subject='+encodeURIComponent('Making work easier at my business')+'&body='+encodeURIComponent(body)};
- let touched=false;$('hrs').addEventListener('input',()=>{touched=true;go();mail()});go();mail();
- $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(to);$('addr').textContent='Copied: '+to}catch{$('addr').textContent='Please copy it from here: '+to}});})();
-/* Contact form: appears only when /api/contact says it is set up */
-(()=>{const $=id=>document.getElementById(id),form=$('form'),st=$('fs'),send=$('send');let token='',wid=null,waiting=false;
- const say=(t,ok)=>{st.textContent=t;st.classList.toggle('ok',!!ok)};
- const failed="That didn't go through. Your message is still here, so please try again, or email hello@michaelkellett.com.";
- const digits=v=>v.replace(/\D/g,'').length;
- const fields=[['fn','fne',v=>!!v],['fc','fce',v=>/^\S+@\S+\.\S+$/.test(v)||digits(v)>=7],['fm','fme',v=>!!v]];
- const check=([i,e,ok])=>{const good=ok($(i).value.trim());$(e).hidden=good;good?$(i).removeAttribute('aria-invalid'):$(i).setAttribute('aria-invalid','true');return good};
- for(const f of fields)$(f[0]).addEventListener('input',()=>{if($(f[0]).hasAttribute('aria-invalid'))check(f)});
- const busy=b=>{send.disabled=b;send.textContent=b?'Sending…':'Send'};
- const post=async()=>{waiting=false;busy(true);say('');
-  const t=token;token='';
-  try{const r=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),token:t})});
-   if(!r.ok)throw 0;
-   form.hidden=true;say("Thanks, I've got your message. I'll get back to you.",true);st.focus()}
-  catch{turnstile.reset(wid);say(failed)}
-  busy(false)};
- form.addEventListener('submit',e=>{e.preventDefault();const bad=fields.filter(f=>!check(f));
-  if(bad.length){$(bad[0][0]).focus();return}
-  if(token)post();else{waiting=true;say('Checking that you\'re not a robot. If a box appears above, please tick it.')}});
- const load=src=>new Promise((y,n)=>{const s=document.createElement('script');s.src=src;s.onload=y;s.onerror=n;document.head.append(s)});
- (async()=>{try{const c=await(await fetch('/api/contact')).json();if(!c.ready)return;
-  await load('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit');
-  form.hidden=false;$('direct').classList.add('small');
-  wid=turnstile.render('#ts',{sitekey:c.siteKey,theme:'dark',size:'flexible',appearance:'interaction-only','response-field':false,
-   callback:t=>{token=t;if(waiting)post()},'expired-callback':()=>{token=''},'error-callback':()=>{token='';if(waiting){waiting=false;say(failed)}return true}});
- }catch{form.hidden=true;$('direct').classList.remove('small')}})();})();
+ let touched=false;$('hrs').addEventListener('input',()=>{touched=true;go();mail()});go();mail();})();
 /* Stratford clock, and the same slow parallax background as the home page */
 (()=>{const c=document.getElementById('clock'),tf=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'}),tick=()=>c.textContent=tf.format(new Date());tick();setInterval(tick,15000);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -308,5 +258,6 @@ footer{padding:26px 0 34px}
  const go=()=>{q=0;const y=scrollY;bl.style.transform='translate3d(0,'+(-(y*.4%1000)).toFixed(1)+'px,0)';bb.style.transform='translate3d(0,'+(-(y*.15%1400)).toFixed(1)+'px,0)'};
  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(go)},{passive:true});go();})();
 </script>
+<script src="/assets/contact.js"></script>
 </body>
 </html>
