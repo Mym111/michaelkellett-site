@@ -1,4 +1,4 @@
-// Contact form for services.html.
+// Contact form for contact.html and services.html.
 // GET says whether the form is set up; POST checks for spam and emails the message to Michael.
 // Nothing is stored, and message contents are never logged.
 //
@@ -39,6 +39,7 @@ export async function onRequestPost({ request, env }) {
 
   const name = oneLine(data.name);
   const contact = oneLine(data.contact);
+  const page = /^\/services(\.html)?$/.test(data.page) ? '/services' : '/contact';
   const message = String(data.message ?? '').trim();
   const isEmail = EMAIL.test(contact);
   const isPhone = contact.replace(/\D/g, '').length >= 7;
@@ -69,7 +70,7 @@ export async function onRequestPost({ request, env }) {
         to: [env.CONTACT_TO],
         ...(isEmail ? { reply_to: contact } : {}),
         subject: `Website message from ${name}`,
-        text: `Name: ${name}\nEmail or phone: ${contact}\n\n${message}\n\nSent from the form on michaelkellett.com/services.html`,
+        text: `Name: ${name}\nEmail or phone: ${contact}\n\n${message}\n\nSent from the form on michaelkellett.com${page}`,
       }),
     });
     const result = await sent.json();
