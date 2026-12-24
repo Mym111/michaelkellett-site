@@ -95,18 +95,25 @@ a.it:hover,a.it:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 
 .it h3{font-size:22px;letter-spacing:-.02em;line-height:1.15}
 .it.big h3{font:400 clamp(26px,2.8vw,34px)/1.1 "Young Serif",Georgia,serif;letter-spacing:-.01em}
 .it p{margin:0;color:var(--mute)}
-.it .eg{margin-top:auto;padding-top:8px;font-size:15px;color:var(--ink)}
+.it:not(.ex){flex-direction:row;gap:18px;align-items:center}
+.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:3px;background:#15335c;color:#e8b450;flex:none}
+.it h3+p{margin-top:6px}
+.it.big .ic{width:84px;height:84px;background:var(--dark)}
+.it.big .ic svg{width:44px;height:44px}
+.it.big p{font-size:19px}
+.ex{padding:12px 12px 18px;background-image:none!important}
+.ex img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.ex h3,.ex .go{margin-left:8px;margin-right:8px}
+.ex h3{margin-top:6px}
 .it .go{margin-top:auto;padding-top:6px;font-weight:700}
 .it .go::after{content:" →"}
 .it.y{background-color:var(--sun);color:var(--dark);--rule:#d9a43f;--margin:#b9791f}
-.it.y p,.it.y .eg{color:#3a3320}
-.it.y .k{color:#3a3320}.it.y .k::before{background:var(--dark)}
-.steps{list-style:none;margin:0;padding:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
-.steps li{counter-increment:s;padding:16px 4px 0;border-top:3px solid var(--coral)}
-.steps li::before{content:counter(s);display:block;font:400 34px/1 "Young Serif",Georgia,serif;color:var(--coral);margin-bottom:10px}
-.steps b{display:block;font-size:19px;margin-bottom:4px}
+.it.y p{color:#3a3320}
+.steps{list-style:none;margin:0;padding:24px 4px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps b{display:block;font-size:19px;line-height:1.2;margin-bottom:4px}
 .steps p{margin:0;color:var(--mute)}
-.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px 40px;padding-top:46px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px 40px;padding-top:46px;align-items:start}
 .two h2{font-size:clamp(26px,3vw,36px);margin:0 4px 14px}
 details{border-top:1px dashed var(--mute)}
 details:last-of-type{border-bottom:1px dashed var(--mute)}
@@ -116,9 +123,9 @@ summary::after{content:"+";font-size:24px;line-height:1;color:var(--coral)}
 details[open] summary::after{content:"−"}
 summary:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 details p{margin:0;padding:0 4px 18px;color:var(--mute);max-width:40em}
-.who{margin:0;padding:12px 12px 20px;background:var(--paper);--tilt:.8deg;background-image:none}
-.who img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
-.who h2{font-size:26px;margin:18px 8px 8px}
+.who{margin:0;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;align-items:center;background:var(--paper);--tilt:.8deg;background-image:none!important}
+.who img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.who h2{font-size:24px;margin:4px 8px 8px}
 .who p{margin:0 8px;color:var(--mute)}
 .who p+p{margin-top:10px}
 /* contact */
@@ -134,9 +141,9 @@ details p{margin:0;padding:0 4px 18px;color:var(--mute);max-width:40em}
 .calc output{display:block;font:400 clamp(26px,3vw,36px)/1.15 "Young Serif",Georgia,serif;color:var(--sun)}
 .calc p{margin:8px 0 0;font-size:15px}
 footer{padding:26px 0 34px}
-@media(max-width:1000px){.it,.it.big{grid-column:span 6}.it.big{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.it,.it.big{grid-column:span 6}.it.big{grid-column:1/-1}.it.ex{grid-column:span 4}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero .tile,.two,.talk{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.it,.it.big{grid-column:auto;padding:24px 20px 22px 44px}.steps{grid-template-columns:minmax(0,1fr)}.card:not(.who){background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.hero .tile{padding:28px 20px 28px 44px;border-radius:2px}.rep,.cap{margin-left:0}.hero .btn,.talk .btn{width:100%}}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.it,.it.big,.it.ex{grid-column:auto;padding:22px 18px 20px 42px}.it.ex{padding:12px 12px 18px}.it.big .ic{width:52px;height:52px}.it.big .ic svg{width:28px;height:28px}.it.big p{font-size:17px}.steps{grid-template-columns:minmax(0,1fr)}.card{background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.hero .tile{padding:28px 20px 28px 44px;border-radius:2px}.rep,.cap{margin-left:0}.hero .btn,.talk .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.card,.sheet,.rep{transform:none;rotate:none}.clock i{animation:none}}
 </style>
 </head>
@@ -147,8 +154,8 @@ footer{padding:26px 0 34px}
 <header class="hero"><div class="wrap"><div class="tile card">
  <div>
   <div class="k">For small businesses</div>
-  <h1>I'll kill the spreadsheet you rebuild <span class="serif">by hand</span> every month.</h1>
-  <p class="lead">You know the one. Someone exports it, pastes it, fixes the dates, and hopes the total is right. I'll set it up so it updates itself, for a fixed price we agree on first.</p>
+  <h1>I'll retire the spreadsheet you rebuild <span class="serif">by hand</span> every month.</h1>
+  <p class="lead">I'll set it up to update itself, for a fixed price we agree on first.</p>
   <div class="acts"><a class="btn go" href="#talk">Tell me about yours</a><a class="btn ghost" href="#see">See what's possible</a></div>
  </div>
  <figure style="margin:0">
@@ -165,44 +172,43 @@ footer{padding:26px 0 34px}
 <main class="wrap">
  <section class="sec" id="help"><h2>What I can <span class="serif">take off</span> your plate</h2>
   <div class="cards">
-   <div class="card it big y"><div class="k">Start here</div><h3>The monthly report that builds itself</h3><p>Drop in this month's export, or connect it to where the numbers already live. The cleanup, the matching and the totals happen on their own, using your rules, the same way every time. If a dashboard would help you see it, I can build that too.</p><p class="eg"><b>Good for:</b> sales summaries, budget against actual, job costing, commissions, month-end anything.</p></div>
-   <div class="card it"><h3>The spreadsheet everyone is afraid of</h3><p>Broken formulas, mystery macros, and one person who knows how it works. I'll repair it, simplify it and write down what it does.</p><p class="eg"><b>Uses:</b> Excel and VBA</p></div>
-   <div class="card it"><h3>The copying, pasting and paper forms</h3><p>Paper forms become simple ones you fill in on a phone. The details land in the right sheet, and the reminders send themselves.</p><p class="eg"><b>Uses:</b> Power Apps and Power Automate</p></div>
-   <div class="card it"><h3>AI that's useful at work</h3><p>Plain-language help choosing where AI saves you time and where it doesn't, with hands-on training using your own everyday tasks.</p><p class="eg"><b>Covers:</b> Copilot and Excel</p></div>
-   <div class="card it"><h3>Microsoft 365, set up properly</h3><p>A one-time tidy-up of shared files, accounts and new-staff setup, so everyone can find things.</p><p class="eg"><b>Other computer trouble?</b> I spent 11 years in IT, so feel free to ask.</p></div>
+   <div class="card it big y"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/><path d="M9 14v-2M12 14V9M15 14v-3"/></svg></span><div><h3>The monthly report that builds itself</h3><p>This month's numbers go in. A finished report or dashboard comes out.</p></div></div>
+   <div class="card it"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M13 15l2 2 4-4"/></svg></span><div><h3>The spreadsheet everyone fears</h3><p>Repaired, simplified and explained.</p></div></div>
+   <div class="card it"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 7h6M9 11h6M9 15l1.5 1.5L14 13"/></svg></span><div><h3>Paper forms and <span style="white-space:nowrap">copy-paste</span></h3><p>Filled in on a phone, and sent to the right place.</p></div></div>
+   <div class="card it"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z"/><path d="M19 3v4M17 5h4M19 17v4M17 19h4"/></svg></span><div><h3>AI that's useful at work</h3><p>Where it saves you time, with hands-on training.</p></div></div>
+   <div class="card it"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 14l2 2 4-4"/></svg></span><div><h3>Microsoft 365, set up properly</h3><p>Tidy files and accounts. Other IT trouble? Just ask.</p></div></div>
   </div>
  </section>
 
- <section class="sec" id="see"><h2>See what's <span class="serif">possible</span></h2><p class="sub">These are working examples you can click around in. Each one opens with sample data, so you don't need to share anything of yours.</p>
+ <section class="sec" id="see"><h2>See what's <span class="serif">possible</span></h2><p class="sub">Real examples to click through, with made-up numbers.</p>
   <div class="cards">
-   <a class="card it" href="/preview.html"><h3>A messy sheet turned into a report</h3><p>Load the sample sales file and watch it become a one-page report with charts and key numbers.</p><span class="go">Try the report</span></a>
-   <a class="card it" href="/inventory.html"><h3>Stock that tells you what to reorder</h3><p>A sample store with stock over time, low-stock warnings and a reorder list.</p><span class="go">Open the stock tracker</span></a>
-   <a class="card it" href="/downloads/gl-po-reconciliation.xlsx" download><h3>Purchase orders matched to the books</h3><p>An Excel workbook that matches ledger lines to purchase orders and flags what's missing or over.</p><span class="go">Download the workbook</span></a>
+   <a class="card it ex" href="/preview.html"><img src="/assets/services/report.webp" alt="A line chart of monthly sales from the sample report" width="760" height="447" loading="lazy"><h3>A sheet turned into a report</h3><span class="go">Try it</span></a>
+   <a class="card it ex" href="/inventory.html"><img src="/assets/services/stock.webp" alt="A stock tracker saying 3 products need reordering" width="760" height="447" loading="lazy"><h3>Stock that says what to reorder</h3><span class="go">Try it</span></a>
+   <a class="card it ex" href="/downloads/gl-po-reconciliation.xlsx" download><img src="/assets/services/workbook.webp" alt="An Excel dashboard comparing spending, budget and purchase orders" width="760" height="447" loading="lazy"><h3>Purchase orders matched to the books</h3><span class="go">Download the Excel file</span></a>
   </div>
  </section>
 
  <section class="sec" id="how"><h2>How it <span class="serif">works</span></h2>
   <ol class="steps">
-   <li><b>Show me the problem</b><p>Tell me what you rebuild and how. A screenshot with the names covered is plenty to start.</p></li>
-   <li><b>Get a fixed price</b><p>I'll write down what I'll build and what it costs. You decide before any work begins.</p></li>
-   <li><b>Check it against yours</b><p>We run the new version beside the old one until the numbers match and you trust it.</p></li>
-   <li><b>Keep it</b><p>The files are yours, with plain instructions. If you'd like me to look after it, that's a set monthly fee.</p></li>
+   <li><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><b>Show me</b><p>A few lines or a screenshot, with names covered.</p></div></li>
+   <li><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.4"/></svg></span><div><b>Agree on a price</b><p>Fixed and in writing, before I start.</p></div></li>
+   <li><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M5.5 9h2M5.5 13h2M16 12l1.3 1.5L19.5 11"/></svg></span><div><b>Compare</b><p>Old and new side by side until they match.</p></div></li>
+   <li><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21v4M17 12v3"/></svg></span><div><b>Keep it</b><p>The files are yours. Upkeep is optional.</p></div></li>
   </ol>
  </section>
 
  <div class="two">
   <section id="questions"><h2>Fair <span class="serif">questions</span></h2>
-   <details open><summary>What does it cost?</summary><p>One fixed price for the whole job, agreed in writing before I start. It depends mostly on how many places the numbers come from and how many special rules they follow. There's no hourly meter running.</p></details>
-   <details><summary>Do I need to buy new software?</summary><p>Often not. If you already use Excel, that's where I'll start. If something would need a paid licence, I'll tell you before you agree to anything.</p></details>
-   <details><summary>Is my information safe?</summary><p>Please don't email me private files to get started. A description or a covered-up screenshot is enough for a price. If we go ahead, we'll agree first on how I see your data and what happens to it afterwards.</p></details>
-   <details><summary>I'm not technical. Is that a problem?</summary><p>Not at all. You know your business and what the numbers should say. I'll handle the rest and explain it in plain language.</p></details>
-   <details><summary>What if it isn't worth fixing?</summary><p>Then I'll tell you. Some spreadsheets are fine as they are, and some jobs are better done by software you can buy off the shelf.</p></details>
+   <details><summary>What does it cost?</summary><p>One fixed price for the job. It depends mostly on how many places the numbers come from and how many special rules they follow.</p></details>
+   <details><summary>Do I need new software?</summary><p>Often not. If something needs a paid licence, I'll tell you before you agree to anything.</p></details>
+   <details><summary>Is my information safe?</summary><p>Please don't email private files to start. If we go ahead, we'll agree first on how I see your data and what happens to it afterwards.</p></details>
+   <details><summary>What if it isn't worth fixing?</summary><p>Then I'll tell you.</p></details>
   </section>
-  <aside class="card who"><img src="/me.jpg" alt="Michael Kellett" width="800" height="800" loading="lazy"><h2>Hi, I'm Michael.</h2><p>I live in Stratford, Ontario, and I'm a business intelligence analyst. Before that I spent 11 years as an IT specialist and data analyst, so I've met a lot of spreadsheets.</p><p>You'd deal with me the whole way through. <a href="/#resume">See my résumé</a></p></aside>
+  <aside class="card who"><img src="/me.jpg" alt="Michael Kellett" width="800" height="800" loading="lazy"><div><h2>Hi, I'm Michael.</h2><p>I'm a business intelligence analyst in Stratford, Ontario, with 11 years in IT and data before that. You'd deal with me the whole way through.</p><p><a href="/#resume">See my résumé</a></p></div></aside>
  </div>
 
  <section class="talk" id="talk">
-  <div><h2>What do you rebuild <span class="serif">every month?</span></h2><p>Send me a few lines about it. The email button starts a note with the questions I'd ask first, and it's fine to leave some blank.</p>
+  <div><h2>What do you rebuild <span class="serif">every month?</span></h2><p>The button starts an email with a few questions. Skip any you like.</p>
    <div class="acts"><a class="btn go" id="mail" href="mailto:hello@michaelkellett.com">Email me about it</a><button class="btn ghost" type="button" id="copy">Copy my address</button></div>
    <p style="margin:14px 0 0" id="addr" role="status">hello@michaelkellett.com</p></div>
   <div class="calc"><label for="hrs">Hours you spend on it each month: <span id="hv">6</span></label><input type="range" id="hrs" min="1" max="40" value="6"><output id="yr" for="hrs">72 hours a year</output><p id="days">That's about 9 eight-hour days.</p></div>
