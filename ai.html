@@ -64,6 +64,10 @@ main{padding-bottom:30px}
 .hero .tile::before{left:auto;right:-14px;top:14px;rotate:42deg;translate:0 0;width:84px}
 .hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02}
 .hero .lead{font-size:21px;line-height:32px;margin:20px 0 28px}
+.hi{display:flex;gap:18px;align-items:center;margin-bottom:26px}
+.hi img{width:92px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border:6px solid #fffdf6;border-bottom-width:16px;box-shadow:0 8px 20px -10px #000a;rotate:-2.5deg;flex:none}
+.hi p{margin:0;font-size:19px;line-height:1.4;max-width:24em}
+.hi b{display:block;font:400 24px/1.25 "Young Serif",Georgia,serif}
 .big{min-height:58px;padding:12px 26px;font-size:20px;border-radius:3px}
 .route{list-style:none;margin:0;padding:0}
 .route a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;min-height:64px;text-decoration:none;font-size:20px;font-weight:700}
@@ -167,7 +171,7 @@ main{padding-bottom:30px}
 .talk .face p{margin:0}
 @media(max-width:860px){.hero .tile{grid-template-columns:minmax(0,1fr)}.read .sheet{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.card{background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.hero .tile{padding:30px 20px 24px 44px}.hero .big{width:100%}.ridge{height:140px}.sun{width:54px;height:54px;margin:-27px 0 0 -27px}.pins a::before{width:28px;height:28px}.move{flex-direction:column-reverse}.move .btn{width:100%}.links,.words div,.word{grid-template-columns:minmax(0,1fr)}.course,.read .sheet{background-image:none}.try li{grid-template-columns:minmax(0,1fr)}.try .btn{justify-self:start}}
-@media (prefers-reduced-motion:reduce){.card{transform:none}.won,.dots i{animation:none}.talk .face img{rotate:none}}
+@media (prefers-reduced-motion:reduce){.card{transform:none}.won,.dots i{animation:none}.hi img,.talk .face img{rotate:none}}
 @media print{.bgfx,header.bar,.hero,#course,.talk,footer,.read .btn,.read>p,.read>h2{display:none!important}.read::before{content:"AI on one page · michaelkellett.com/ai";display:block;font:400 22pt "Young Serif",Georgia,serif;margin-bottom:16pt}body{background:#fff;color:#000;color-scheme:light}.read{padding:0}.read .sheet{display:block!important;box-shadow:none;transform:none;padding:0;font-size:13pt}.read .sheet::before{display:none}.read .sheet>div{break-inside:avoid;margin-bottom:12pt}}
 @media (prefers-reduced-motion:reduce){.clock i{animation:none}}
 </style>
@@ -178,6 +182,7 @@ main{padding-bottom:30px}
 
 <header class="hero" id="cover"><div class="wrap"><div class="tile card">
  <div>
+  <div class="hi"><img src="/me.jpg" alt="Michael Kellett" width="800" height="800"><p><b>Hi, I'm Michael.</b> I'll show you what AI is and how to use it. You don't need to know anything about tech.</p></div>
   <h1>New to AI? Start <span class="serif">here.</span></h1>
   <p class="lead">A friendly practice run that takes about ten minutes. You just tap buttons, and there's nothing here you can break.</p>
   <a class="btn go big" href="#stop-1" id="start">Start the practice run</a>
