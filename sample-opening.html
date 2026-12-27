@@ -53,7 +53,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
 <link rel="stylesheet" href="assets/tiles.css">
 <link rel="preload" as="image" href="assets/opening/me-large.webp">
 <link rel="stylesheet" href="assets/opening/opening.css">
-<script>if(!location.hash){document.documentElement.classList.add('op');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('op-still')}</script>
+<script>/* The opening plays once per visitor. Links to a section skip it, ?replay forces it, and Back returns to the page as it was. */
+(()=>{const h=document.documentElement,nav=(performance.getEntriesByType('navigation')[0]||{}).type,again=/[?&]replay(&|$)/.test(location.search);let seen=null,spot=null;
+try{seen=localStorage.getItem('mk-opening-seen');spot=sessionStorage.getItem('mk-opening-spot')}catch(e){}
+const back=nav==='back_forward'&&spot!==null;
+if(!location.hash&&(again||back||!seen)){h.classList.add('op');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('op-still')}
+else{if(nav==='reload'&&spot!==null&&!location.hash){history.scrollRestoration='manual';window.opSpot=+spot}try{sessionStorage.removeItem('mk-opening-spot')}catch(e){}}})()</script>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="bgb"></div><div class="bgl"></div></div>
@@ -81,8 +86,9 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:1020px){header.bar .wrap{flex-wrap:wrap;row-gap:0}.bar .name{margin-right:auto}.tabs{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tabs a{flex:none;padding:9px 11px 10px;letter-spacing:.08em}}
 #demo,#tools,#writing,#resume,#contact,#insta{scroll-margin-top:24px}
 </style>
-<div class="op-card op-only"><p class="op-hi" aria-hidden="true">Hi, I'm Michael</p><div class="op-cap" aria-hidden="true"><b>That's me.</b> Stratford, Ontario</div><div class="op-ph"><img src="assets/opening/me-large.webp" alt="" width="1254" height="1254"><div class="op-floor"></div><div class="op-wall"></div><p class="op-hi" aria-hidden="true">Hi, I'm Michael</p></div></div>
-<a class="op-go op-only hand" href="#top"><span>scroll down</span><svg class="pn" viewBox="0 0 26 50" aria-hidden="true"><g filter="url(#pencil)"><path d="M13 3C17 16 16 30 14 45M13 44C14 30 14 17 11 4M22 34C18 38 16 42 14 46M14 46C12 41 8 37 4 35"/></g></svg></a>
+<div class="op-card op-only"><p class="op-hi" aria-hidden="true">Here's mine</p><div class="op-cap" aria-hidden="true"><b>That's me.</b> <span>Stratford, Ontario</span></div><div class="op-ph"><img src="assets/opening/me-large.webp" alt="" width="1254" height="1254"><div class="op-floor"></div><div class="op-wall"></div><div class="op-q"><p>What's your story?</p><p>Michael Kellett, business intelligence analyst and storyteller</p></div><p class="op-hi" aria-hidden="true">Here's mine</p></div></div>
+<a class="op-go op-only hand" href="#top"><span>Here's mine</span><svg class="pn" viewBox="0 0 26 50" aria-hidden="true"><g filter="url(#pencil)"><path d="M13 3C17 16 16 30 14 45M13 44C14 30 14 17 11 4M22 34C18 38 16 42 14 46M14 46C12 41 8 37 4 35"/></g></svg></a>
+<a class="op-again" href="?replay">↻ Replay</a>
 <div class="op-track"><div class="op-home">
 <header class="bar"><div class="wrap"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%"><polyline class="mm" points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mk" d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="md" cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></span><span class="name">Michael Kellett</span><nav class="tabs" aria-label="Sections"><a href="services.html">Services</a><a href="#demo">Demo</a><a href="tools.html">Tools</a><a href="#writing">Writing</a><a href="#resume">Résumé</a><a href="/contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
@@ -293,13 +299,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 2.5" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>
 <main class="wrap bento" id="top">
- <section class="t s7 hi"><div class="k"><span>Hi, I'm Michael</span></div><h1>I want a report to read like a painting.</h1>
-  <p>A good one tells its story to the people it's for, without making them work too hard. Then it leaves room for them to find their own. I'm a business intelligence analyst by day, and a writer and storyteller the rest of the time.</p>
+ <section class="t s7 hi"><div class="k"><span class="k-hi">Hi, I'm Michael</span><span class="k-mine">Here's mine</span></div><h1>I want a report to read like a painting.</h1>
+  <div class="txt"><figure class="snap"><img src="assets/opening/me-large.webp" alt="Michael Kellett" width="1254" height="1254"><figcaption><b>That's me.</b> <span>Stratford, Ontario</span></figcaption></figure><p>A good one tells its story to the people it's for, without making them work too hard. Then it leaves room for them to find their own. I'm a business intelligence analyst by day, and a writer and storyteller the rest of the time.</p></div>
   <div class="go2"><a class="bm " href="preview.html"><span>Try my data demo</span></a><a class="hand" href="/contact"><span>say hello</span><svg class="pn" viewBox="0 0 50 26" aria-hidden="true"><g filter="url(#pencil)"><path d="M3 13C16 9 30 10 45 12M44 13C30 12 17 11 4 15M34 4C38 8 42 10 46 12M46 12C41 14 37 18 35 22"/></g></svg></a></div></section>
- <figure class="t s5 me" style="margin:0">
-  <img src="assets/opening/me-large.webp" alt="Michael Kellett" width="800" height="800">
-  <figcaption><b>That's me.</b> Stratford, Ontario</figcaption>
- </figure>
  <figure class="t s5 art" style="margin:0">
   <svg id="paint" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ascending Ridge: a landscape whose sky follows the real time of day and weather where you are, and whose near ridge is a live line chart">
    <defs>
@@ -325,7 +327,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <canvas class="wx" id="wx" aria-hidden="true"></canvas>
   <figcaption class="cap"><b>Ascending Ridge</b><button type="button" id="day" class="dayb">Watch a day ↻</button><span class="cm"><span id="phase">live</span><span id="wxCap"></span></span></figcaption>
  </figure>
- <section class="t s7 book fig2" id="demo"><div><h2>Drop in a spreadsheet. Get a report back.</h2><p>Trends, drivers, customer concentration and a data quality check in about ten seconds. Your file never leaves your browser.</p><a class="bm " href="preview.html"><span>Open the analyser</span></a></div>
+ <section class="t s12 book fig2" id="demo"><div><h2>Drop in a spreadsheet. Get a report back.</h2><p>Trends, drivers, customer concentration and a data quality check in about ten seconds. Your file never leaves your browser.</p><a class="bm " href="preview.html"><span>Open the analyser</span></a></div>
   <figure class="fig"><div class="spark" aria-hidden="true"><div class="d" id="spD">Sales · sample data</div><div class="v" id="spV">—</div><svg id="sp" viewBox="0 0 300 90" preserveAspectRatio="none"></svg></div><figcaption><b>Fig. 1</b> A line from a finished report.</figcaption></figure></section>
  <section class="t s7 book shop2" id="shop"><h2>Build a shop in a minute.</h2><p>Type in a shop name, products and prices, pick your colours, and watch a small online store build itself as you go.</p><figure class="fig shopd">  <div class="mini" aria-hidden="true"><b>Ridge &amp; Kiln <span>Cart 2</span></b><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 34h38v30a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z' fill='%23b5653a'/%3E%3Cpath d='M66 42h6a8 8 0 0 1 0 16h-6' fill='none' stroke='%23b5653a' stroke-width='5'/%3E%3C/svg%3E&quot;)"></i><small>Morning mug · $34</small></div><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M42 20h16v8c0 4 12 10 12 26 0 14-8 24-20 24S30 68 30 54c0-16 12-22 12-26z' fill='%23b5653a'/%3E%3C/svg%3E&quot;)"></i><small>Bud vase · $42</small></div><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 46h60c0 18-14 30-30 30S20 64 20 46z' fill='%23b5653a'/%3E%3Cellipse cx='50' cy='46' rx='30' ry='6' fill='%23b5653a'/%3E%3C/svg%3E&quot;)"></i><small>Serving bowl · $58</small></div></div>
 <figcaption><b>Fig. 2</b> A sample shop, made with the builder.</figcaption></figure><a class="bm " href="shop.html"><span>Try the shop builder</span></a></section>
