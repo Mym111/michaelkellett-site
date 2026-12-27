@@ -108,9 +108,9 @@ html .contact{gap:26px 36px;padding:40px}.contact .pic{width:210px}
 /* The dragon in Mym's Well, a chart like the ridge (assets/dragon.js). Larger than the paintings on purpose. */
 .dragon{overflow:hidden;background:#0f2542}.dragon svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .gilt .drg .dragon{box-shadow:0 0 0 1px #572a10,0 0 0 5px #b9662f,0 0 0 6px #572a10,0 6px 14px -4px #0007}
-.drg .dn{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.drg b{font:400 17px "Young Serif",serif;color:var(--ink)}
+.drg .dn{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.drg b{display:block;font:400 22px/1.1 "Young Serif",serif;color:var(--ink)}
 html .drg .dayb{color:var(--ink);background:none;border:1.5px solid currentColor;border-radius:3px;min-height:36px}.drg .dayb:disabled{opacity:.5}
-.drg .ds{display:block;font-size:13.5px;margin-top:4px}
+.drg .ds{display:block;font-size:13.5px;margin-top:4px}.drg .dn .ds{margin-top:2px}
 @media(min-width:601px){html .spread.flip{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:16px 48px}}
 @media(min-width:601px) and (max-width:980px){html .spread.flip{grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:16px 32px}}
 .dst circle{animation:tw 3s ease-in-out infinite alternate}
