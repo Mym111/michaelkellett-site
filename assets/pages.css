@@ -32,6 +32,16 @@ html .bento{gap:32px 24px}html .bento>.t{--tilt:0deg}html .bento>.t.me{--tilt:-.
 .hand{display:inline-flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;color:var(--pencil);text-decoration:none;font:400 31px/1 "Reenie Beanie",cursive}
 .hand span{position:relative}.hand span::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-7px;height:8px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 10%22 preserveAspectRatio=%22none%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2 5C40 2 90 7 198 3M12 8C70 4 130 8 180 6%22/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 10%22 preserveAspectRatio=%22none%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2 5C40 2 90 7 198 3M12 8C70 4 130 8 180 6%22/%3E%3C/svg%3E") center/100% 100%;transform-origin:left;transition:scale .35s}
 .hand .pn{width:42px;height:22px;transition:translate .25s}.hand:hover .pn,.hand:focus-visible .pn{translate:7px 0}.hand:hover,.hand:focus-visible{color:light-dark(#1f4f8a,#e6a883)}
+/* the sketchbook lying on the introduction page (assets/story/open.js picks it up) */
+.row>.hand:last-child{margin-left:auto}
+.mybook{flex-direction:column;gap:6px}
+.mybook .bookpic{display:block;width:142px;aspect-ratio:727/464;rotate:-4deg;transition:scale .3s,translate .3s;filter:drop-shadow(0 1px 1px #0005) drop-shadow(2px 7px 7px #0005)}
+.mybook .bookpic::after{content:none}.mybook .bookpic img{position:absolute;width:112%;height:auto;max-width:none;margin:-6% 0 0 -6%}
+.mybook:hover .bookpic,.mybook:focus-visible .bookpic,.mybook.held .bookpic{scale:1.06;translate:0 -4px}
+.mybook.gone .bookpic{visibility:hidden}
+@media(orientation:portrait){.mybook{margin-top:8px}.mybook .bookpic{width:74px;aspect-ratio:238/514}}
+.storyin{position:fixed;inset:0;z-index:99;width:100%;height:100%;border:0;visibility:hidden;background:#1a110800;transition:background .9s}
+.storyin.up{background:#1a110866}
 html .arr,html .mw2 .tag span+span{border:0!important;border-radius:0!important;background:var(--pencil)!important;width:26px!important;height:26px!important;font-size:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.1%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M6 30C13 22 21 14 30 6M8 30C15 24 22 15 29 7M16 6C21 7 26 6 31 5M31 5C30 11 30 16 31 21%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.1%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M6 30C13 22 21 14 30 6M8 30C15 24 22 15 29 7M16 6C21 7 26 6 31 5M31 5C30 11 30 16 31 21%22/%3E%3C/svg%3E") center/contain no-repeat;transition:translate .2s}html a:hover .arr,html a:hover .tag span+span{translate:3px -3px;background:light-dark(#1f4f8a,#e6a883)!important}
 .go2{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center}
 /* --- page 1: textbook --- */

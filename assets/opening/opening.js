@@ -8,7 +8,7 @@
  if(!root.classList.contains('op'))return;
  const $=s=>document.querySelector(s),still=root.classList.contains('op-still');
  const card=$('.op-card'),ph=$('.op-ph'),img=ph.querySelector('img'),wall=$('.op-wall'),floor=$('.op-floor'),cap=$('.op-cap'),
-  [ink,cream]=card.querySelectorAll('.op-hi'),go=$('.op-go'),home=$('.op-home'),track=$('.op-track'),bar=$('header.bar'),
+  [ink,cream]=card.querySelectorAll('.op-hi'),go=$('.op-go'),book=$('.op-book'),home=$('.op-home'),track=$('.op-track'),bar=$('header.bar'),
   me=$('.snap'),mimg=me.querySelector('img'),hi=$('.k-mine'),cue=go.querySelector('span'),q=$('.op-q'),arrow=go.querySelector('svg'),tiles=[...document.querySelectorAll('.bento>.t')].filter(t=>!t.classList.contains('hi')),hiPage=$('.t.hi');
  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,part=(p,a,b)=>clamp((p-a)/(b-a)),
   smooth=t=>t*t*(3-2*t),inOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3);
@@ -28,7 +28,7 @@
   const side=wide?Math.max(vh,vw*.58):Math.max(vw*1.42,vh*.82),pic=wide?{x:vw-side,y:0,s:side}:{x:vw/2-side*.5,y:0,s:side};
   const T=box(me),I=box(mimg),K=box(hi),hiTile=box($('.hi'));
   const pad=wide?Math.max(28,Math.min(vw*.06,(vw-1240)/2+16)):24;
-  root.style.setProperty('--gx',pad+'px');
+  root.style.setProperty('--gx',pad+'px');root.style.setProperty('--gow',go.offsetWidth+'px');
   G={vw,vh,wide,pic,T,I:{x:I.x-T.x,y:I.y-T.y,w:I.w,h:I.h},K,hiTile,tm:tilt(me),th:tilt($('.hi')),
    run:track.offsetHeight-home.offsetHeight,
    hi0:{x:go.offsetLeft+cue.offsetLeft,y:go.offsetTop+cue.offsetTop+cue.offsetHeight,s:cue.offsetHeight/ink.offsetHeight},hi1:hi.offsetHeight/ink.offsetHeight,
@@ -60,7 +60,7 @@
   const g=inOut(part(p,.24,.95)),s=mix(G.hi0.s,G.hi1,g),[fx,fy]=at(K.x,K.y+K.h);
   const gx=mix(G.hi0.x,fx,g),gy=mix(G.hi0.y,fy,g),H=new DOMMatrix().translate(gx,gy).rotate(G.th*g).scale(s).translate(0,-ink.offsetHeight),inv=still?new DOMMatrix():M.inverse();
   ink.style.transform=inv.multiply(H);cream.style.transform=new DOMMatrix().translate(-b.l,-b.t).multiply(inv).multiply(H);
-  go.style.opacity=1-part(p,.02,.14);go.style.visibility=p>.14?'hidden':'';
+  go.style.opacity=1-part(p,.02,.14);go.style.visibility=p>.14?'hidden':'';book.style.opacity=go.style.opacity;book.style.visibility=go.style.visibility;
   if(still)return;
   /* the introduction page rides in with "Here's mine"; the others land on the desk one after another */
   hiPage.style.translate=g<1?`${gx-fx}px ${gy-fy}px`:'';
@@ -88,6 +88,8 @@
  let glide=0;const stop=()=>{cancelAnimationFrame(glide);glide=0};
  ['wheel','touchstart','keydown'].forEach(n=>addEventListener(n,stop,{passive:true}));
  function glideTo(y){stop();const a=scrollY,t0=performance.now(),ms=1700,f=n=>{const t=clamp((n-t0)/ms);scrollTo({top:mix(a,y,smooth(t)),behavior:'instant'});glide=t<1?requestAnimationFrame(f):0};glide=requestAnimationFrame(f)}
+ /* the story ends on the home page: show the page itself then, not this opening again */
+ book.addEventListener('click',()=>save(localStorage,SEEN,'1'));
  go.addEventListener('click',ev=>{ev.preventDefault();if(still)home.scrollIntoView();else glideTo(G.run)});
 
  measure();

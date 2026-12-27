@@ -42,6 +42,11 @@ html:not(.op) .op-only{display:none!important}
 .op-go:hover .pn{translate:0 4px}
 @keyframes opnod{50%{transform:translateY(6px)}}
 
+/* the sketchbook link: beside "Here's mine", or under it on a phone */
+.op .op-book{position:fixed;z-index:51;left:calc(var(--gx,24px) + var(--gow,200px) + 48px);bottom:max(20px,env(safe-area-inset-bottom));display:inline-flex;color:#fff6df;font-size:36px}
+.op-book:hover,.op-book:focus-visible{color:#e6a883!important}
+@media(max-width:600px){.op .op-go{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 54px)}.op .op-book{left:var(--gx,24px);bottom:max(18px,env(safe-area-inset-bottom));font-size:34px}.op-q{top:calc(100svh - 146px)}}
+
 /* While it plays: the real portrait and greeting wait for their stand-ins to arrive */
 .op-moving .snap,.op-moving .hi .k{visibility:hidden}
 /* the introduction stays on top of the pages that follow it */
@@ -51,10 +56,11 @@ html:not(.op) .op-only{display:none!important}
 @keyframes opstick{from{opacity:0;scale:1.5;rotate:9deg}}
 
 /* First paint */
-.op-ph img,.op-ph .op-hi,.op-q,.op-go{animation:opin 1s ease both}.op-q{animation-delay:.25s}.op-ph .op-hi,.op-go{animation-delay:.9s}
+.op-ph img,.op-ph .op-hi,.op-q,.op-go,.op-book{animation:opin 1s ease both}.op-q{animation-delay:.25s}.op-ph .op-hi,.op-go{animation-delay:.9s}.op-book{animation-delay:1.3s}
 @keyframes opin{from{opacity:0}}
 
 /* Reduced motion: the portrait is a still first screen and the page follows it. Nothing moves by itself. */
 .op-still .op-home{position:static}.op-still .op-track::after{display:none}
 .op-still .op-card{position:relative;height:100svh}
-.op-still .op .op-go,.op-still .op-go{position:absolute;top:calc(100svh - 74px);bottom:auto}
+.op-still .op .op-go,.op-still .op-go,.op-still .op .op-book,.op-still .op-book{position:absolute;top:calc(100svh - 74px);bottom:auto}
+@media(max-width:600px){.op-still .op .op-go,.op-still .op-go{top:calc(100svh - 124px)}}

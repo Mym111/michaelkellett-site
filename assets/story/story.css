@@ -1,0 +1,102 @@
+/* The story slide show: two canvases fill the window (pastel strokes, then pencil lines), with a few words on top */
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+html,body{margin:0;height:100%;overflow:hidden;background:light-dark(#ebe6dc,#0b0e14);font:18px/1.45 "Hanken Grotesk",system-ui,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#stage{position:absolute;inset:0;background:#fffdf6;overflow:hidden;color:var(--ink,#fff6df);cursor:pointer;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;transition:color .9s;--pad:clamp(22px,5vw,76px)}
+#stage.paper{--ink:#16233b;--soft:#fffdf6}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#words section{position:absolute;left:var(--pad);right:var(--pad);bottom:max(40px,env(safe-area-inset-bottom));max-width:min(64vw,900px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#words section.on{opacity:1;visibility:visible;transition:opacity .9s .15s}
+#words section>*{translate:0 14px;transition:translate 1s cubic-bezier(.2,.7,.2,1) .15s}
+#words section.on>*{translate:0 0}
+h1,h2{margin:0;font:400 clamp(31px,min(4.3vw,7.4vh),66px)/1.08 "Young Serif",Georgia,serif;letter-spacing:-.012em;text-wrap:balance}
+#words p{margin:.6em 0 0;font-size:clamp(17px,1.5vw,22px);text-wrap:balance}
+#words .credit{font-size:15px;opacity:.8}
+/* darkness behind the words, only over the photo and the painting */
+#words::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(#0d0c0d00,#0d0c0dcc 62%,#0d0c0d);opacity:0;transition:opacity .9s;pointer-events:none}
+#stage.shade #words::before{opacity:1}
+#stage.shade.left #words::before{inset:0;background:radial-gradient(75% 85% at 0 100%,#0d0c0df2 25%,#0d0c0dc0 55%,#0d0c0d00),linear-gradient(#0d0c0d00 78%,#0d0c0dcc),radial-gradient(340px 150px at 100% 0,#0d0c0dd0,#0d0c0d00)}
+#words p a{color:inherit;text-underline-offset:4px}
+[hidden]{display:none!important}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:1.5px solid currentColor;border-radius:3px;color:inherit;font-weight:600;text-decoration:none}
+.go a.main{background:#fff6df;border-color:#fff6df;color:#16233b}
+.go a:hover{background:#fff6df26}.go a.main:hover{background:#fff}
+#words .mail{margin-top:10px}.mail a{display:inline-block;padding:8px 0;color:inherit;text-underline-offset:4px;user-select:text;-webkit-user-select:text}
+#nav{position:absolute;right:var(--pad);bottom:max(38px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}
+#nav button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:48px;height:48px;padding:0 12px;border:0;border-radius:3px;background:none;color:inherit;font:600 17px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+#nav #next{padding:0 18px;border:1.5px solid currentColor}
+#nav button:hover svg{translate:3px 0}#nav #back:hover svg{translate:-3px 0}
+#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
+#nav [disabled]{visibility:hidden}
+#count{font-size:15px;font-variant-numeric:tabular-nums;min-width:3em;text-align:center}
+#leave{position:absolute;top:max(16px,env(safe-area-inset-top));right:var(--pad);padding:11px 0;color:inherit;font-size:16px;text-underline-offset:4px}
+#stage.shade #leave,#stage.shade #nav{text-shadow:0 1px 3px #000c,0 0 12px #000c}
+a:focus-visible,button:focus-visible{outline:3px solid #d98a58;outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#stage.end{cursor:default}#stage.end #next{display:none}
+#close{display:none;align-items:center;height:48px;padding:0 18px;border:1.5px solid currentColor;border-radius:3px;color:inherit;font-weight:600;font-size:17px;text-decoration:none}
+#stage.end #close{display:inline-flex}
+#stage #words,#stage #nav,#stage #leave{transition:opacity .6s}
+#stage.blank #words,#stage.blank #nav,#stage.blank #leave,.closing #nav,.closing #leave{opacity:0;pointer-events:none}
+
+/* over the home page: only the book shows, and swipes don't move the page underneath */
+html.desk,.desk body{background:none}.desk #stage{touch-action:pinch-zoom}
+
+/* The sketchbook. Open, the page fills the window and the cover has swung away to the left. */
+body{perspective:240vmax;perspective-origin:50% 45%}
+#book,#cover{pointer-events:none}#stage{pointer-events:auto;transform:translateZ(0)}
+#book{position:fixed;inset:0;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.6,0,.2,1)}
+#book::before{content:"";position:absolute;inset:-1.6vmin;left:0;border-radius:0 2vmin 2vmin 0;background:#7d3c1a;transform:translateZ(-3px);box-shadow:0 4vmin 9vmin #0007}
+#book::after{content:"";position:absolute;inset:0 -.8vmin -.8vmin 0;border-radius:0 1vmin 1vmin 0;background:repeating-linear-gradient(90deg,#e9e1d0 0 2px,#cfc5b1 2px 3px);transform:translateZ(-2px)}
+#cover{position:absolute;inset:-1.6vmin;left:0;transform-origin:0 50%;transform:rotateY(-172deg);transform-style:preserve-3d;visibility:hidden;transition:transform 1.25s cubic-bezier(.5,.05,.3,1),visibility 0s 1.35s}
+#cover>div{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{border-radius:.6vmin 2.6vmin 3.2vmin .6vmin;background:linear-gradient(90deg,#0000004d,#0000001f 1.4vmin 4.6vmin,#00000075 5vmin 5.4vmin,#e8b78a40 5.8vmin,#0000 7.5vmin),repeating-linear-gradient(45deg,#ffffff0b 0 2px,#0000 2px 5px),repeating-linear-gradient(-45deg,#00000014 0 2px,#0000 2px 5px),url(cover/cloth.webp) 50%/cover #9a4b20}
+.front svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#4d210ab3;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1.5px 0 #e0a47a66)}
+/* a sketchbook that has been used: paint, doodles, a mug ring, and cloth rubbed through at the corners */
+#cover img{position:absolute;max-width:none;user-select:none}
+.front .ring{width:46vmin;left:31%;bottom:-13vmin}
+.front .blue{width:52vmin;left:9%;top:8%;rotate:-11deg}
+.front .pink{width:31vmin;left:50%;bottom:7%;rotate:7deg}
+.front .cream{width:22vmin;left:12%;top:41%;rotate:78deg;opacity:.85}
+.front .spatter{width:62vmin;left:46%;top:-9vmin}
+.front .thumb{width:11vmin;right:2.5%;top:52%;rotate:24deg;opacity:.8}
+.front .dragon{height:39vmin;left:11%;bottom:5%;rotate:-5deg;opacity:.88}
+.front .d20{height:25vmin;right:14.5%;top:7%;rotate:13deg;opacity:.9}
+.front .flower{height:35vmin;right:15%;bottom:4%;rotate:9deg;opacity:.85}
+.front .c1,.front .c2{width:19vmin;right:0;top:0}.front .c2{top:auto;bottom:0;width:23vmin;transform:scaleY(-1)}
+.edge{position:absolute;background:url(cover/edge.webp) 0 0/90vmin 100%}
+.e1{left:4vmin;right:0;top:0;height:1.9vmin}.e2{left:0;right:0;bottom:0;height:2.6vmin;transform:scale(-1)}
+.e3{right:0;top:0;width:100vmax;height:2.4vmin;transform-origin:100% 0;transform:rotate(90deg) translateX(100%);background-position:30vmin 0}
+.label{position:absolute;left:50%;top:41%;translate:-50% -50%;rotate:-2.5deg;padding:3vmin 9vmin 4vmin;text-align:center;white-space:nowrap;color:#1b2740;background:radial-gradient(12vmin 7vmin at 88% 92%,#b9803d40,#0000),radial-gradient(9vmin 6vmin at 6% 10%,#b9803d30,#0000),#f3e9d2;clip-path:polygon(0 3%,14% 0,37% 2%,61% 0,83% 3%,100% 0,99% 34%,100% 63%,98% 88%,93% 100%,70% 98%,46% 100%,21% 98%,1% 100%,2% 66%,0 38%)}
+.label::before,.label::after{content:"";position:absolute;width:13vmin;height:5vmin;background:#d9b98cc9;top:-1.6vmin;left:-4.5vmin;rotate:-38deg}
+.label::after{left:auto;right:-4.5vmin;rotate:35deg}
+.label b{display:block;font:400 21vmin/.82 "Reenie Beanie",cursive;letter-spacing:-.02em;-webkit-text-stroke:.35vmin currentColor}
+.label span{display:block;margin-top:1.4vmin;font:400 8vmin/1 "Reenie Beanie",cursive}
+/* pages that don't sit straight any more */
+.sheet{position:absolute;inset:0;transform:translateZ(-1px);background:#f1e9d8;box-shadow:0 0 .5vmin #0005;pointer-events:none}
+.s1{rotate:.5deg;right:-1.3vmin}.s2{rotate:-.7deg;bottom:-1.5vmin;background:#e6dcc6}
+.s3{left:38%;right:16%;top:-3.4vmin;rotate:1.2deg;background:linear-gradient(90deg,#2f6aa3 0 18%,#0000 18%) 0 0/100% 1.6vmin no-repeat,#fbf7ec;transform:translateZ(-1.5px)}
+.band{position:absolute;top:0;bottom:0;right:9%;width:2.6vmin;background:linear-gradient(90deg,#0b1424,#22344f 40%,#0b1424);box-shadow:0 0 1vmin #0006;transition:translate .35s ease-in}
+html:not(.shut) .band{translate:30vmin 0}
+.inside{transform:rotateY(180deg);border-radius:2vmin 0 0 2vmin;background:linear-gradient(270deg,#0003,#0000 12%),radial-gradient(60vmin 40vmin at 20% 80%,#b9803d2e,#0000),#e9dfc9}
+.inside .ring{width:40vmin;right:12%;top:8%;opacity:.55}.inside .blue{width:46vmin;left:14%;top:12%;rotate:-4deg}.inside .pink{width:40vmin;left:17%;top:33%;rotate:3deg}.inside .cream{width:30vmin;left:12%;top:52%;filter:brightness(.86)}.inside .dragon{height:44vmin;right:16%;bottom:9%;scale:-1 1;opacity:.75}
+.shut #book{transform:scale(.62)}
+.shut #cover{transform:rotateY(0);visibility:visible}
+.closing.shut #cover{transition:transform 1.2s cubic-bezier(.5,0,.3,1)}
+.closing.shut .band{transition:translate .3s 1.15s ease-out}
+.shut #stage{cursor:default}
+@media(min-width:761px) and (orientation:landscape){#words section:last-of-type{max-width:min(42vw,620px)}}
+/* tall screens: words sit above the buttons */
+@media(max-width:760px),(orientation:portrait){
+ #stage.shade.left #words::before{inset:38% 0 0;background:linear-gradient(#0d0c0d00,#0d0c0dcc 62%,#0d0c0d)}
+ #words section{max-width:none;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 66px)}
+ .go{gap:10px}.go a{padding:10px 14px;font-size:16.5px}
+ #nav{left:var(--pad);bottom:max(20px,env(safe-area-inset-bottom));justify-content:space-between}
+ #nav #back{margin-left:-12px}
+ #close{padding:0 14px}
+}
+/* short, wide screens such as a phone on its side */
+@media(max-height:480px){h1,h2{font-size:27px}#words p{font-size:15px;margin-top:.3em}#words section{bottom:18px;max-width:58vw}#nav{left:auto;bottom:14px}.go{margin-top:10px}.go a{min-height:44px;padding:6px 16px}#words .mail{margin-top:2px}#words section:last-of-type{max-width:50vw}#words section:last-of-type p:not(.mail){display:none}.go{flex-wrap:nowrap;gap:8px}.go a{padding:6px 12px;font-size:15px;white-space:nowrap}}
+@media(orientation:portrait){.shut #book{transform:scale(.72)}}
+@media(prefers-reduced-motion:reduce){#cover{display:none}#words section>*{translate:0 0;transition:none}#nav svg{transition:none}}
