@@ -15,22 +15,22 @@
 <meta property="og:title" content="Word and character counter · Michael Kellett">
 <meta property="og:description" content="Count words, characters and reading time, and check text against common length limits. Nothing leaves your browser.">
 <meta property="og:url" content="https://michaelkellett.com/text.html">
-<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta property="og:image:alt" content="Michael Kellett, business intelligence analyst: I want a report to read like a painting, beside the Ascending Ridge picture">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Word and character counter · Michael Kellett">
 <meta name="twitter:description" content="Count words, characters and reading time, and check text against common length limits. Nothing leaves your browser.">
-<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tool.css">
 <style>
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:14px;align-items:start}
-#txt{min-height:420px;font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;padding:16px 18px;border-radius:18px}
+#txt{min-height:420px;font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;padding:16px 18px;border-radius:3px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.st{padding:14px 16px;border-radius:16px;background:var(--panel)}
+.st{padding:14px 16px;border-radius:3px;background:var(--panel)}
 .st b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .st span{font-size:13px;color:var(--mute);font-weight:600}
 .st.big{grid-column:1/-1;background:var(--blue-d);color:#fff}
@@ -39,23 +39,24 @@
 .lims{display:grid;gap:10px}
 .lim{display:grid;gap:4px;font-size:14px}
 .lim .top{display:flex;justify-content:space-between;gap:8px}
-.lim .bar{height:8px;border-radius:99px;background:var(--panel);overflow:hidden}
-.lim .bar i{display:block;height:100%;background:var(--bar);border-radius:99px}
+.lim .bar{height:8px;border-radius:3px;background:var(--panel);overflow:hidden}
+.lim .bar i{display:block;height:100%;background:var(--bar);border-radius:3px}
 .lim.over .bar i{background:var(--err)}
 .lim.over .top b{color:var(--err)}
 .words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.words li{padding:4px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.words li{padding:4px 12px;border-radius:3px;background:var(--panel);border:1px solid var(--line);font-size:14px}
 .words li i{font-style:normal;color:var(--mute);margin-left:4px}
 .side{display:grid;gap:14px}
 @media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}#txt{min-height:260px}}
 </style>
+<link rel="stylesheet" href="/assets/tool-look.css">
 </head>
 <body>
-<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/contact" style="font-weight:600">Contact</a></nav></div></div>
+<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a class="on" href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/contact">Contact</a></nav></div></header>
 
 <header class="hero"><div class="wrap"><div class="tile" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
  <div>
-  <h1>Word <span class="serif">and</span> character counter.</h1>
+  <h1>Word and character counter.</h1>
   <p class="lead" style="margin-bottom:0">Type or paste your text. Counts update as you go, along with reading time and how it fits common limits for posts, titles and descriptions.</p>
  </div>
  <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your text never leaves your computer.</b> It's counted in your browser and isn't uploaded, saved or sent anywhere.</span></div>

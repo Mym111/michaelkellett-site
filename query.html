@@ -15,27 +15,27 @@
 <meta property="og:title" content="Query your spreadsheet with SQL · Michael Kellett">
 <meta property="og:description" content="Drop in CSV or Excel files and run SQL on them, right in your browser. Your files never leave your computer.">
 <meta property="og:url" content="https://michaelkellett.com/query.html">
-<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Query your spreadsheet with SQL · Michael Kellett">
 <meta name="twitter:description" content="Drop in CSV or Excel files and run SQL on them, right in your browser.">
-<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--bar2:light-dark(#bcc8d9,#34445c);--y:#e8b450;--blue-d:#15335c;--ochre:#c8862a}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--bar2:light-dark(#bcc8d9,#34445c);--y:#e6a883;--blue-d:#15335c;--ochre:#c06c36}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.03em}
 .serif{font-family:"Young Serif",Georgia,serif;font-weight:400;font-style:normal}h1,h2,.n{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}h1 .serif,h2 .serif{color:var(--coral,#c8862a)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.tile{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:28px}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:3px;padding:28px}
 button,select,textarea{font:inherit;font-size:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;text-decoration:none}
-.btn.go{background:var(--y);border-color:var(--y);color:#0d1320}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:3px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.go{background:#c06c36;border-color:#c06c36;color:#0d1320}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:focus-visible,textarea:focus-visible,.q:focus-visible,.drop:focus-visible,.x:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
@@ -50,14 +50,14 @@ button,select,textarea{font:inherit;font-size:16px}
 .hero .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(38px,5.4vw,62px)}
 .lead{font-size:18px;max-width:32em;margin:18px 0 22px}
-.priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:16px;max-width:30em}
+.priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:3px;max-width:30em}
 .priv svg{flex:none;margin-top:3px}
 .asis{margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.5;color:var(--mute)}
 .asis a{color:inherit}
-.drop{border:2px dashed var(--bar2);border-radius:22px;padding:40px 28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
-.drop.over{border-color:var(--ochre);background:light-dark(#fbf1dd,#2a2110)}
+.drop{border:2px dashed var(--bar2);border-radius:3px;padding:40px 28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--ochre);background:light-dark(#fbeee4,#2e211a)}
 .drop strong{font-size:20px;display:block;margin-top:14px}
-.drop .ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--blue-d);color:var(--y);font:700 22px ui-monospace,Menlo,monospace}
+.drop .ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:3px;background:var(--blue-d);color:var(--y);font:700 22px ui-monospace,Menlo,monospace}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
 #status{min-height:24px;margin-top:12px;font-weight:600;font-size:15px}
 #status.err,#qstatus.err{color:light-dark(#b42318,#ff8a80);white-space:pre-wrap}
@@ -76,13 +76,13 @@ main{padding:14px 0 30px}
 .tbl li code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);white-space:nowrap}
 .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;text-decoration:underline;padding:6px 0;min-height:32px}
 .qs{display:grid;gap:8px}
-.q{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px;font-size:15px;font-weight:600}
+.q{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px;padding:10px 12px;cursor:pointer;min-height:44px;font-size:15px;font-weight:600}
 .ed{display:grid;gap:12px;align-content:start}
-textarea{width:100%;min-height:200px;resize:vertical;padding:16px;border-radius:16px;border:1px solid var(--line);background:#0d1320;color:#eef2f8;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:2}
+textarea{width:100%;min-height:200px;resize:vertical;padding:16px;border-radius:3px;border:1px solid var(--line);background:#0d1320;color:#eef2f8;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:2}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .bar>div{display:flex;flex-wrap:wrap;gap:10px}
 #qstatus{font-weight:600;font-size:14px}
-.scroll{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:16px}
+.scroll{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:3px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 th{position:sticky;top:0;background:var(--tile);font-weight:700;font-size:13px;color:var(--mute)}
@@ -90,19 +90,20 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 td.null{color:var(--mute);font-style:italic}
 tr:last-child td{border-bottom:0}
 .help{font-size:14px;color:var(--mute);margin:0}
-.help code{font:13px ui-monospace,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:6px;color:var(--ink)}
+.help code{font:13px ui-monospace,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:3px;color:var(--ink)}
 footer{padding:4px 0 34px;font-size:14px;color:var(--mute)}
 footer a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickness:2px}
 @media(max-width:900px){.hero .tile,.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.tile{padding:22px;border-radius:22px}}
+@media(max-width:600px){.tile{padding:22px;border-radius:3px}}
 </style>
+<link rel="stylesheet" href="/assets/tool-look.css">
 </head>
 <body>
-<div class="back"><div class="wrap"><a href="index.html">← Michael Kellett</a><span style="display:flex;gap:22px"><a href="tools.html" style="font-weight:600">All free tools</a><a href="/contact" style="font-weight:600">Contact</a></span></div></div>
+<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a class="on" href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/contact">Contact</a></nav></div></header>
 
 <header class="hero"><div class="wrap"><div class="tile">
  <div>
-  <h1>Ask your spreadsheet <span class="serif">anything</span>, in SQL.</h1>
+  <h1>Ask your spreadsheet anything, in SQL.</h1>
   <p class="lead">Drop in CSV or Excel files. Every file, or every sheet, becomes a table you can query and join. Starter queries are written from your own columns, and you can download any result.</p>
   <div class="priv">
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
