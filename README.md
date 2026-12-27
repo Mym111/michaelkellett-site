@@ -7,6 +7,8 @@ Portfolio site
 
 Other pages in the same style load `assets/tiles.css`, `assets/pages.css` and then `assets/sub.css` (layout and tool lists). `tools.html`, `services.html` and `links/` use the papers; `contact.html`, `ai.html`, `privacy.html` and `terms.html` load only `sub.css`, for the colours, tape and buttons. The individual tool pages load `assets/tool-look.css` last, for the same colours, paper and tape. The résumé PDF and `og.jpg` are rendered from templates that are not in this repo; when `og.jpg` changes, raise the `?v=` number in the pages' meta tags so link previews refresh.
 
+The header tabs are written into each page: parts of the home page first (Demo, Writing, Résumé), a gap, then pages of their own (Tools, Services, Contact). Mark the current one with `class="on"`. The gap and phone sizes are in `pages.css`, `sub.css` and `tool-look.css`; on the home page a small script keeps the tabs in view and lifts the one being read.
+
 ## Services
 
 `services.html` is the page for small-business leads: what I can fix, working examples, how it works, and a starter email. No libraries. The contact form (also on `contact.html`, served at /contact; shared code in `assets/contact.css` and `assets/contact.js`) posts to `functions/api/contact.js`, which checks Cloudflare Turnstile and sends the message with Cloudflare Email Sending. The settings it needs are listed at the top of that file; until they are all set, the page shows an email button instead.

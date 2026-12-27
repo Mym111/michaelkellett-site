@@ -109,3 +109,11 @@ html .drg .dayb{color:var(--ink);background:none;border:1.5px solid currentColor
 @keyframes dw{from{transform:rotate(-1.2deg)}to{transform:rotate(1.8deg)}}
 .dey{transform-box:fill-box;transform-origin:center;animation:db 7s infinite}@keyframes db{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .ddt .hit{fill:#ffd9b5}
+
+/* tabs: parts of the home page first, a gap, then the pages of their own */
+header.bar .tabs a:nth-child(4){margin-left:20px}
+@media(max-width:600px){html header.bar .wrap{padding-left:12px;padding-right:12px}html header.bar .tabs{gap:3px}html header.bar .tabs a{padding:9px 6.5px 10px;font-size:13.5px}header.bar .tabs a:nth-child(4){margin-left:9px}}
+@media(max-width:385px){html header.bar .tabs{gap:2px}html header.bar .tabs a{padding:9px 5px 10px;font-size:12.5px}}
+.op-home>header.bar{position:sticky;top:0;z-index:20}
+.op-home>header.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:light-dark(#ebe6dc,#0a0d13);box-shadow:0 6px 14px -10px #00000070;opacity:0;transition:opacity .2s}
+.op-home>header.bar.stuck::before{opacity:1}

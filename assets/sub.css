@@ -50,3 +50,8 @@ footer a{text-underline-offset:3px}
 .rows .arr{margin-left:auto;flex:none}.rows a:hover b{text-decoration:underline;text-underline-offset:4px}
 html .note .pals{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin-top:14px}html .note .pals li a{display:inline-flex;padding:0;min-height:48px}
 .slim~footer{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}.slim~footer a{color:inherit}
+
+/* tabs: parts of the home page first, a gap, then the pages of their own */
+header.bar .tabs a:nth-child(4){margin-left:20px}
+@media(max-width:600px){html header.bar .wrap{padding-left:12px;padding-right:12px}html header.bar .tabs{gap:3px}html header.bar .tabs a{padding:9px 6.5px 10px;font-size:13.5px}header.bar .tabs a:nth-child(4){margin-left:9px}}
+@media(max-width:385px){html header.bar .tabs{gap:2px}html header.bar .tabs a{padding:9px 5px 10px;font-size:12.5px}}
