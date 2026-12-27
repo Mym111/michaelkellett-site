@@ -37,9 +37,6 @@ html .tools .ft:nth-of-type(2),html .mw li:nth-child(2) a{transform:rotate(1deg)
 html .tools .ft:nth-of-type(3),html .mw li:nth-child(3) a{transform:rotate(-1deg)}
 html .tools .ft:hover,html .mw li a:hover{transform:rotate(0) translateY(-3px);border-color:var(--coral)}
 html .tools .ft.y{background:var(--sun)}
-html .chips span{border-radius:2px;background:var(--paper);border:1px dashed var(--mute)}
-html .chips.data span:nth-child(-n+3){border-style:solid}
-html .chips.cr span:nth-child(-n+2){border-style:solid}
 html .spark,html .vid,html .vid span,html .now li b,html .edcard,html .cecard,html .cecard .hi li,html .cl a,html .cl button,html .allc summary,html .wr .arr,html .game .frame{border-radius:3px}
 html .demo:hover{transform:rotate(0) translateY(-4px)}
 @media(max-width:600px){html .t:not(.art):not(.me):not(.demo):not(.stat):not(.contact){padding-left:44px;background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}html .t{border-radius:2px}}
