@@ -1,9 +1,8 @@
-/* The pictures: one for each slide, two for slide 4. Each scene is drawn as a small, flat picture by paint(); story.js then redraws it live in pastel strokes.
+/* The eight pictures. Each scene is drawn as a small, flat picture by paint(); story.js then redraws it live in pastel strokes.
    ink() adds pencil lines on top. Both get a canvas context, its size, the seconds since the scene began, and the layout.
    Options: paper = colour under the strokes; light = dark words on pale paper; shade = darkness behind the words;
    sharp = the real photo or painting comes through once the strokes have settled; wide = picture is wider than the screen;
-   slide = which words go with it; then = seconds before the next picture on the same slide arrives by itself;
-   from/fly/wind = how the strokes arrive; rest = the second to show when motion is turned off; keys = seconds worth detail. */
+    from/fly/wind = how the strokes arrive; rest = the second to show when motion is turned off; keys = seconds worth detail. */
 window.STORY=(()=>{
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,part=(t,a,b)=>clamp((t-a)/(b-a)),smooth=t=>t*t*(3-2*t),
  out=t=>1-Math.pow(1-t,3),back=t=>1+2.4*Math.pow(t-1,3)+1.4*Math.pow(t-1,2),TAU=Math.PI*2;
@@ -120,13 +119,20 @@ const portrait={paper:'#0d0c0d',shade:1,sharp:[2.5,4.3],still:1,fly:1.1,wind:[.1
   const m=document.createElement('canvas');m.width=Math.ceil(s);m.height=Math.ceil(s);const g=m.getContext('2d');g.drawImage(img.me,0,0,s,s);g.globalCompositeOperation='destination-in';
   g.fillStyle=L.tall?fall(g,0,0,0,s,[[0,'#000'],[.8,'#000'],[1,'#0000']]):fall(g,0,0,f,0,[[0,'#0000'],[1,'#000']]);g.fillRect(0,0,s,s);c.drawImage(m,x,y);
  }};
-/* On a tall screen a painting is wider than the window, and the view moves along it from left to right */
-const painting=(key,ratio,o)=>({shade:1,sharp:[1.7,5.2],reveal:'read',still:1,rest:12,keys:[0],
- wide:L=>L.tall?Math.max(1,L.H*.66*ratio/L.W):1,pan:(t,L)=>mix(0,o.end,smooth(part(t,1.6,6))),
- paint(c,w,h,t,L){c.fillStyle=o.paper;c.fillRect(0,0,w,h);
-  if(L.tall)c.drawImage(img[key],0,0,w,w/ratio);else{const s=Math.max(w,h*ratio);c.drawImage(img[key],(w-s)/2,Math.min(0,(h-s/ratio)*o.crop),s,s/ratio)}},...o});
-const socrates=painting('socrates',1300/846,{paper:'#15110d',crop:.35,end:.74,fly:.8,wind:[.2,0],from:'left',then:7.5});
-const harvesters=painting('harvesters',1300/954,{paper:'#1c150c',crop:.92,end:.93,fly:.9,wind:[.12,-.1],from:'left',shade:'left'});
+/* Two paintings, parted by a ridge that climbs from the lower left to the upper right.
+   The crops keep Socrates' raised hand and the harvesters' lunch in view. */
+const parting=(w,h,L)=>PEAK.map((v,i)=>{const k=(v-.08)/.84,x=i/11;return L.tall?[w*(x*1.04-.02),h*.66*mix(.84,.4,k)]:[w*mix(.31,.8,x),h*mix(1.03,-.03,k)]});
+const paintings={paper:'#15110d',shade:'left',sharp:[2,5.6],reveal:'read',still:1,fly:.8,wind:[.2,0],from:'left',rest:9,keys:[0],
+ paint(c,w,h,t,L){
+  const H=L.tall?h*.66:h,P=parting(w,h,L),put=(i,x,y,s)=>c.drawImage(i,x,y,s*i.width/i.height,s);
+  c.fillStyle='#15110d';c.fillRect(0,0,w,h);c.save();c.beginPath();c.rect(0,0,w,H);c.clip();
+  if(L.tall){const s=Math.max(H*.86,w*.95);put(img.socrates,w*.42-s*1.537*.6,0,s)}else{const s=Math.max(h,w*.725);put(img.socrates,w*.36-s*1.537*.6,(h-s)*.45,s)}
+  c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));if(L.tall){c.lineTo(w,H);c.lineTo(0,H)}else{c.lineTo(w,0);c.lineTo(w,h)}c.closePath();c.clip();
+  if(L.tall){const s=Math.max(H*.8,w*1.2);put(img.harvesters,w*.975-s*1.363*.96,H-s,s)}else{const s=Math.max(h,w*.6);put(img.harvesters,w-s*1.363,h-s,s)}
+  c.restore();
+ },
+ ink(c,w,h,t,L){const p=parting(w,h,L),u=L.u,k=smooth(part(t,1.4,4));pencil(c,p,k,'#f0a56c',6*u,.5);
+  p.forEach((q,i)=>{const o=back(part(k*11,i,i+.8));if(k*11<=i||!i||i===11||i%2)return;c.beginPath();c.arc(q[0],q[1],9*u*o,0,TAU);c.fillStyle='#1c150f';c.fill();c.lineWidth=4*u;c.strokeStyle='#f0a56c';c.stroke()})}};
 
 /* ---- 7: a drawing, a video and some writing, taped to the wall ---- */
 const ARTICLES=['Homer Watson: Canada\u2019s First Landscape Artist','Video Games That Actually Teach You to Code','BI Analyst\u2019s AI Roadmap: 2026\u20132027','Tabular Editor for Power BI'];
@@ -232,7 +238,5 @@ const fire={paper:'#0c1529',fly:1,wind:[0,-.35],from:'in',rest:8,keys:[8,6],
   if(t>3){c.save();c.translate((((t-3)*.035)%1.5)*w*1.05-w*.1,h*.17+Math.sin(t*.5)*h*.02);c.scale(.2*u,.2*u);DriftDragon.draw(c,t,{body:'#0b1a34',near:'#4a80ba',far:'#23497a',line:'#f0a56c'});c.restore()}
   const s=PEAK.map((v,i)=>[i*w/11,h*(L.tall?.39:.56)-h*.035-h*(L.tall?.2:.27)*v]);pencil(c,s,smooth(part(t,1,4)),'#f0a56c99',2.4*u,.5)}};
 
-const scenes=[portrait,data,street,socrates,harvesters,mountain,dragon,art,fire];
-[0,1,2,3,3,4,5,6,7].forEach((n,i)=>scenes[i].slide=n);
-return {load,scenes,clamp,mix,part,smooth};
+return {load,scenes:[portrait,data,street,paintings,mountain,dragon,art,fire],clamp,mix,part,smooth};
 })();
