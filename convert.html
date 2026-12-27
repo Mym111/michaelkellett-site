@@ -55,6 +55,7 @@ button,select,input{font:inherit;font-size:16px}
 .lead{font-size:18px;max-width:32em;margin:18px 0 22px}
 .priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:16px;max-width:30em}
 .priv svg{flex:none;margin-top:3px}
+.asis{margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.5;color:var(--mute)}
 .fmts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .fmts span{padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px;background:var(--panel);border:1px solid var(--line)}
 .fmts span:nth-child(1){background:#1f4f8a;color:#fff;border-color:#1f4f8a}
@@ -109,10 +110,11 @@ footer{padding:10px 0 34px;font-size:14px;color:var(--mute)}
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
    <span><b>Your file never leaves your computer.</b> Everything is converted in your browser. Nothing is uploaded, stored or sent anywhere.</span>
   </div>
+  <p class="asis">Free to use, as is. Dates, long numbers and formatting can change, so check the result, and keep your original. <a href="/terms#tools">Terms</a></p>
   <div class="fmts" aria-hidden="true"><span>.xlsx</span><i>⇄</i><span>.csv</span><i>⇄</i><span>.json</span><i>→</i><span>.pdf</span></div>
  </div>
  <div>
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a CSV, Excel or JSON file here, or press Enter to choose one">
+  <div class="drop" id="drop" tabindex="0" role="button">
    <span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>
    <strong>Drop a file here</strong>
    <span class="mute">or click to choose one · .csv, .xlsx, .xls or .json</span>
@@ -147,7 +149,7 @@ footer{padding:10px 0 34px;font-size:14px;color:var(--mute)}
  </section>
 </div></div></main>
 
-<footer><div class="wrap">Built by Michael Kellett. Files you add are processed only in this browser tab and are gone when you close it. Also try <a href="query.html">querying a file with SQL</a> and the <a href="preview.html">spreadsheet-to-report demo</a>.</div></footer>
+<footer><div class="wrap">Built by Michael Kellett. Files you add are processed only in this browser tab and are gone when you close it. Also try <a href="query.html">querying a file with SQL</a> and the <a href="preview.html">spreadsheet-to-report demo</a>. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>

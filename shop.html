@@ -245,7 +245,7 @@
  </ul>
 </div></div></section>
 
-<footer><div class="wrap">Built by Michael Kellett. The sample shops on this page are made up. <a href="/tools.html">Free tools</a> · <a href="/contact">Contact</a></div></footer>
+<footer><div class="wrap">Built by Michael Kellett. The sample shops on this page are made up. <a href="/tools.html">Free tools</a> · <a href="/contact">Contact</a> <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -350,7 +350,7 @@ function fill(){
 }
 
 /* ---------- the store ---------- */
-function ink(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});const L=.2126*c[0]+.7152*c[1]+.0722*c[2];return (L+.05)/.05>1.05/(L+.05)?'#111':'#fff'}
+function ink(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});const L=.2126*c[0]+.7152*c[1]+.0722*c[2];return (L+.05)/.05>1.05/(L+.05)?'#000':'#fff'}
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
 const money=v=>'$'+num(v).toFixed(num(v)%1?2:0);
 const pic=(p,big)=>photos[p.id]?`<img src="${photos[p.id]}" alt="">`:art(p.art,big);

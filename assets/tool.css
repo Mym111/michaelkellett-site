@@ -6,7 +6,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grote
 h1,h2,h3{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.03em}
 h2{font-size:clamp(24px,3.4vw,34px)}
 a{color:inherit}
-.serif{font-family:"Young Serif",Georgia,serif;font-weight:400;font-style:normal}h1,h2,.n{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}h1 .serif,h2 .serif{color:var(--coral,#c8862a)}
+.serif{font-family:"Young Serif",Georgia,serif;font-weight:400;font-style:normal}h1,h2,.n{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}h1 .serif,h2 .serif{color:light-dark(#a66c1a,var(--coral,#c8862a))}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:32px}
 button,select,input,textarea{font:inherit;font-size:16px}
@@ -30,6 +30,7 @@ a:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,text
 .lead{font-size:18px;max-width:32em;margin:18px 0 22px}
 .priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:16px;max-width:30em}
 .priv svg{flex:none;margin-top:3px}
+.asis{margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.5;color:var(--mute)}
 .drop{border:2px dashed var(--bar2);border-radius:22px;padding:44px 28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
 .drop.over{border-color:var(--ochre);background:light-dark(#fbf1dd,#2a2110)}
 .drop strong{font-size:20px;display:block;margin-top:14px}

@@ -118,9 +118,10 @@ dialog::backdrop{background:#0009}
   <h1>Know what's on the shelf, <span class="serif">and</span> what's about to run out.</h1>
   <p class="lead">Follow a store's stock over time, see what needs reordering, and rewind to any day. There's a sample store below to play with, or bring your own numbers.</p>
   <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your stock stays on this device.</b> Your store is saved in this browser only, so it's here when you come back. Nothing is uploaded.</span></div>
+  <p class="asis">Free to use, as is. The counts are only as good as the data, so check your shelves before you order. <a href="/terms#tools">Terms</a></p>
  </div>
  <div>
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop an Excel or CSV file here, or press Enter to choose one">
+  <div class="drop" id="drop" tabindex="0" role="button">
    <span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
    <strong>Drop in your stock list or sales log</strong>
    <span class="mute">.xlsx, .xls or .csv · counts, sales, deliveries or a mix</span>
@@ -221,7 +222,7 @@ dialog::backdrop{background:#0009}
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button class="link" id="undo" type="button">Undo</button></div>
 
-<footer><div class="wrap">Built by Michael Kellett. The sample store is made up. Your own store is kept in this browser, so clearing your browsing data removes it; download a copy now and then. Reads and writes Excel with <a href="https://sheetjs.com">SheetJS</a>. <a href="/tools.html">More free tools</a>.</div></footer>
+<footer><div class="wrap">Built by Michael Kellett. The sample store is made up. Your own store is kept in this browser, so clearing your browsing data removes it; download a copy now and then. Reads and writes Excel with <a href="https://sheetjs.com">SheetJS</a>. <a href="/tools.html">More free tools</a>. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
 
 <script src="/assets/tool.js"></script>
 <script src="/assets/stock.js"></script>

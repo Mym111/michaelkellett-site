@@ -18,6 +18,8 @@
 .fills button:hover{background:#ffffff26;border-style:solid}
 .fills button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .hp{position:absolute;left:-9999px}
+.talk .use{margin:0 0 16px;font-size:15px}
+.talk .use a{color:#fff}
 #ts:not(:empty){margin-bottom:16px}
 .talk #fs{margin:12px 0 0;font-weight:700}
 .talk #fs:empty{display:none}

@@ -9,6 +9,10 @@ Portfolio site
 
 `ai.html` (served at /ai) is a ten-minute practice run for people new to AI, with a printable reading version and the coaching contact form. It is all scripted in `assets/ai-course.js`: no AI is called and nothing is saved. Check the links at the last stop now and then.
 
+## Privacy and terms
+
+`privacy.html` (/privacy) and `terms.html` (/terms) describe what the site really does with data, and share the look of `contact.html`. If you add a form, a tool that saves something, a cookie, or a new outside service (a CDN, font, embed or API), update `privacy.html` and the date at its top. Every tool page also has a one-line `.asis` note under its privacy box. The weather on the home page needs its "Weather data by Open-Meteo.com" link, because the licence asks for it.
+
 ## Free tools
 
 `tools.html` lists every tool. All of them run in the visitor's browser; no files are uploaded.
