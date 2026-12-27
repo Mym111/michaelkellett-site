@@ -5,7 +5,7 @@ Portfolio site
 
 `index.html` with `assets/tiles.css` (base cards and tape) and `assets/pages.css` (page types, bookmark and pencil links). Paintings in `assets/art/` are public domain, from The Metropolitan Museum of Art.
 
-Other pages in the same style load `assets/tiles.css`, `assets/pages.css` and then `assets/sub.css` (layout and tool lists). So far: `tools.html`.
+Other pages in the same style load `assets/tiles.css`, `assets/pages.css` and then `assets/sub.css` (layout and tool lists). `tools.html`, `services.html` and `links/` use the papers; `contact.html`, `ai.html`, `privacy.html` and `terms.html` load only `sub.css`, for the colours, tape and buttons. The individual tool pages keep their older look.
 
 ## Services
 
