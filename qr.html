@@ -15,38 +15,39 @@
 <meta property="og:title" content="QR code generator · Michael Kellett">
 <meta property="og:description" content="Make a QR code for a link, text, Wi-Fi, email or phone number. Download PNG or SVG. Nothing leaves your browser.">
 <meta property="og:url" content="https://michaelkellett.com/qr.html">
-<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta property="og:image:alt" content="Michael Kellett, business intelligence analyst: I want a report to read like a painting, beside the Ascending Ridge picture">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QR code generator · Michael Kellett">
 <meta name="twitter:description" content="Make a QR code for a link, text, Wi-Fi, email or phone number. Download PNG or SVG. Nothing leaves your browser.">
-<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tool.css">
 <style>
 .qrgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:14px;align-items:start}
 .preview{display:grid;gap:16px;justify-items:center;position:sticky;top:14px}
-.qrbox{width:100%;max-width:360px;aspect-ratio:1;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;background:#fff}
+.qrbox{width:100%;max-width:360px;aspect-ratio:1;border-radius:3px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;background:#fff}
 .qrbox svg{width:100%;height:100%;display:block}
 .fields{display:grid;gap:16px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .cols{display:flex;gap:18px;flex-wrap:wrap;align-items:end}
 .cols label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
-.warn{color:var(--ochre);font-weight:600;font-size:14px;margin:0}
+.warn{color:light-dark(#a4501f,#e6a883);font-weight:600;font-size:14px;margin:0}
 .dls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 @media(max-width:860px){.qrgrid{grid-template-columns:minmax(0,1fr)}.preview{position:static}}
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="/assets/tool-look.css">
 </head>
 <body>
-<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/contact" style="font-weight:600">Contact</a></nav></div></div>
+<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a class="on" href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/contact">Contact</a></nav></div></header>
 
 <header class="hero"><div class="wrap"><div class="tile" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
  <div>
-  <h1>QR code <span class="serif">generator.</span></h1>
+  <h1>QR code generator.</h1>
   <p class="lead">Point a phone camera at it and it opens your link, joins your Wi-Fi or starts an email. Pick your colours, then download a PNG for sharing or an SVG for print. No sign-up, no tracking links, and the code never expires.</p>
  </div>
  <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Nothing you type leaves your computer.</b> The code is drawn in your browser. Your link, text or Wi-Fi password is never uploaded or stored.</span></div>

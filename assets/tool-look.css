@@ -1,0 +1,37 @@
+/* The home page look for the individual tool pages: paper, tape, burnt ochre and the site header. Load last in <head>. */
+:root:root{--bg:light-dark(#ebe6dc,#0b0e14);--tile:light-dark(#fffdf6,#1b2029);--panel:light-dark(#f5f0e5,#12161e);--line:light-dark(#e0d9c9,#2b3442);--bar2:light-dark(#a9b8cc,#40516b);--rule:light-dark(#d7e2f0,#26303f);--margin:light-dark(#e9b9a0,#5a3c2a);--pen:light-dark(#1f4f8a,#e6a883)}
+html body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/assets/bg-ridges-ochre.svg) center top/1600px 1000px repeat;opacity:.25}
+/* header, as on the other pages */
+header.site .wrap{display:flex;align-items:center;gap:16px;min-height:68px;max-width:1240px;padding:0 20px}
+.site .mark{display:block;width:40px;height:40px;border-radius:11px;background:#1f4f8a;color:#1f4f8a;padding:3px;flex:none}
+.site .name{font-weight:800;text-decoration:none;color:inherit}
+html .site .tabs{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 0 18px;align-self:flex-end;padding:10px 0 0;background:none;border:0;border-radius:0}
+.site .tabs a{position:relative;display:block;padding:9px 14px 10px;font:600 14.5px "Hanken Grotesk",sans-serif;text-decoration:none;color:var(--mute);background:var(--tile);border-radius:4px 4px 0 0;box-shadow:0 -1px 0 light-dark(#0000000d,#ffffff10),0 -4px 10px -6px #00000030;translate:0 4px;transition:translate .2s,color .2s}
+.site .tabs a::before{content:"";position:absolute;left:8px;right:8px;top:0;height:3px;background:var(--pen);transform:scaleX(0);transition:transform .25s}
+.site .tabs a:hover,.site .tabs a:focus-visible,.site .tabs a.on{translate:0 0;color:var(--ink)}
+.site .tabs a:hover::before,.site .tabs a.on::before{transform:scaleX(1)}
+.site .tabs a:nth-child(2){rotate:-.6deg}.site .tabs a:nth-child(4){rotate:.5deg}
+.site a:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+@media(max-width:900px){header.site .wrap{flex-wrap:wrap;row-gap:0}html .site .tabs{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.site .tabs a{flex:none;padding:9px 11px 10px}}
+/* paper */
+html .tile,html .hero .wrap:not(:has(>.tile)),html #map .wrap,html .kpi,html body .card{border:0;border-radius:2px;box-shadow:0 1px 1px #0000000d,0 8px 20px -10px #00000040}
+html .hero{padding-top:24px}
+html .hero .tile,html .hero .wrap:not(:has(>.tile)){position:relative;padding:44px 44px 44px 64px;background-image:linear-gradient(90deg,transparent 0 30px,var(--margin) 30px 31.5px,transparent 31.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 14px}
+html .hero .tile::before,html .hero .wrap:not(:has(>.tile))::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:24px;translate:-50% 0;rotate:-2deg;background:light-dark(#c06c3666,#c06c3650) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24'%3E%3Cpolyline points='22,17 34,11 42,14 54,7 62,10 74,5' fill='none' stroke='%230d132066' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100%;z-index:4;box-shadow:0 1px 2px #0002;pointer-events:none}
+html .hero h1{font-size:clamp(36px,4.6vw,56px);line-height:1.06;text-wrap:balance}
+.k::before{display:none!important}.k{color:var(--ink);font-size:15px}
+html .priv{background:none;padding:0;border-radius:0}.priv svg{color:var(--pen)}
+/* pages with no file drop: privacy and small print share the right-hand column */
+.hero .tile>.priv{align-self:end}.hero .tile>.asis{grid-column:2;align-self:start;margin:0}.hero .tile:has(>.priv)>div:first-child{grid-row:span 2}.hero .tile:has(>.priv){row-gap:14px}
+@media(max-width:860px){html .hero .tile{grid-template-columns:minmax(0,1fr)!important}.hero .tile>.asis{grid-column:auto}}
+/* the place to drop a file: squared paper */
+html .drop{--g:light-dark(#1f4f8a1f,#8fb0d81a);border-radius:3px;background:linear-gradient(var(--g) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--g) 1px,transparent 1px) 0 0/22px 22px,light-dark(#fbfaf3,#1a1f27)}
+html .drop.over{background-color:light-dark(#fbeee4,#2e211a)}
+html .drop strong{font:400 23px/1.2 "Young Serif",Georgia,serif}
+html .drop .ic{background:none;color:var(--pen);width:56px;height:44px}.drop .ic svg{width:44px;height:44px;stroke-width:1.5}
+html .btn{border-radius:3px}html .btn.go:hover{background:#d27d45;border-color:#d27d45}
+footer a{color:inherit}html footer{padding-top:18px}
+@media(max-width:600px){html .hero .tile,html .hero .wrap:not(:has(>.tile)){padding:32px 20px 28px 44px;background-image:linear-gradient(90deg,transparent 0 24px,var(--margin) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}}
+@media(prefers-reduced-motion:reduce){.site .tabs a,.site .tabs a::before{transition:none}}
+@media print{body::before,header.site{display:none}}

@@ -5,7 +5,7 @@ Portfolio site
 
 `index.html` with `assets/tiles.css` (base cards and tape) and `assets/pages.css` (page types, bookmark and pencil links). Paintings in `assets/art/` are public domain, from The Metropolitan Museum of Art.
 
-Other pages in the same style load `assets/tiles.css`, `assets/pages.css` and then `assets/sub.css` (layout and tool lists). `tools.html`, `services.html` and `links/` use the papers; `contact.html`, `ai.html`, `privacy.html` and `terms.html` load only `sub.css`, for the colours, tape and buttons. The individual tool pages keep their older look.
+Other pages in the same style load `assets/tiles.css`, `assets/pages.css` and then `assets/sub.css` (layout and tool lists). `tools.html`, `services.html` and `links/` use the papers; `contact.html`, `ai.html`, `privacy.html` and `terms.html` load only `sub.css`, for the colours, tape and buttons. The individual tool pages load `assets/tool-look.css` last, for the same colours, paper and tape. The résumé PDF and `og.jpg` are rendered from templates that are not in this repo; when `og.jpg` changes, raise the `?v=` number in the pages' meta tags so link previews refresh.
 
 ## Services
 

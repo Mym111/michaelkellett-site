@@ -15,31 +15,31 @@
 <meta property="og:title" content="Spreadsheet to report · Michael Kellett">
 <meta property="og:description" content="Drop in an Excel or CSV file and get an instant report: trends, drivers, customer concentration and a data quality check. Your file never leaves your browser.">
 <meta property="og:url" content="https://michaelkellett.com/preview.html">
-<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta property="og:image:alt" content="Michael Kellett, business intelligence analyst: I want a report to read like a painting, beside the Ascending Ridge picture">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Spreadsheet to report · Michael Kellett">
 <meta name="twitter:description" content="Drop in an Excel or CSV file and get an instant report: trends, drivers, customer concentration and a data quality check. Your file never leaves your browser.">
-<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 
 <meta name="claude:search" content="A free self-serve business intelligence preview: drop in an Excel or CSV file, map a few columns, and get an instant analytics report with trend, category breakdown, customer concentration, weekday pattern and a data quality check. Everything runs in the browser and the file is never uploaded. Includes a sample sales file to try. Similar to an instant insights or data profiling tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--bar:light-dark(#1f4f8a,#7fa6dc);--bar2:light-dark(#bcc8d9,#34445c);--y:#e8b450;--yink:#0d1320;--blue:#1f4f8a;--blue-d:#15335c;--ochre:#c8862a}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--bar:light-dark(#1f4f8a,#7fa6dc);--bar2:light-dark(#bcc8d9,#34445c);--y:#e6a883;--yink:#0d1320;--blue:#1f4f8a;--blue-d:#15335c;--ochre:#c06c36}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.03em}
 .serif{font-family:"Young Serif",Georgia,serif;font-weight:400;font-style:normal}h1,h2,.n{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}h1 .serif,h2 .serif{color:var(--coral,#c8862a)}
-.hero .wrap,#map .wrap,.cta>.wrap{width:calc(100% - 32px)}
-.tile{background:var(--tile);border:1px solid var(--line);border-radius:28px}
+.hero .wrap,#map .wrap,.cta>.wrap{width:calc(100% - 40px);max-width:1200px}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:3px}
 h2{font-size:clamp(24px,3.4vw,34px)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 button,select,input{font:inherit;font-size:16px}
-.btn{min-height:44px;padding:10px 20px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn{min-height:44px;padding:10px 20px;border-radius:3px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:focus-visible,select:focus-visible,.drop:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .mute{color:var(--mute)}
@@ -49,23 +49,23 @@ pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="/assets/tool-look.css">
 </head>
 <body>
-<style>.back{background:#15335c;border-bottom:0}.back a{color:#eef3fb!important}.back .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}.back a{font-weight:700;text-decoration:none;color:var(--ink);padding:10px 0}.back a:hover{text-decoration:underline}</style>
-<div class="back"><div class="wrap"><a href="index.html">← Michael Kellett</a><span style="display:flex;gap:22px"><a href="tools.html" class="mute" style="font-weight:600">All free tools</a><a href="/contact" class="mute" style="font-weight:600">Contact</a></span></div></div>
+<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a class="on" href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/contact">Contact</a></nav></div></header>
 
 <style>
 .hero{padding:16px 0 0}
-.hero .wrap{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero .wrap{background:var(--tile);border:1px solid var(--line);border-radius:3px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(38px,5.4vw,62px)}
 .hero p.lead{font-size:18px;max-width:34em;margin:18px 0 22px}
-.priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:16px;max-width:30em}
+.priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:3px;max-width:30em}
 .priv svg{flex:none;margin-top:3px}
 .asis{margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.5;color:var(--mute)}
 .asis a{color:inherit}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.drop{position:relative;border:2px dashed var(--bar2);border-radius:22px;padding:28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
-.drop.over{border-color:var(--ochre);background:light-dark(#fbf1dd,#2a2110)}
+.drop{position:relative;border:2px dashed var(--bar2);border-radius:3px;padding:28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--ochre);background:light-dark(#fbeee4,#2e211a)}
 .drop svg.sheet{width:100%;max-width:440px;height:auto;display:block;margin:0 auto 18px}
 .drop strong{font-size:20px;display:block}
 #status{min-height:24px;margin-top:12px;font-weight:600}
@@ -75,7 +75,7 @@ pre,.scroll{overflow-x:auto}
 <header class="hero">
  <div class="wrap">
   <div>
-   <h1>Drop in a spreadsheet. Get a <span class="serif">business report</span> back.</h1>
+   <h1>Drop in a spreadsheet. Get a business report back.</h1>
    <p class="lead">A ten-second preview of what proper business intelligence looks like on your own numbers: trends, what drives the total, where you're exposed, and how clean the data really is.</p>
    <div class="priv">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -91,7 +91,7 @@ pre,.scroll{overflow-x:auto}
    <svg class="sheet" viewBox="0 0 440 230" aria-hidden="true">
     <rect x="1" y="1" width="438" height="228" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
     <rect x="1" y="1" width="438" height="34" rx="10" fill="var(--line)"/>
-    <rect x="232" y="1" width="96" height="228" fill="#e8b450" opacity=".95"/>
+    <rect x="232" y="1" width="96" height="228" fill="#e6a883" opacity=".95"/>
     <g fill="var(--bar2)">
      <rect x="18" y="13" width="60" height="10" rx="3"/><rect x="128" y="13" width="64" height="10" rx="3"/><rect x="346" y="13" width="56" height="10" rx="3"/>
      <rect x="18" y="52" width="70" height="8" rx="3"/><rect x="128" y="52" width="84" height="8" rx="3"/><rect x="346" y="52" width="40" height="8" rx="3"/>
@@ -113,17 +113,17 @@ pre,.scroll{overflow-x:auto}
 
 <style>
 #map{display:none;padding:14px 0 0}
-#map .wrap{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:32px}
+#map .wrap{background:var(--tile);border:1px solid var(--line);border-radius:3px;padding:32px}
 #map .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:22px 0}
 #map label{display:block;font-weight:700;margin-bottom:6px}
 #map label span{font-weight:500;color:var(--mute);font-size:13px;display:block}
-select{width:100%;min-height:44px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--bar2);background:var(--bg);color:var(--ink)}
+select{width:100%;min-height:44px;padding:8px 10px;border-radius:3px;border:1.5px solid var(--bar2);background:var(--bg);color:var(--ink)}
 .maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
-.clean{margin:22px 0 0;padding:20px 22px;border-radius:20px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--y)}
+.clean{margin:22px 0 0;padding:20px 22px;border-radius:3px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--y)}
 .clean h3{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
 .clean ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
 .clean li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:15px}
-.clean li::before{content:"✓";font-weight:800;color:var(--ochre,#c8862a)}
+.clean li::before{content:"✓";font-weight:800;color:light-dark(#a4501f,#e6a883)}
 .clean .hdr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .clean .hdr label{font-weight:700;margin:0!important}
 .clean .hdr select{width:auto;max-width:100%;min-width:260px}
@@ -149,35 +149,35 @@ select{width:100%;min-height:44px;padding:8px 10px;border-radius:14px;border:1.5
 
 <style>
 #report{display:none;padding:14px 0 0}
-.find{background:var(--blue);color:#eef3fb;border-radius:28px;padding:36px}
+.find{background:var(--blue);color:#eef3fb;border-radius:3px;padding:36px}
 .find p{color:#d3dff0}
 .find h2{font-size:clamp(30px,4.4vw,52px);max-width:20em}
 .find p{font-size:18px;max-width:46em;margin:14px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0 0}
-.kpi{padding:22px;background:var(--tile);border:1px solid var(--line);border-radius:24px}
+.kpi{padding:22px;background:var(--tile);border:1px solid var(--line);border-radius:3px}
 
 .kpi .v{font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1;margin:4px 0}
 .kpi.hot{background:var(--y);color:var(--yink);border:0}
-.kpi.hot .mute{color:#4a3a14}
+.kpi.hot .mute{color:#4a2a14}
 .up{color:light-dark(#067647,#6ce9a6)}.down{color:light-dark(#b42318,#ff8a80)}
 .kpi.hot .up,.kpi.hot .down{color:var(--yink)}
-.card{padding:26px;background:var(--tile);border:1px solid var(--line);border-radius:24px;margin-top:14px}
+.card{padding:26px;background:var(--tile);border:1px solid var(--line);border-radius:3px;margin-top:14px}
 .card h3{font-size:22px}
 .card .sub{margin:6px 0 16px;color:var(--mute)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:0}}
 svg#trend{width:100%;height:330px;display:block}
-.ridgefig{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#0f2542}
+.ridgefig{position:relative;margin:0;border-radius:3px;overflow:hidden;background:#0f2542}
 .ridgefig svg{touch-action:pan-y}
-.ridgecap{position:absolute;left:14px;bottom:12px;background:#0c1112cc;color:#f2f7f7;backdrop-filter:blur(6px);padding:6px 14px;border-radius:99px;font-size:13px;pointer-events:none;max-width:calc(100% - 28px)}
+.ridgecap{position:absolute;left:14px;bottom:12px;background:#0c1112cc;color:#f2f7f7;backdrop-filter:blur(6px);padding:6px 14px;border-radius:3px;font-size:13px;pointer-events:none;max-width:calc(100% - 28px)}
 .ridgecap b{font-family:"Young Serif",Georgia,serif;font-style:normal;font-weight:400;font-size:16px}
-.ridgetip{position:absolute;top:10px;transform:translateX(-50%);background:#f2f7f7;color:#0d1320;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006}
+.ridgetip{position:absolute;top:10px;transform:translateX(-50%);background:#f2f7f7;color:#0d1320;font-size:13px;font-weight:700;padding:5px 12px;border-radius:3px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006}
 #trendLine{transition:none}
 .rows{display:grid;gap:8px}
 .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
 .row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .b{height:22px;background:var(--panel);border-radius:99px;overflow:hidden}
-.row .b i{display:block;height:100%;background:var(--bar);border-radius:99px}
+.row .b{height:22px;background:var(--panel);border-radius:3px;overflow:hidden}
+.row .b i{display:block;height:100%;background:var(--bar);border-radius:3px}
 .row.top .b i{background:var(--y)}
 .row .val{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
 .big{font-size:clamp(44px,5.4vw,64px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--bar)}
@@ -187,8 +187,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:700;color:var(--mute);font-size:13px}
 td.num{font-variant-numeric:tabular-nums}
-.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--panel);font-size:13px;font-weight:600}
-.meter{display:inline-block;width:60px;height:8px;background:var(--panel);border-radius:4px;vertical-align:middle;margin-right:8px;overflow:hidden}
+.pill{display:inline-block;padding:1px 8px;border-radius:3px;background:var(--panel);font-size:13px;font-weight:600}
+.meter{display:inline-block;width:60px;height:8px;background:var(--panel);border-radius:3px;vertical-align:middle;margin-right:8px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--bar)}
 </style>
 <main id="report">
@@ -220,11 +220,11 @@ td.num{font-variant-numeric:tabular-nums}
 
 <style>
 .cta{padding:14px 0 0}
-.cta>.wrap{background:var(--blue-d);color:#eef3fb;border-radius:28px;padding:40px 36px}
+.cta>.wrap{background:var(--blue-d);color:#eef3fb;border-radius:3px;padding:40px 36px}
 .cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
 .cta h2{font-size:clamp(28px,4vw,42px)}
 .cta ul{margin:16px 0 0;padding-left:1.2em}
-.cta .btn{background:var(--y);color:var(--yink);border-color:var(--y)}
+.cta .btn{background:#c06c36;color:#0d1320;border-color:#c06c36}
 .cta .note{opacity:.7;font-size:13px;margin-top:10px}
 @media(max-width:820px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
 footer{padding:20px 0;font-size:13px;color:var(--mute)}
@@ -232,7 +232,7 @@ footer{padding:20px 0;font-size:13px;color:var(--mute)}
 <section class="cta">
  <div class="wrap">
   <div>
-   <h2>This was the <span class="serif">ten-second</span> version.</h2>
+   <h2>This was the ten-second version.</h2>
    <ul>
     <li>Connected straight to your systems, refreshed automatically</li>
     <li>Measures defined around how your business actually counts things</li>
@@ -570,14 +570,14 @@ function drawTrend(){
  for(let i=0;i<=4;i++){const v=top*i/4,y=base-ih*i/4;g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity="${i?.2:.45}" ${i?'stroke-dasharray="3 6"':''}/><text x="${p.l-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#c9d6ea">${esc(fmt(v))}</text>`}
  g+=`<path id="ridgeArea" d="${path(pts)}L${pts[pts.length-1][0].toFixed(1)} ${base}L${pts[0][0].toFixed(1)} ${base}Z" fill="#0f2542" opacity=".92"/>`;
  g+=`<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="url(#rLake)" opacity=".55"/>`;
- g+=`<path id="trendLine" d="${path(full)}" fill="none" stroke="#e8b450" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#rGlow)"/>`;
- if(partialIdx>=0&&pts.length>1)g+=`<path d="${path(pts.slice(-2))}" fill="none" stroke="#e8b450" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="5 6"/>`;
+ g+=`<path id="trendLine" d="${path(full)}" fill="none" stroke="#e6a883" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#rGlow)"/>`;
+ if(partialIdx>=0&&pts.length>1)g+=`<path d="${path(pts.slice(-2))}" fill="none" stroke="#e6a883" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="5 6"/>`;
  const dots=T.length<=48;
  T.forEach((t,i)=>{const [x,y]=pts[i],part=i===partialIdx;
-  if(dots||part||i===T.length-1)g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${part?4:5}" fill="${part?'#0f2542':'#0f2542'}" stroke="#e8b450" stroke-width="${part?2:3}" ${part?'stroke-dasharray="2 2"':''}><title>${esc(t.l)}: ${esc(fmt(t.v))}${part?' (partial)':''}</title></circle>`});
+  if(dots||part||i===T.length-1)g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${part?4:5}" fill="${part?'#0f2542':'#0f2542'}" stroke="#e6a883" stroke-width="${part?2:3}" ${part?'stroke-dasharray="2 2"':''}><title>${esc(t.l)}: ${esc(fmt(t.v))}${part?' (partial)':''}</title></circle>`});
  const step=Math.ceil(T.length/Math.max(1,Math.floor(iw/78)));
  T.forEach((t,i)=>{if((T.length-1-i)%step===0)g+=`<text x="${pts[i][0].toFixed(1)}" y="${base+18}" text-anchor="${i===0&&T.length>1?'start':i===T.length-1&&T.length>1?'end':'middle'}" font-size="12" fill="#c9d6ea">${esc(t.l)}</text>`});
- g+=`<line id="rGuide" x1="0" x2="0" y1="${p.t}" y2="${base}" stroke="#fff" stroke-opacity=".5" visibility="hidden"/><circle id="rHot" r="7" fill="#e8b450" stroke="#0f2542" stroke-width="3" visibility="hidden"/><rect id="rHit" x="${p.l-10}" y="0" width="${iw+20}" height="${H}" fill="transparent"/>`;
+ g+=`<line id="rGuide" x1="0" x2="0" y1="${p.t}" y2="${base}" stroke="#fff" stroke-opacity=".5" visibility="hidden"/><circle id="rHot" r="7" fill="#e6a883" stroke="#0f2542" stroke-width="3" visibility="hidden"/><rect id="rHit" x="${p.l-10}" y="0" width="${iw+20}" height="${H}" fill="transparent"/>`;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;
  svg.setAttribute('aria-label',`Line chart of ${T.length} ${grain==='month'?'months':'days'}, from ${T[0].l} (${fmt(T[0].v)}) to ${T[T.length-1].l} (${fmt(T[T.length-1].v)})`);
  /* hover or touch readout */

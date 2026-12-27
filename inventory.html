@@ -15,19 +15,19 @@
 <meta property="og:title" content="Stock and inventory tracker · Michael Kellett">
 <meta property="og:description" content="See a store's inventory over time: what's on the shelf, what's running low and what to reorder. Try the sample store or track your own. Your data never leaves your browser.">
 <meta property="og:url" content="https://michaelkellett.com/inventory.html">
-<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta property="og:image:alt" content="Michael Kellett, business intelligence analyst: I want a report to read like a painting, beside the Ascending Ridge picture">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Stock and inventory tracker · Michael Kellett">
 <meta name="twitter:description" content="See a store's inventory over time: what's on the shelf, what's running low and what to reorder. Try the sample store or track your own. Your data never leaves your browser.">
-<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tool.css">
 <style>
-:root{--in:light-dark(#2a62a8,#5b8fd6);--out:#c8862a;--warn:light-dark(#8a5300,#f0b95a)}
+:root{--in:light-dark(#2a62a8,#5b8fd6);--out:#c06c36;--warn:light-dark(#8a5300,#f0b95a)}
 .stackg{display:grid;gap:14px}
 .sec h2{font-size:clamp(22px,2.6vw,28px)}
 .sub{margin:6px 0 0;color:var(--mute)}
@@ -39,7 +39,7 @@
 .slide .cap{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-height:32px}
 .slide .cap b{font-size:18px}
 .link{border:0;background:none;color:inherit;padding:4px 0;font-weight:700;text-decoration:underline;text-decoration-color:var(--ochre);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;text-align:left}
-.link:focus-visible,.x:focus-visible{outline:3px solid var(--ochre);outline-offset:2px;border-radius:4px}
+.link:focus-visible,.x:focus-visible{outline:3px solid var(--ochre);outline-offset:2px;border-radius:3px}
 .play{width:44px;height:44px;padding:0;border-radius:50%}
 .slide input{min-height:44px;margin:0}
 .when .seg span{padding:0 14px;white-space:nowrap}
@@ -48,7 +48,7 @@
 .find h2{font-size:clamp(28px,4vw,44px);max-width:22em}
 .find p{color:#d3dff0;font-size:18px;margin:12px 0 0;max-width:46em}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.kpi{padding:20px 22px;border-radius:24px}
+.kpi{padding:20px 22px;border-radius:3px}
 .kpi .v{font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.1;margin:4px 0;overflow-wrap:anywhere}
 .kpi span{display:block}
 .kpi .l{font-weight:700}.kpi .d{font-size:14px;color:var(--mute)}
@@ -59,7 +59,7 @@
 .plot svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
 .plot text{fill:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
 .plot .grid-l{stroke:var(--line);stroke-width:1}
-.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.4;white-space:nowrap;box-shadow:0 6px 18px #0004;z-index:3}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:3px;padding:8px 12px;font-size:14px;line-height:1.4;white-space:nowrap;box-shadow:0 6px 18px #0004;z-index:3}
 .tip b{display:block}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px;align-items:center}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
@@ -74,7 +74,7 @@ th{font-size:13px;color:var(--mute);font-weight:700;vertical-align:bottom}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .pname{font-weight:700}
 td small{display:block;color:var(--mute);font-size:13px}
-tr.sel{background:light-dark(#fbf1dd,#241d10)}
+tr.sel{background:light-dark(#fbeee4,#2a1f19)}
 .st{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
 .st svg{flex:none}
 .st.out,.st.check{color:var(--err)}.st.low{color:var(--warn)}.st.ok{color:var(--ok)}.st.slow,.st.none{color:var(--mute)}
@@ -83,7 +83,7 @@ tr.sel{background:light-dark(#fbf1dd,#241d10)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:start}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
 .form .full{grid-column:1/-1}
-input[type=date],input[type=search]{width:100%;min-height:44px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input[type=date],input[type=search]{width:100%;min-height:44px;padding:8px 12px;border-radius:3px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .x{border:0;background:none;color:var(--mute);cursor:pointer;min-width:40px;min-height:40px;font-size:18px;font-weight:700}
 .x:hover{color:var(--err)}
 .set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
@@ -92,9 +92,9 @@ input[type=date],input[type=search]{width:100%;min-height:44px;padding:8px 12px;
 .mapg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:20px 0}
 .ex{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:4px}
 .warnbox{border-left-color:var(--err)}
-dialog{border:1px solid var(--line);border-radius:28px;padding:28px;background:var(--tile);color:var(--ink);width:min(540px,calc(100% - 32px))}
+dialog{border:1px solid var(--line);border-radius:3px;padding:28px;background:var(--tile);color:var(--ink);width:min(540px,calc(100% - 32px))}
 dialog::backdrop{background:#0009}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 20px;display:flex;gap:18px;align-items:center;z-index:20;max-width:calc(100% - 24px);width:max-content;box-shadow:0 10px 30px #0005;font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:3px;padding:10px 20px;display:flex;gap:18px;align-items:center;z-index:20;max-width:calc(100% - 24px);width:max-content;box-shadow:0 10px 30px #0005;font-weight:600}
 .empty{text-align:center;padding:48px 20px}
 .empty .acts{justify-content:center}
 @media(max-width:1000px){.when{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slide{grid-column:1/-1}.kpis,.set{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
@@ -108,14 +108,14 @@ dialog::backdrop{background:#0009}
 }
 @media(max-width:560px){.leg h3{width:100%}.when{grid-template-columns:minmax(0,1fr)}.kpi{padding:16px}.top .btn{flex:1 1 auto}.filters>*{max-width:none}#log td:nth-child(1){white-space:nowrap}th,td{padding-inline:6px}}
 </style>
+<link rel="stylesheet" href="/assets/tool-look.css">
 </head>
 <body>
-<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/contact" style="font-weight:600">Contact</a></nav></div></div>
+<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a class="on" href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/contact">Contact</a></nav></div></header>
 
 <header class="hero"><div class="wrap"><div class="tile">
  <div>
-  <div class="k">Free tool</div>
-  <h1>Know what's on the shelf, <span class="serif">and</span> what's about to run out.</h1>
+  <h1>Know what's on the shelf, and what's about to run out.</h1>
   <p class="lead">Follow a store's stock over time, see what needs reordering, and rewind to any day. There's a sample store below to play with, or bring your own numbers.</p>
   <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your stock stays on this device.</b> Your store is saved in this browser only, so it's here when you come back. Nothing is uploaded.</span></div>
   <p class="asis">Free to use, as is. The counts are only as good as the data, so check your shelves before you order. <a href="/terms#tools">Terms</a></p>

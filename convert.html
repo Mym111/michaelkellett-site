@@ -15,18 +15,18 @@
 <meta property="og:title" content="CSV, Excel, JSON and PDF converter · Michael Kellett">
 <meta property="og:description" content="Convert between CSV, Excel and JSON in any direction, free. Your file never leaves your browser.">
 <meta property="og:url" content="https://michaelkellett.com/convert.html">
-<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta property="og:image:alt" content="Michael Kellett, business intelligence analyst: I want a report to read like a painting, beside the Ascending Ridge picture">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CSV, Excel, JSON and PDF converter · Michael Kellett">
 <meta name="twitter:description" content="Convert between CSV, Excel and JSON in any direction, free. Your file never leaves your browser.">
-<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--bar:light-dark(#1f4f8a,#7fa6dc);--bar2:light-dark(#bcc8d9,#34445c);--y:#e8b450;--blue-d:#15335c;--ochre:#c8862a}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--panel:light-dark(#f3f3f1,#0e131c);--bar:light-dark(#1f4f8a,#7fa6dc);--bar2:light-dark(#bcc8d9,#34445c);--y:#e6a883;--blue-d:#15335c;--ochre:#c06c36}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 footer a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickness:2px}
@@ -35,11 +35,11 @@ h1,h2,h3{font-weight:800;line-height:1.02;margin:0;letter-spacing:-.03em}
 h2{font-size:clamp(24px,3.4vw,34px)}
 .serif{font-family:"Young Serif",Georgia,serif;font-weight:400;font-style:normal}h1,h2,.n{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}h1 .serif,h2 .serif{color:var(--coral,#c8862a)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.tile{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:32px}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:3px;padding:32px}
 button,select,input{font:inherit;font-size:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:3px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink)}
-.btn.go{background:var(--y);border-color:var(--y);color:#0d1320}
+.btn.go{background:#c06c36;border-color:#c06c36;color:#0d1320}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:focus-visible,select:focus-visible,.drop:focus-visible,.seg input:focus-visible+span,input[type=checkbox]:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .mute{color:var(--mute)}
@@ -53,20 +53,20 @@ button,select,input{font:inherit;font-size:16px}
 .hero .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(38px,5.4vw,62px)}
 .lead{font-size:18px;max-width:32em;margin:18px 0 22px}
-.priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:16px;max-width:30em}
+.priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:3px;max-width:30em}
 .priv svg{flex:none;margin-top:3px}
 .asis{margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.5;color:var(--mute)}
 .asis a{color:inherit}
 .fmts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.fmts span{padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px;background:var(--panel);border:1px solid var(--line)}
+.fmts span{padding:6px 14px;border-radius:3px;font-weight:700;font-size:14px;background:var(--panel);border:1px solid var(--line)}
 .fmts span:nth-child(1){background:#1f4f8a;color:#fff;border-color:#1f4f8a}
 .fmts span:nth-child(7){background:#0d1320;color:#fff;border-color:#0d1320}
 .fmts span:nth-child(3){background:var(--y);color:#0d1320;border-color:var(--y)}
 .fmts i{font-style:normal;color:var(--mute);align-self:center}
-.drop{border:2px dashed var(--bar2);border-radius:22px;padding:44px 28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
-.drop.over{border-color:var(--ochre);background:light-dark(#fbf1dd,#2a2110)}
+.drop{border:2px dashed var(--bar2);border-radius:3px;padding:44px 28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--ochre);background:light-dark(#fbeee4,#2e211a)}
 .drop strong{font-size:20px;display:block;margin-top:14px}
-.drop .ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--blue-d);color:var(--y)}
+.drop .ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:3px;background:var(--blue-d);color:var(--y)}
 #status{min-height:24px;margin-top:12px;font-weight:600}
 #status.err{color:light-dark(#b42318,#ff8a80)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
@@ -76,36 +76,37 @@ button,select,input{font:inherit;font-size:16px}
 .opts{display:grid;gap:22px;align-content:start}
 .file b{display:block;font-size:19px;overflow-wrap:anywhere}
 label.lab{display:block;font-weight:700;margin-bottom:8px}
-select{width:100%;min-height:44px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--panel);padding:5px;border-radius:16px;border:1px solid var(--line)}
+select{width:100%;min-height:44px;padding:8px 12px;border-radius:3px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--panel);padding:5px;border-radius:3px;border:1px solid var(--line)}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;inset:0}
-.seg span{display:grid;place-items:center;min-height:42px;border-radius:12px;font-weight:700;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:42px;border-radius:3px;font-weight:700;cursor:pointer}
 .seg input:checked+span{background:var(--ink);color:var(--bg)}
 .seg input:disabled+span{opacity:.35;cursor:not-allowed}
-.pdfnote{margin:0;padding:12px 14px;background:var(--panel);border-radius:14px;border-left:4px solid var(--y);font-size:14px}
+.pdfnote{margin:0;padding:12px 14px;background:var(--panel);border-radius:3px;border-left:4px solid var(--y);font-size:14px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--ochre)}
 .prev{overflow:hidden}
 .prev .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
-.scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:16px}
+.scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:3px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
 th{position:sticky;top:0;background:var(--tile);font-weight:700;font-size:13px;color:var(--mute)}
 tr:last-child td{border-bottom:0}
-pre{margin:0;padding:16px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+pre{margin:0;padding:16px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
 footer{padding:10px 0 34px;font-size:14px;color:var(--mute)}
 @media(max-width:860px){.hero .tile,.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.tile{padding:22px;border-radius:22px}}
+@media(max-width:600px){.tile{padding:22px;border-radius:3px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/assets/tool-look.css">
 </head>
 <body>
-<div class="back"><div class="wrap"><a href="index.html">← Michael Kellett</a><span style="display:flex;gap:22px"><a href="tools.html" style="font-weight:600">All free tools</a><a href="/contact" style="font-weight:600">Contact</a></span></div></div>
+<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a class="on" href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/contact">Contact</a></nav></div></header>
 
 <header class="hero"><div class="wrap"><div class="tile">
  <div>
-  <h1>Convert CSV, Excel <span class="serif">and</span> JSON.</h1>
+  <h1>Convert CSV, Excel and JSON.</h1>
   <p class="lead">Any direction, in seconds, or turn a sheet into a tidy PDF. Pick a sheet, check the first rows, then download. Free, with no sign-up.</p>
   <div class="priv">
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -272,7 +273,7 @@ async function makePDF(){
   const subtitle=`${$('#fname').textContent}${from==='xlsx'&&wb.SheetNames.length>1?' · '+sheetName:''} · ${body.length.toLocaleString()} row${body.length===1?'':'s'}`;
   doc.setTextColor(13,19,32);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text(title,M,M+10,{maxWidth:W-2*M});
   doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(93,100,114);doc.text(subtitle,M,M+26,{maxWidth:W-2*M});
-  doc.setDrawColor(232,180,80);doc.setLineWidth(2);doc.line(M,M+34,M+60,M+34);
+  doc.setDrawColor(192,108,54);doc.setLineWidth(2);doc.line(M,M+34,M+60,M+34);
   doc.autoTable({head,body,startY:M+46,margin:{top:M,right:M,bottom:M+10,left:M},theme:'grid',
    styles:{font:'helvetica',fontSize:fs,cellPadding:4,textColor:[13,19,32],lineColor:[228,230,234],lineWidth:.5,overflow:'linebreak',valign:'top'},
    headStyles:{fillColor:[21,51,92],textColor:255,fontStyle:'bold',lineColor:[21,51,92]},

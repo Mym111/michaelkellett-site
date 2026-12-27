@@ -15,14 +15,14 @@
 <meta property="og:title" content="Merge, split and reorder PDFs, or turn images into a PDF · Michael Kellett">
 <meta property="og:description" content="Merge, split and reorder PDFs, or turn images into a PDF. Your files never leave your browser.">
 <meta property="og:url" content="https://michaelkellett.com/pdf.html">
-<meta property="og:image" content="https://michaelkellett.com/og.jpg">
+<meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Michael Kellett, Business Intelligence Analyst, over the Ascending Ridge painting">
+<meta property="og:image:alt" content="Michael Kellett, business intelligence analyst: I want a report to read like a painting, beside the Ascending Ridge picture">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Merge, split and reorder PDFs, or turn images into a PDF · Michael Kellett">
 <meta name="twitter:description" content="Merge, split and reorder PDFs, or turn images into a PDF. Your files never leave your browser.">
-<meta name="twitter:image" content="https://michaelkellett.com/og.jpg">
+<meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tool.css">
@@ -32,34 +32,35 @@
 .bar .lab{margin-bottom:6px;font-size:14px}
 #range{width:170px}
 #size{width:auto;min-width:170px}
-.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px;min-height:120px;border-radius:20px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px;min-height:120px;border-radius:3px}
 .pages.over{outline:3px dashed var(--ochre);outline-offset:6px}
-.pg{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;background:var(--panel);border:2px solid transparent;cursor:grab;user-select:none}
-.pg.sel{border-color:var(--ochre);background:light-dark(#fbf1dd,#2a2110)}
+.pg{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:3px;background:var(--panel);border:2px solid transparent;cursor:grab;user-select:none}
+.pg.sel{border-color:var(--ochre);background:light-dark(#fbeee4,#2e211a)}
 .pg.drag{opacity:.4}
 .pg.tgt{box-shadow:-6px 0 0 -2px var(--ochre)}
-.pg .th{display:grid;place-items:center;aspect-ratio:3/4;background:var(--tile);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.pg .th{display:grid;place-items:center;aspect-ratio:3/4;background:var(--tile);border-radius:3px;overflow:hidden;border:1px solid var(--line)}
 .pg .th>*{max-width:100%;max-height:100%;transition:transform .2s;box-shadow:0 2px 8px #0002}
 .pg .th .ph{font-size:30px;font-weight:800;color:var(--mute);box-shadow:none}
-.pg .num{position:absolute;top:16px;left:16px;min-width:28px;height:28px;padding:0 8px;border-radius:99px;background:var(--blue-d);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.pg .num{position:absolute;top:16px;left:16px;min-width:28px;height:28px;padding:0 8px;border-radius:3px;background:var(--blue-d);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
 .pg .tick{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--tile);border:2px solid var(--bar2);display:grid;place-items:center;font-size:15px;font-weight:800;color:transparent}
 .pg.sel .tick{background:var(--y);border-color:var(--y);color:#0d1320}
 .pg .nm{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg .ctl{display:flex;justify-content:space-between;gap:4px}
-.pg .ctl button{flex:1;min-height:34px;border-radius:10px;border:1px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer;font-weight:700;padding:0}
+.pg .ctl button{flex:1;min-height:34px;border-radius:3px;border:1px solid var(--line);background:var(--tile);color:var(--ink);cursor:pointer;font-weight:700;padding:0}
 .pg .ctl button:hover{border-color:var(--ochre)}
 .pg .ctl button:focus-visible,.pg:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .outs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .outs .mute{font-size:14px}
 @media(max-width:600px){.pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pg .ctl button{min-height:38px}}
 </style>
+<link rel="stylesheet" href="/assets/tool-look.css">
 </head>
 <body>
-<div class="back"><div class="wrap"><a href="/">← Michael Kellett</a><nav><a href="/tools.html" style="font-weight:600">All free tools</a><a href="/contact" style="font-weight:600">Contact</a></nav></div></div>
+<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a class="on" href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a href="/contact">Contact</a></nav></div></header>
 
 <header class="hero"><div class="wrap"><div class="tile">
  <div>
-  <h1 id="h1">Merge, split <span class="serif">and</span> reorder PDFs.</h1>
+  <h1 id="h1">Merge, split and reorder PDFs.</h1>
   <p class="lead" id="lead">Drop in PDFs, Word documents, spreadsheets or images. Drag pages into order, rotate or remove them, then download one PDF, just the pages you picked, or every page as its own file.</p>
   <div class="priv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Your files never leave your computer.</b> Everything happens in your browser. Nothing is uploaded, stored or sent anywhere.</span></div>
   <p class="asis">Free to use, as is. Look through the new PDF before you send it, and keep your originals. <a href="/terms#tools">Terms</a></p>
