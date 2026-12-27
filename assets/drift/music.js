@@ -17,8 +17,6 @@ function build(){
  const comp=ac.createDynamicsCompressor();out.connect(comp).connect(ac.destination);
  filter=ac.createBiquadFilter();filter.type='lowpass';filter.frequency.value=MOODS[mood].cut;filter.Q.value=.3;filter.connect(out);
  bus=ac.createGain();bus.connect(filter);
- echo=ac.createDelay(3);echo.delayTime.value=1.1;const back=ac.createGain();back.gain.value=.4;
- echo.connect(back).connect(echo);echo.connect(filter);
  /* rain or wind: filtered noise, very quiet */
  const n=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=n.getChannelData(0);let b=0;
  for(let i=0;i<d.length;i++){b=.96*b+.04*(Math.random()*2-1);d[i]=b*4}
@@ -27,6 +25,13 @@ function build(){
 }
 const HUSH={rain:.05,storm:.06,drizzle:.025,snow:.01};
 function setHush(){if(ac)hush.gain.setTargetAtTime(HUSH[weather]||.007,ac.currentTime,2)}
+/* A new tempo gets a new echo, and the old one rings out. Changing the time of a sounding echo would bend its pitch, like a tape slowing down. */
+let echoTime=0;
+function setEcho(secs){
+ if(Math.abs(secs-echoTime)<.001)return;echoTime=secs;
+ const d=ac.createDelay(3),back=ac.createGain();d.delayTime.value=secs;back.gain.value=.4;d.connect(back).connect(d);d.connect(filter);
+ const old=echo;echo=d;if(old)setTimeout(()=>old.disconnect(),20000);
+}
 function tone(type,f,t,peak,rise,hold,fall,to,detune){
  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;if(detune)o.detune.value=detune;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+rise);g.gain.setValueAtTime(peak,t+rise+hold);g.gain.setTargetAtTime(0,t+rise+hold,fall/4);
@@ -34,7 +39,7 @@ function tone(type,f,t,peak,rise,hold,fall,to,detune){
 }
 function chord(t){
  const m=MOODS[mood],beat=60/(44+16*pace),len=beat*8,c=m.chords[bar++%4];
- filter.frequency.setTargetAtTime(m.cut,t,3);echo.delayTime.setTargetAtTime(beat*.75,t,1);
+ filter.frequency.setTargetAtTime(m.cut,t,3);setEcho(beat*.75);
  tone('sine',hz(c[0]),t,.13,1.5,len-2,3,[bus]);
  for(const n of c.slice(1)){
   const late=Math.random()*.5;
