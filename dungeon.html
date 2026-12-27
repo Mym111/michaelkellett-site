@@ -558,7 +558,7 @@ function ui(){
  slot('#slWeapon',P.weapon,WEAPONS[P.weapon].name);slot('#slShield',P.shield?'buckler':null,P.shield&&'Freeze Panes Buckler');
  slot('#slArmour',P.armour?'hoodie':null,P.armour&&'Help Desk Hoodie');slot('#slKey',P.key?'note':null,P.key&&'Sticky note');
  $('#atkW').textContent=WEAPONS[P.weapon].name;
- SPELLS.forEach((s,i)=>{const b=$('#sp'+i);const k=!!P.spells[s.id];b.disabled=!k||P.fo<s.cost||state!=='play';b.innerHTML=k?`<i>${s.cost}</i>${i+1}. ${s.name}<small>${s.desc}${s.id==='nat20'&&P.nat20?' · ready':''}${s.id==='reframe'&&P.reframe?' · '+P.reframe+' left':''}</small>`:`<i></i>${i+1}. ???<small>Not learned</small>`;b.setAttribute('aria-label',k?`${s.name}, costs ${s.cost} focus: ${s.desc}`:'Spell not learned yet')});
+ SPELLS.forEach((s,i)=>{const b=$('#sp'+i);const k=!!P.spells[s.id];b.disabled=!k||P.fo<s.cost||state!=='play';b.innerHTML=k?`<i>${s.cost}</i>${i+1}. ${s.name}<small>${s.desc}${s.id==='nat20'&&P.nat20?' · ready':''}${s.id==='reframe'&&P.reframe?' · '+P.reframe+' left':''}</small>`:`<i></i>${i+1}. ???<small>Not learned</small>`;b.setAttribute('aria-label',k?`${i+1}. ${s.name}, costs ${s.cost} focus: ${s.desc}`:`${i+1}. Spell not learned yet`)});
  $('#facing').textContent=FACE[P.f];
  drawMini();
 }
