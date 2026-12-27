@@ -152,7 +152,7 @@ function weatherOver(dt,dark,amount){
    if(d.y>H){d.y=-l;d.x=rnd(-W*.2,W*1.2)}g.moveTo(d.x,d.y);g.lineTo(d.x-l*s,d.y-l)}g.stroke()}
  /* sheet lightning: one soft glow at a time, never a strobe */
  if(kind==='storm'){if((flashWait-=dt)<0){flash=1;flashWait=rnd(18,34)}if(flash>0){flash-=dt*.8;const x=W*(.2+hash(flashWait|0)*.6),s=g.createRadialGradient(x,H*.3,0,x,H*.3,W*.6);
-  s.addColorStop(0,css([214,222,250],.24*Math.max(0,flash)));s.addColorStop(1,css([214,222,250],0));g.fillStyle=s;g.fillRect(0,0,W,H*.75)}}
+  s.addColorStop(0,css([214,222,250],.24*Math.max(0,flash)));s.addColorStop(1,css([214,222,250],0));g.fillStyle=s;g.fillRect(0,0,W,H)}}
  }
  if(kind==='fog')for(let i=0;i<4;i++){const y=H*(.5+i*.1),x=W*(.5+.35*Math.sin(real*.02*(i+1)+i*2)),s=g.createRadialGradient(0,0,0,0,0,W*.8);
   s.addColorStop(0,css(mix([232,236,240],[70,88,120],dark),.34*amount));s.addColorStop(1,css([200,210,225],0));
