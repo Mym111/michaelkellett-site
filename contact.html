@@ -29,12 +29,12 @@
 <link rel="stylesheet" href="/assets/contact.css">
 <style>
 /* Same look as the home page: desk background with ridge lines, index-card tiles with tape */
-:root{--coral:#c8862a;--sun:#e8b450;--dark:#0d1320;--teal:#1f4f8a;--paper:light-dark(#fffdf6,#1b2029);--rule:light-dark(#d7e2f0,#26303f);--margin:light-dark(#e9b9a0,#5a3c2a)}
+:root{--coral:#c06c36;--sun:#e6a883;--dark:#0d1320;--teal:#1f4f8a;--paper:light-dark(#fffdf6,#1b2029);--rule:light-dark(#d7e2f0,#26303f);--margin:light-dark(#e9b9a0,#5a3c2a)}
 body{background:light-dark(#ebe6dc,#0b0e14);font-size:17px;line-height:1.5}
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .bgfx>div{position:absolute;left:0;right:0;top:0;will-change:transform}
-.bgb{height:calc(100% + 1400px);background:radial-gradient(520px 420px at 12% 260px,light-dark(#e8b45028,#e8b45016),transparent 70%),radial-gradient(600px 480px at 88% 900px,light-dark(#1f4f8a20,#2f6aa326),transparent 70%);background-size:100% 1400px;filter:blur(8px)}
-.bgl{height:calc(100% + 1000px);background:url(/assets/bg-ridges.svg) center top/1600px 1000px repeat;opacity:.25}
+.bgb{height:calc(100% + 1400px);background:radial-gradient(520px 420px at 12% 260px,light-dark(#c06c3628,#c06c3616),transparent 70%),radial-gradient(600px 480px at 88% 900px,light-dark(#1f4f8a20,#2f6aa326),transparent 70%);background-size:100% 1400px;filter:blur(8px)}
+.bgl{height:calc(100% + 1000px);background:url(/assets/bg-ridges-ochre.svg) center top/1600px 1000px repeat;opacity:.25}
 .wrap{padding:0 16px}
 /* header, as on the home page */
 header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
@@ -69,14 +69,15 @@ main{min-height:calc(100vh - 170px)}
 footer{padding:26px 0 34px}
 @media (prefers-reduced-motion:reduce){.clock i{animation:none}.me img{rotate:none}}
 </style>
+<link rel="stylesheet" href="/assets/sub.css">
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="bgb"></div><div class="bgl"></div></div>
 <header class="bar"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Sections"><a href="/services.html">Services</a><a href="/#demo">Demo</a><a href="/tools.html">Tools</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a class="on" href="/contact" aria-current="page">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
 <main class="wrap">
- <section class="talk">
-  <div><h1>Say <span class="serif">hello.</span></h1><p class="lead">Work, writing, or just a question. It comes straight to me.</p>
+ <section class="talk card">
+  <div><h1>Say hello.</h1><p class="lead">Work, writing, or just a question. It comes straight to me.</p>
    <div class="me"><img src="/me.jpg" alt="Michael Kellett" width="800" height="800"><div><p>Michael Kellett<br>Stratford, Ontario</p><a href="https://www.linkedin.com/in/michael-kellett-965a5121/">Find me on LinkedIn</a></div></div></div>
   <div>
    <!-- Shown once the form's settings are in Cloudflare (functions/api/contact.js, assets/contact.js); until then people see the email button. -->

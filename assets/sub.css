@@ -3,7 +3,7 @@
 html .desk>.t{--pad:52px;position:relative;grid-column:span 12;padding:36px 34px 34px 52px;scroll-margin-top:70px}
 html .desk>.t.w8{grid-column:span 8}html .desk>.t.w4{grid-column:span 4}
 html .desk>.t.book{--pad:36px;padding:38px 36px 34px!important}
-html .desk>.t.note{--tilt:.6deg}
+html .desk>.t.note{--tilt:.25deg}html .desk>.t.note.w4{--tilt:.6deg}
 .desk h2{font-size:clamp(26px,2.6vw,34px)}
 .desk a:focus-visible{outline:3px solid light-dark(#1f4f8a,#c06c36);outline-offset:3px}
 /* opening page */
@@ -28,3 +28,25 @@ footer .cred{display:block;margin-top:6px}
 @media(max-width:600px){.desk{gap:30px 0}html .desk>.t{--pad:44px;padding:32px 22px 28px 44px}html .desk>.t.book,html .desk>.t.note{--pad:26px;padding:34px 26px 28px!important}
  html .desk>.t.top{grid-template-columns:minmax(0,1fr);padding-right:22px}.top .pic{width:200px}.book .tl{grid-template-columns:minmax(0,1fr)}}
 html header.bar .tabs a{font:600 14.5px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none}
+/* opening page with a picture instead of a painting */
+html .desk>.t.top.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px clamp(32px,5vw,72px);padding:48px 48px 48px 52px}
+html .top.wide h1{font-size:clamp(40px,4.7vw,60px)}.top.wide .lead{margin-bottom:26px}
+.desk .sub{color:var(--mute);margin:8px 0 0}
+@media(max-width:860px){html .desk>.t.top.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){html .desk>.t.top.wide{padding:32px 20px 32px 44px}}
+/* pages that keep their own card styles: burnt ochre tape and buttons, no dot labels */
+.card::before{background-color:light-dark(#c06c3666,#c06c3650)}
+.btn{border-radius:3px}.btn.go{background:#c06c36;border-color:#c06c36;color:#0d1320}.btn.go:hover{background:#d27d45;border-color:#d27d45}
+.bar .tabs a::before{background:light-dark(#1f4f8a,#e6a883)}
+:root{--ochre:#c06c36;--y:#c06c36}
+footer a{text-underline-offset:3px}
+.talk.card{background:#15335c;transform:none}
+.legal.plain{background-image:none;transform:none}
+/* links page */
+.desk.slim{max-width:600px;margin:0 auto;padding:0 16px;gap:34px 0}
+.slim .bm{margin-top:18px}
+.rows{list-style:none;margin:10px 0 0;padding:0}.rows a{display:flex;align-items:center;gap:14px;min-height:62px;padding:8px 0;color:inherit;text-decoration:none}
+.rows li+li{border-top:1px solid var(--hair)}.rows img{width:42px;height:42px;border-radius:50%;flex:none}.rows b{display:block;font-weight:600;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rows small{display:block;font-size:14.5px;color:var(--mute)}
+.rows .arr{margin-left:auto;flex:none}.rows a:hover b{text-decoration:underline;text-underline-offset:4px}
+html .note .pals{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin-top:14px}html .note .pals li a{display:inline-flex;padding:0;min-height:48px}
+.slim~footer{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}.slim~footer a{color:inherit}
