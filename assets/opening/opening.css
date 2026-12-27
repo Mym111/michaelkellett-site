@@ -1,4 +1,4 @@
-/* Photo opening (sample): the portrait fills the screen, then shrinks into its taped print as the pages land.
+/* Photo opening: the portrait fills the screen, then shrinks into its taped print as the pages land.
    Everything is behind html.op, which the head script sets; without it the page is the ordinary home page. */
 html:not(.op) .op-only{display:none!important}
 .op .op-only{display:block}
@@ -37,8 +37,6 @@ html:not(.op) .op-only{display:none!important}
 .op .op-go{position:fixed;z-index:51;left:var(--gx,24px);bottom:max(22px,env(safe-area-inset-bottom));display:inline-flex;color:#fff6df;font-size:44px}
 /* the link's own words are invisible: the travelling copy is drawn exactly over them */
 .op-go span{color:#0000}.op-go span::after{background:#fff6df}
-/* for testing only */
-.op-again{position:fixed;right:10px;bottom:10px;z-index:40;padding:8px 12px;font:600 13px/1.2 "Hanken Grotesk",sans-serif;color:var(--ink);text-decoration:none;background:light-dark(#fffdf6,#1b2029);box-shadow:0 2px 8px #0004}.op-moving .op-again{display:none}
 .op-go:hover,.op-go:focus-visible{color:#e6a883}
 .op .op-go .pn{width:24px;height:42px;animation:opnod 2.4s ease-in-out infinite}
 .op-go:hover .pn{translate:0 4px}

@@ -1,4 +1,4 @@
-/* Photo opening (sample). Scroll position drives one number, p: 0 = portrait fills the screen, 1 = home page as usual.
+/* Photo opening. Scroll position drives one number, p: 0 = portrait fills the screen, 1 = home page as usual.
    A stand-in print (.op-card) travels from the full screen to the small portrait on the introduction page and swaps with it on arrival. */
 (()=>{
  const root=document.documentElement,SEEN='mk-opening-seen',SPOT='mk-opening-spot';
@@ -91,13 +91,11 @@
  go.addEventListener('click',ev=>{ev.preventDefault();if(still)home.scrollIntoView();else glideTo(G.run)});
 
  measure();
- if(still){p=0;draw();save(localStorage,SEEN,'1');$('.op-again').addEventListener('click',ev=>{ev.preventDefault();scrollTo(0,0)});const re=()=>{measure();draw()};addEventListener('resize',re);document.fonts&&document.fonts.ready.then(re);return}
+ if(still){p=0;draw();save(localStorage,SEEN,'1');const re=()=>{measure();draw()};addEventListener('resize',re);document.fonts&&document.fonts.ready.then(re);return}
  const jump=el=>{scrollTo({top:G.run+box(el).y-(parseFloat(getComputedStyle(el).scrollMarginTop)||0),behavior:'instant'});p=1;draw();state()};
  document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a||a===go||ev.defaultPrevented)return;
   const el=document.getElementById(a.getAttribute('href').slice(1));if(el){ev.preventDefault();history.pushState(null,'',a.getAttribute('href'));jump(el)}});
  home.addEventListener('focusin',()=>{if(p<1&&scrollY<G.run){scrollTo({top:G.run,behavior:'instant'});p=1;draw();state()}});
- /* replay link (sample only) */
- $('.op-again').addEventListener('click',ev=>{ev.preventDefault();stop();scrollTo({top:0,behavior:'instant'});p=0;draw();state()});
  addEventListener('pagehide',()=>save(sessionStorage,SPOT,Math.max(0,scrollY-G.run)));
  p=want();draw();state();
  addEventListener('scroll',wake,{passive:true});
