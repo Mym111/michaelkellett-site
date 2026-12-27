@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tool.css">
-<link rel="stylesheet" href="/assets/contact.css">
+<link rel="stylesheet" href="/assets/tool.css?v=0dfbbf73">
+<link rel="stylesheet" href="/assets/contact.css?v=bc177bb6">
 <style>
 /* Same look as the home page: desk background with ridge lines, index-card tiles with tape */
 :root{--coral:#c06c36;--sun:#e6a883;--dark:#0d1320;--teal:#1f4f8a;--paper:light-dark(#fffdf6,#1b2029);--rule:light-dark(#d7e2f0,#26303f);--margin:light-dark(#e9b9a0,#5a3c2a)}
@@ -175,7 +175,7 @@ main{padding-bottom:30px}
 @media print{.bgfx,header.bar,.hero,#course,.talk,footer,.read .btn,.read>p,.read>h2{display:none!important}.read::before{content:"AI on one page · michaelkellett.com/ai";display:block;font:400 22pt "Young Serif",Georgia,serif;margin-bottom:16pt}body{background:#fff;color:#000;color-scheme:light}.read{padding:0}.read .sheet{display:block!important;box-shadow:none;transform:none;padding:0;font-size:13pt}.read .sheet::before{display:none}.read .sheet>div{break-inside:avoid;margin-bottom:12pt}}
 @media (prefers-reduced-motion:reduce){.clock i{animation:none}}
 </style>
-<link rel="stylesheet" href="/assets/sub.css">
+<link rel="stylesheet" href="/assets/sub.css?v=9ceade85">
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="bgb"></div><div class="bgl"></div></div>
@@ -286,7 +286,7 @@ main{padding-bottom:30px}
 </main>
 
 <footer><div class="wrap">Built by Michael Kellett. You can also try my <a href="/tools">free tools</a>. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
-<script src="/assets/ai-course.js"></script>
+<script src="/assets/ai-course.js?v=3dc009ed"></script>
 <script>
 /* Stratford clock, and the same slow parallax background as the home page */
 (()=>{const c=document.getElementById('clock'),tf=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZone:'America/Toronto'}),tick=()=>c.textContent=tf.format(new Date());tick();setInterval(tick,15000);
@@ -295,6 +295,6 @@ main{padding-bottom:30px}
  const go=()=>{q=0;const y=scrollY;bl.style.transform='translate3d(0,'+(-(y*.4%1000)).toFixed(1)+'px,0)';bb.style.transform='translate3d(0,'+(-(y*.15%1400)).toFixed(1)+'px,0)'};
  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(go)},{passive:true});go();})();
 </script>
-<script src="/assets/contact.js"></script>
+<script src="/assets/contact.js?v=b8bcedd8"></script>
 </body>
 </html>

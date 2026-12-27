@@ -49,9 +49,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
 .lift .bento>.t.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/tiles.css">
+<link rel="stylesheet" href="assets/tiles.css?v=9306ee05">
 <link rel="preload" as="image" href="assets/opening/me-large.webp">
-<link rel="stylesheet" href="assets/opening/opening.css">
+<link rel="stylesheet" href="assets/opening/opening.css?v=ad35ba77">
 <script>/* The opening plays once per visitor. Links to a section skip it, ?replay forces it, and Back returns to the page as it was. */
 (()=>{const h=document.documentElement,nav=(performance.getEntriesByType('navigation')[0]||{}).type,again=/[?&]replay(&|$)/.test(location.search);let seen=null,spot=null;
 try{seen=localStorage.getItem('mk-opening-seen');spot=sessionStorage.getItem('mk-opening-spot')}catch(e){}
@@ -355,7 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div></div>
  </section>
 </main>
-<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/pages.css?v=e0f779e9">
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Michael Kellett</span><span>Favourite animal: the quokka.</span><span>Articles and more at <a href="https://mym111.com">Mym111.com</a></span><span><a href="/links/">All my links</a></span><span class="cred">Paintings: <a href="https://www.metmuseum.org/art/collection/search/436105">David</a>, <a href="https://www.metmuseum.org/art/collection/search/336228">Dürer</a>, <a href="https://www.metmuseum.org/art/collection/search/437853">Turner</a>. The Metropolitan Museum of Art (public domain).</span></div></footer>
 
 <script>
@@ -627,8 +627,8 @@ $('#yr').textContent=new Date().getFullYear();
  addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);size();
 })();
 </script>
-<script src="assets/dragon.js"></script>
-<script src="assets/opening/opening.js"></script>
-<script src="assets/story/open.js"></script>
+<script src="assets/dragon.js?v=3ac4be2e"></script>
+<script src="assets/opening/opening.js?v=dd11fef2"></script>
+<script src="assets/story/open.js?v=946a5978"></script>
 </body>
 </html>
