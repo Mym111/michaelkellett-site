@@ -33,7 +33,7 @@ function svg(id){
  const body=`M${X(0)} ${f(Y(0))}${curve(back).slice(0)}${nape}L506 254C498 274 504 296 516 322C532 352 538 384 526 410L640 416V480H0V424C40 420 80 414 ${X(0)} ${f(Y(0))}Z`;
  const tail='M118 410C84 414 48 420 34 392C22 366 40 344 60 350L58 340L82 352L62 368L62 358C48 356 42 370 50 384C62 404 88 402 118 396Z';
  const head='M484 224C486 212 492 204 500 200C486 194 466 184 450 158C470 174 488 180 506 188C494 178 482 162 478 140C492 160 508 174 524 186C532 184 540 186 546 192C556 197 564 200 574 200C582 199 590 204 594 212C596 218 594 223 590 225C576 227 562 227 548 231C562 234 574 233 586 232C586 238 580 243 572 244C558 246 546 247 534 252L528 262L520 252L510 264L504 254C494 250 484 238 484 224Z';
- return `<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dragon resting like a mountain range at dusk. The curve of its back is a chart of the odds of every total on three dice, and the fingers of its wings show the odds on two dice.">
+ return `<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dragon resting like a mountain range at dusk. The curve of its back is a chart of the odds of every total on three dice.">
  <defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1730"/><stop offset=".5" stop-color="#27406a"/><stop offset=".78" stop-color="#a4603c"/><stop offset="1" stop-color="#d08a5c"/></linearGradient>
  <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4379b4"/><stop offset="1" stop-color="#1c4273"/></linearGradient>
  <clipPath id="${id}c"><path d="M${X(0)-14} ${BASE+1}V60H${X(15)+14}V${BASE+1}Z"/></clipPath></defs>
