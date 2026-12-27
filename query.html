@@ -52,6 +52,8 @@ button,select,textarea{font:inherit;font-size:16px}
 .lead{font-size:18px;max-width:32em;margin:18px 0 22px}
 .priv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--panel);border-radius:16px;max-width:30em}
 .priv svg{flex:none;margin-top:3px}
+.asis{margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.5;color:var(--mute)}
+.asis a{color:inherit}
 .drop{border:2px dashed var(--bar2);border-radius:22px;padding:40px 28px;background:var(--panel);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
 .drop.over{border-color:var(--ochre);background:light-dark(#fbf1dd,#2a2110)}
 .drop strong{font-size:20px;display:block;margin-top:14px}
@@ -106,9 +108,10 @@ footer a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickn
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
    <span><b>Your files never leave your computer.</b> The database runs inside your browser. Nothing is uploaded, stored or sent anywhere.</span>
   </div>
+  <p class="asis">Free to use, as is. Check the answers before you rely on them, and keep your originals. <a href="/terms#tools">Terms</a></p>
  </div>
  <div>
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop CSV or Excel files here, or press Enter to choose them">
+  <div class="drop" id="drop" tabindex="0" role="button">
    <span class="ic" aria-hidden="true">SQL</span>
    <strong>Drop files here</strong>
    <span class="mute">or click to choose · .csv, .xlsx, .xls or .json · several at once is fine</span>
@@ -133,7 +136,7 @@ footer a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickn
  </section>
 </div></div></main>
 
-<footer><div class="wrap">Built by Michael Kellett. Files you add are processed only in this browser tab and are gone when you close it. Powered by <a href="https://duckdb.org/docs/api/wasm/overview">DuckDB-WASM</a> and <a href="https://sheetjs.com">SheetJS</a>. Also try the <a href="convert.html">file converter</a> and the <a href="preview.html">spreadsheet-to-report demo</a>.</div></footer>
+<footer><div class="wrap">Built by Michael Kellett. Files you add are processed only in this browser tab and are gone when you close it. Powered by <a href="https://duckdb.org/docs/api/wasm/overview">DuckDB-WASM</a> and <a href="https://sheetjs.com">SheetJS</a>. Also try the <a href="convert.html">file converter</a> and the <a href="preview.html">spreadsheet-to-report demo</a>. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">

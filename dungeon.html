@@ -67,7 +67,7 @@ button{font:inherit;color:inherit}
 .slot canvas{width:40px;height:40px;image-rendering:pixelated;background:#0d0a08}
 .slot div{font-size:12px;line-height:1.15}
 .slot small{display:block;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.slot.empty div{color:#6f6253}
+.slot.empty div{color:#948570}
 .map{display:grid;justify-items:center}
 #mini{width:100%;max-width:207px;image-rendering:pixelated;background:#0a0806;box-shadow:0 0 0 2px #000}
 .where{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
@@ -221,7 +221,7 @@ button{font:inherit;color:inherit}
   </div>
  </section>
 
- <div class="log panel" id="log" role="log" aria-live="polite" aria-label="What's happening"></div>
+ <div class="log panel" id="log" tabindex="0" role="log" aria-live="polite" aria-label="What's happening"></div>
 
  <aside class="right" aria-label="Controls">
   <div class="panel comp">
@@ -558,7 +558,7 @@ function ui(){
  slot('#slWeapon',P.weapon,WEAPONS[P.weapon].name);slot('#slShield',P.shield?'buckler':null,P.shield&&'Freeze Panes Buckler');
  slot('#slArmour',P.armour?'hoodie':null,P.armour&&'Help Desk Hoodie');slot('#slKey',P.key?'note':null,P.key&&'Sticky note');
  $('#atkW').textContent=WEAPONS[P.weapon].name;
- SPELLS.forEach((s,i)=>{const b=$('#sp'+i);const k=!!P.spells[s.id];b.disabled=!k||P.fo<s.cost||state!=='play';b.innerHTML=k?`<i>${s.cost}</i>${i+1}. ${s.name}<small>${s.desc}${s.id==='nat20'&&P.nat20?' · ready':''}${s.id==='reframe'&&P.reframe?' · '+P.reframe+' left':''}</small>`:`<i></i>${i+1}. ???<small>Not learned</small>`;b.setAttribute('aria-label',k?`${s.name}, costs ${s.cost} focus: ${s.desc}`:'Spell not learned yet')});
+ SPELLS.forEach((s,i)=>{const b=$('#sp'+i);const k=!!P.spells[s.id];b.disabled=!k||P.fo<s.cost||state!=='play';b.innerHTML=k?`<i>${s.cost}</i>${i+1}. ${s.name}<small>${s.desc}${s.id==='nat20'&&P.nat20?' · ready':''}${s.id==='reframe'&&P.reframe?' · '+P.reframe+' left':''}</small>`:`<i></i>${i+1}. ???<small>Not learned</small>`;b.setAttribute('aria-label',k?`${i+1}. ${s.name}, costs ${s.cost} focus: ${s.desc}`:`${i+1}. Spell not learned yet`)});
  $('#facing').textContent=FACE[P.f];
  drawMini();
 }
