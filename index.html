@@ -26,15 +26,15 @@
 
 <meta name="claude:search" content="A modern personal portfolio and résumé in a bento grid of tiles, coloured in ochre and its complementary blue from a dusk landscape whose ridge line is a chart. Tiles cover the person, a live spreadsheet-to-report demo, headline numbers, tools, articles, videos, 3D work, what they're doing now and contact, followed by a compact résumé. Similar to a bento-box personal site or link-in-bio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--teal:#1f4f8a;--teal-d:#15335c;--coral:#c8862a;--sun:#e8b450;--dark:#0d1320}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0a0d13);--tile:light-dark(#ffffff,#121822);--ink:light-dark(#0d1320,#eef2f8);--mute:light-dark(#5d6472,#97a1b2);--line:light-dark(#e4e6ea,#1f2836);--teal:#1f4f8a;--teal-d:#15335c;--coral:#a4501f;--sun:#c06c36;--dark:#0d1320}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1}
 a{color:inherit}
-.serif{font-family:"Young Serif",Georgia,serif;font-weight:400;font-style:normal}h1,h2,.n{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}h1 .serif,h2 .serif{color:var(--coral,#c8862a)}
+.serif{font-family:"Young Serif",Georgia,serif;font-weight:400;font-style:normal}h1,h2,.n{font-family:"Young Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em}h1 .serif,h2 .serif{color:var(--coral,#a4501f)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .mute{color:var(--mute)}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;font-size:16px;font-family:inherit;cursor:pointer}
@@ -42,8 +42,8 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .bgfx>div{position:absolute;left:0;right:0;top:0;will-change:transform}
-.bgb{height:calc(100% + 1400px);background:radial-gradient(520px 420px at 12% 260px,light-dark(#e8b45028,#e8b45016),transparent 70%),radial-gradient(600px 480px at 88% 900px,light-dark(#1f4f8a20,#2f6aa326),transparent 70%);background-size:100% 1400px;filter:blur(8px)}
-.bgl{height:calc(100% + 1000px);background:url(assets/bg-ridges.svg) center top/1600px 1000px repeat;opacity:.4}
+.bgb{height:calc(100% + 1400px);background:radial-gradient(520px 420px at 12% 260px,light-dark(#c06c3628,#c06c3616),transparent 70%),radial-gradient(600px 480px at 88% 900px,light-dark(#1f4f8a20,#2f6aa326),transparent 70%);background-size:100% 1400px;filter:blur(8px)}
+.bgl{height:calc(100% + 1000px);background:url(assets/bg-ridges-ochre.svg) center top/1600px 1000px repeat;opacity:.4}
 @media(prefers-color-scheme:dark){.bgl{opacity:.28}}
 .lift .bento>.t{opacity:0;translate:0 18px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .2s}
 .lift .bento>.t.in{opacity:1;translate:0 0}
@@ -107,39 +107,6 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .wx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 2s}
 .wx.on{opacity:1}
 </style>
-<main class="wrap bento" id="top">
- <section class="t s7 hi">
-  <div class="k">Hi, I'm Michael</div>
-  <h1>Data, <span class="serif">and</span> the stories inside it.</h1>
-  <p><b>Business intelligence analyst</b> by day: Power BI, Fabric and the automation behind them. Writer and storyteller the rest of the time, from articles to the tabletop worlds on Mym's Well. I studied psychology and philosophy, so it's always been about people: the numbers they leave behind and the stories they tell.</p>
-  <div class="acts"><a class="pill solid" href="preview.html">Try my data demo →</a><a class="pill" href="/contact">Say hello</a></div>
- </section>
- <figure class="t s5 art" style="margin:0">
-  <svg id="paint" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ascending Ridge: a landscape whose sky follows the real time of day and weather where you are, and whose near ridge is a live line chart">
-   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#182c4a"/><stop id="sk1" offset=".62" stop-color="#cf8a3a"/><stop id="sk2" offset="1" stop-color="#e8b450"/></linearGradient>
-    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop id="lk0" offset="0" stop-color="#2f6aa3"/><stop offset="1" stop-color="#15335c"/></linearGradient>
-    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-   </defs>
-   <rect width="640" height="520" fill="url(#sky)"/>
-   <g id="stars"></g>
-   <g transform="translate(0,40)">
-    <circle id="sun" cx="452" cy="214" r="46" fill="#fbe6b0"/>
-    <g stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="3 6"><path d="M0 120H640M0 180H640M0 240H640"/></g>
-    <path id="h1" d="M0 250 C70 210 120 225 180 200 S300 150 360 190 S470 230 540 195 S610 175 640 185V480H0Z" fill="#4b6f98"/>
-    <path id="h2" d="M0 290 C90 260 150 275 230 250 S370 240 440 262 S560 280 640 250V480H0Z" fill="#2c5583"/>
-    <rect y="318" width="640" height="162" fill="url(#lake)"/>
-    <g id="refl" fill="#fbe6b0"><rect x="410" y="334" width="84" height="3" rx="1.5"/><rect x="426" y="348" width="52" height="3" rx="1.5"/><rect x="438" y="362" width="30" height="3" rx="1.5"/></g>
-        <path id="ridge" fill="#0f2542"/>
-    <g fill="#0f2542"><path d="M92 352l10-34 10 34zM104 350l8-26 8 26z"/></g>
-    <polyline id="line" fill="none" stroke="#e8b450" stroke-width="3" stroke-linejoin="round"/>
-    <g id="dots" fill="#0f2542" stroke="#e8b450" stroke-width="3"></g>
-   </g>
-  </svg>
-  <canvas class="wx" id="wx" aria-hidden="true"></canvas>
-  <figcaption class="cap"><b>Ascending Ridge</b><button type="button" id="day" class="dayb">Watch a day ↻</button><span class="cm"><span id="phase">live</span><span id="wxCap"></span></span></figcaption>
- </figure>
-
 <style>
 .me{padding:0;border:0;min-height:300px;background:var(--teal-d)}
 .me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
@@ -157,24 +124,10 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 @media(max-width:600px){.demo{grid-template-columns:minmax(0,1fr)}}
 .stat .n{font-size:clamp(48px,5.2vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .stat p{margin:10px 0 0;color:var(--mute)}
-.stat.sun{background:var(--sun);color:var(--dark);border:0}.stat.sun p,.stat.sun .k{color:#4a3a14}
-.stat.coral{background:var(--coral);color:var(--dark);border:0}.stat.coral p,.stat.coral .k{color:#3d2608}.stat.coral .k::before,.stat.sun .k::before{background:var(--dark)}
-</style>
- <figure class="t s3 me" style="margin:0">
-  <img src="me.jpg" alt="Michael Kellett" width="800" height="800">
-  <figcaption><b>That's me.</b> Stratford, Ontario</figcaption>
- </figure>
- <a class="t s6 demo" id="demo" href="preview.html">
-  <div>
-   <div class="k">Live demo</div>
-   <h2>Drop in a spreadsheet. Get a report back.</h2>
-   <p>Trends, drivers, customer concentration and a data quality check in about ten seconds. Your file never leaves your browser.</p>
-   <span class="go">Open the analyser →</span>
-  </div>
-  <div class="spark" aria-hidden="true"><div class="d" id="spD">Sales · sample data</div><div class="v" id="spV">—</div><svg id="sp" viewBox="0 0 300 90" preserveAspectRatio="none"></svg></div>
- </a>
- <div class="t s3 stat sun"><div class="k">Certifications</div><div class="n">87</div><p>Power BI, Fabric, SQL, AI, leadership, writing and psychology. I like learning things properly.</p></div>
-<style>
+.stat.sun{background:var(--sun);color:var(--dark);border:0}.stat.sun p,.stat.sun .k{color:#0d1320}
+.stat.coral{background:var(--coral);color:var(--dark);border:0}.stat.coral p,.stat.coral .k{color:#0d1320}.stat.coral .k::before,.stat.sun .k::before{background:var(--dark)}
+
+
 .shopd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;text-decoration:none;color:inherit}
 .shopd p{color:var(--mute);margin:12px 0 18px;max-width:34em}
 .shopd h2{font-size:clamp(26px,3vw,36px)}
@@ -185,12 +138,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .shopd .mini small{display:block;font:600 12px "Hanken Grotesk",sans-serif;color:#6c645a;margin-top:5px}
 .shopd:hover .mini{rotate:0deg}
 @media(max-width:700px){.shopd{grid-template-columns:minmax(0,1fr)}}
-</style>
- <a class="t s12 shopd" id="shop" href="shop.html">
-  <div><div class="k">Live demo · shop websites</div><h2>Build a shop <span class="serif">in a</span> minute.</h2><p>Type in a shop name, products and prices, pick your colours, and watch a small online store build itself as you go. Then try it like a customer, on a computer or a phone.</p><span class="pill solid">Try the shop builder →</span></div>
-  <div class="mini" aria-hidden="true"><b>Ridge &amp; Kiln <span>Cart 2</span></b><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 34h38v30a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z' fill='%23b5653a'/%3E%3Cpath d='M66 42h6a8 8 0 0 1 0 16h-6' fill='none' stroke='%23b5653a' stroke-width='5'/%3E%3C/svg%3E&quot;)"></i><small>Morning mug · $34</small></div><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M42 20h16v8c0 4 12 10 12 26 0 14-8 24-20 24S30 68 30 54c0-16 12-22 12-26z' fill='%23b5653a'/%3E%3C/svg%3E&quot;)"></i><small>Bud vase · $42</small></div><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 46h60c0 18-14 30-30 30S20 64 20 46z' fill='%23b5653a'/%3E%3Cellipse cx='50' cy='46' rx='30' ry='6' fill='%23b5653a'/%3E%3C/svg%3E&quot;)"></i><small>Serving bowl · $58</small></div></div>
- </a>
-<style>
+
+
 .tools{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1.1fr));gap:14px;align-items:stretch;padding:22px}
 .tools .intro{padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .tools .k{margin:0 0 8px}
@@ -205,11 +154,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .tools .all{font-weight:700;text-decoration-color:var(--coral);text-decoration-thickness:2px}
 @media(max-width:980px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools .intro{grid-column:1/-1}}
 @media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr)}}
-</style>
- <div class="t s12 tools" id="tools"><div class="intro"><div><div class="k">Free tools · nothing leaves your browser</div><h2>Useful tools, <span class="serif">free.</span></h2></div><a class="all" href="tools.html">See all free tools →</a></div><a class="ft y" href="preview.html"><b>Spreadsheet to report</b><span>Drop in a sheet, get a one-page report with charts.</span><i>Try it →</i></a><a class="ft" href="pdf.html#convert"><b>Convert to PDF</b><span>Turn Word files, spreadsheets and photos into one PDF.</span><i>Open →</i></a><a class="ft" href="ocr.html"><b>Text from image</b><span>Copy the words out of a screenshot, photo or scan.</span><i>Open →</i></a></div>
- <div class="t s3 stat coral"><div class="k">Before BI</div><div class="n">11 yrs</div><p>IT specialist and data analyst at Impres Pharma.</p></div>
 
-<style>
+
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{padding:7px 14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:500}
 .chips.data span:nth-child(-n+3){background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -217,11 +163,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .now ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .now li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
 .now li b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--bg);border:1px solid var(--line);font-size:14px}
-</style>
- <div class="t s5"><div class="k">Data toolkit</div><div class="chips data" id="dataChips"></div><div class="k" style="margin-top:22px">Creative toolkit</div><div class="chips cr" id="crChips"></div></div>
- <div class="t s4 now"><div class="k">Currently</div><ul id="now"></ul></div>
 
-<style>
+
 .wrh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .wrh .k{margin:0}
 .wrh img{width:56px;height:56px;flex:none;filter:drop-shadow(0 3px 6px #0003)}
@@ -236,10 +179,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid span{position:absolute;inset:auto auto 10px 10px;background:#0c1112cc;color:#fff;font-size:13px;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 .vid::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-40%,-50%);border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;filter:drop-shadow(0 2px 6px #0008)}
-</style>
- <div class="t s7 wr" id="writing"><div class="wrh"><img src="mym111-logo.webp" width="56" height="56" alt="Mym111 logo"><div class="k">Writing · on Mym111</div></div><ol id="arts"></ol><a class="pill" style="margin-top:18px" href="https://mym111.com/blog/">All articles</a></div>
- <div class="t s5"><div class="k">Video & 3D</div><div class="vids" id="vids"></div><a class="pill" style="margin-top:16px" href="https://www.youtube.com/channel/UC7XkWT21eS0eCG8sJqH46zw">YouTube channel</a></div>
-<style>
+
+
 .mw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
 .mw h2{font-size:clamp(28px,3.2vw,38px)}
 .mwt{display:flex;align-items:center;gap:14px}
@@ -267,10 +208,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .mw li .tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
 @media(max-width:980px){.mw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.mw ol{grid-template-columns:minmax(0,1fr)}}
-</style>
- <section class="t s12 mw" aria-labelledby="mwH"><div class="intro"><div class="k">Writing · on Mym's Well</div><div class="mwt"><img src="mymswell-logo.webp" width="64" height="64" alt="Mym's Well logo"><h2 id="mwH">Mym's <span class="serif">Well</span></h2></div><p>A tabletop RPG and storytelling blog I run.</p><a class="pill" href="https://mymswell.com/">Visit Mym's Well</a><a class="cdoor" href="dungeon.html" title="Enter?" aria-label="A small dungeon door. Enter Legacy Crypt, a tiny game"><svg viewBox="0 0 22 26" aria-hidden="true"><circle class="glow" cx="2" cy="9" r="5" fill="#ffb02e"/><rect x="1" y="10" width="2" height="4" fill="#5b3a22"/><rect class="flame" x="1" y="7" width="2" height="3" fill="#ffb02e"/><rect class="flame" x="1.5" y="8" width="1" height="1" fill="#fff1b8"/><path d="M5 26V8h1V6h1V5h2V4h4v1h2v1h1v2h1v18z" fill="#6b5d50"/><path d="M6 10h4v3H6zM12 10h4v3h-4zM6 15h3v3H6zM14 15h2v3h-2zM6 20h4v3H6zM12 20h4v3h-4zM8 6h6v2H8z" fill="#7d6e60"/><path d="M8 26V10h1V9h1V8h2v1h1v1h1v16z" fill="#0b0806"/><g class="shut"><path d="M8 26V10h1V9h1V8h2v1h1v1h1v16z" fill="#7a4f2a"/><rect x="10" y="9" width="1" height="17" fill="#5e3b1e"/><rect x="12" y="10" width="1" height="16" fill="#5e3b1e"/><rect x="8" y="13" width="6" height="1" fill="#3b3b40"/><rect x="8" y="21" width="6" height="1" fill="#3b3b40"/><rect x="12" y="17" width="1" height="1" fill="#e8b450"/></g><g class="open"><rect x="8" y="10" width="1" height="16" fill="#7a4f2a"/><g class="eyes"><rect x="10" y="16" width="1" height="1" fill="#ffd23f"/><rect x="12" y="16" width="1" height="1" fill="#ffd23f"/></g></g></svg><span>enter?</span></a></div><ol id="mwPosts" aria-label="Latest posts on Mym's Well"></ol></section>
 
-<style>
+
 /* Instagram: a few chosen photos, pinned like prints. Photos live in assets/ig/; each links to its post. */
 .ig{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center}
 .ig h2{font-size:clamp(28px,3.2vw,38px)}
@@ -286,10 +225,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .ig .cap{display:block;margin-top:8px;font-family:"Young Serif",serif;font-size:14px;line-height:1.25;color:var(--ink)}
 @media(max-width:980px){.ig{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.ig ol{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;padding:14px 6px 18px;margin:0 -6px;scroll-snap-type:x mandatory;scrollbar-width:thin}.ig li{scroll-snap-align:start}}
-</style>
- <section class="t s12 ig" id="insta" aria-labelledby="igH"><div class="intro"><div class="k">Off the clock · on Instagram</div><h2 id="igH">The frog <span class="serif">and</span> the mushroom</h2><p>A few of my favourite posts.</p><a class="pill" href="https://www.instagram.com/thefrogandthemushroom/">See more on Instagram ↗</a></div><ol id="igPosts" aria-label="Some of my Instagram posts"></ol></section>
 
-<style>
+
 .game[hidden]{display:none!important}
 .game{background:var(--teal-d);color:#eef3fb;border:0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:center}
 .game .k{color:#b7c9e6}.game .k::before{background:var(--sun)}
@@ -300,20 +237,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .game .pill{color:#fff}
 .game p.tag{font-size:clamp(22px,2.4vw,30px);color:#f2d9a8;margin:16px 0 0;line-height:1.15}
 @media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.game .frame{max-width:340px;justify-self:center}}
-</style>
- <!-- STARLESS tile: hidden until the game has voice actors. Remove "hidden" to bring it back. -->
- <section class="t s12 game" id="game" hidden>
-  <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/JZPuDGx6rkI" title="STARLESS official trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-  <div>
-   <div class="k">Featured · my game · coming soon</div>
-   <h2>STARLESS</h2>
-   <p class="tag"><span class="serif">Once, every star had a name. The Warden made us forget.</span></p>
-   <p>A space match-3 where every swap keeps your ship alive.</p>
-   <a class="pill" href="https://youtube.com/shorts/JZPuDGx6rkI">Watch on YouTube ↗</a>
-  </div>
- </section>
 
-<style>
+
 .cv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px}
 .job{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .job .when{font-size:14px;font-weight:600;color:var(--mute)}
@@ -325,7 +250,7 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .side .sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .side .sh h3{font-size:22px;letter-spacing:-.02em}
 .side .badge{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;flex:none}
-.edcard{padding:22px;border-radius:22px;background:light-dark(#fbf1dd,#241c0e);border:1px solid light-dark(#f0dcae,#3a2d14)}
+.edcard{padding:22px;border-radius:22px;background:light-dark(#f8ebdf,#2a1b12);border:1px solid light-dark(#e6c4a8,#4a2c1a)}
 .edcard .badge{background:var(--sun);color:var(--dark)}
 .edu{padding:0;margin:0;display:grid;gap:12px}
 .edu li{list-style:none;display:grid;gap:2px;padding-left:14px;border-left:3px solid var(--sun)}
@@ -345,20 +270,8 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .allc li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 @media(max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
-</style>
- <section class="t s12" id="resume">
-  <div class="k" style="justify-content:space-between;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px">Résumé</span><a class="pill" style="color:var(--ink)" href="Michael-Kellett-Resume.pdf" download>Download PDF ↓</a></div>
-  <div class="cv">
-   <div id="jobs"></div>
-   <div class="side">
-    <div class="edcard"><div class="sh"><span class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Education</h3></div><ul class="edu" id="edu"></ul></div>
-    <div class="cecard"><div class="sh"><span class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><h3>Certification highlights</h3></div><ul class="hi" id="certs"></ul></div>
-    <details class="allc"><summary>View all 87 certifications</summary><ul id="allCerts"></ul></details>
-   </div>
-  </div>
- </section>
 
-<style>
+
 .contact{background:var(--teal-d);color:#eef3fb;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
 .contact h2{font-size:clamp(40px,6vw,80px);line-height:.95}
 .contact .k{color:#b7c9e6}
@@ -371,16 +284,85 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 footer{padding:20px 0 34px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 2.5" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>
+<main class="wrap bento" id="top">
+ <section class="t s7 hi"><div class="k">Hi, I'm Michael</div><h1>Data, and the stories inside it.</h1>
+  <p><b>Business intelligence analyst</b> by day: Power BI, Fabric and the automation behind them. Writer and storyteller the rest of the time, from articles to the tabletop worlds on Mym's Well. I studied psychology and philosophy, so it's always been about people: the numbers they leave behind and the stories they tell.</p>
+  <div class="go2"><a class="bm " href="preview.html"><span>Try my data demo</span></a><a class="hand" href="/contact"><span>say hello</span><svg class="pn" viewBox="0 0 50 26" aria-hidden="true"><g filter="url(#pencil)"><path d="M3 13C16 9 30 10 45 12M44 13C30 12 17 11 4 15M34 4C38 8 42 10 46 12M46 12C41 14 37 18 35 22"/></g></svg></a></div></section>
+ <figure class="t s5 art" style="margin:0">
+  <svg id="paint" viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ascending Ridge: a landscape whose sky follows the real time of day and weather where you are, and whose near ridge is a live line chart">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#182c4a"/><stop id="sk1" offset=".62" stop-color="#cf8a3a"/><stop id="sk2" offset="1" stop-color="#e8b450"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop id="lk0" offset="0" stop-color="#2f6aa3"/><stop offset="1" stop-color="#15335c"/></linearGradient>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   <rect width="640" height="520" fill="url(#sky)"/>
+   <g id="stars"></g>
+   <g transform="translate(0,40)">
+    <circle id="sun" cx="452" cy="214" r="46" fill="#fbe6b0"/>
+    <g stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="3 6"><path d="M0 120H640M0 180H640M0 240H640"/></g>
+    <path id="h1" d="M0 250 C70 210 120 225 180 200 S300 150 360 190 S470 230 540 195 S610 175 640 185V480H0Z" fill="#4b6f98"/>
+    <path id="h2" d="M0 290 C90 260 150 275 230 250 S370 240 440 262 S560 280 640 250V480H0Z" fill="#2c5583"/>
+    <rect y="318" width="640" height="162" fill="url(#lake)"/>
+    <g id="refl" fill="#fbe6b0"><rect x="410" y="334" width="84" height="3" rx="1.5"/><rect x="426" y="348" width="52" height="3" rx="1.5"/><rect x="438" y="362" width="30" height="3" rx="1.5"/></g>
+        <path id="ridge" fill="#0f2542"/>
+    <g fill="#0f2542"><path d="M92 352l10-34 10 34zM104 350l8-26 8 26z"/></g>
+    <polyline id="line" fill="none" stroke="#e8b450" stroke-width="3" stroke-linejoin="round"/>
+    <g id="dots" fill="#0f2542" stroke="#e8b450" stroke-width="3"></g>
+   </g>
+  </svg>
+  <canvas class="wx" id="wx" aria-hidden="true"></canvas>
+  <figcaption class="cap"><b>Ascending Ridge</b><button type="button" id="day" class="dayb">Watch a day ↻</button><span class="cm"><span id="phase">live</span><span id="wxCap"></span></span></figcaption>
+ </figure>
+ <figure class="t s3 me" style="margin:0">
+  <img src="me.jpg" alt="Michael Kellett" width="800" height="800">
+  <figcaption><b>That's me.</b> Stratford, Ontario</figcaption>
+ </figure>
+ <section class="t s9 book fig2" id="demo"><div><h2>Drop in a spreadsheet. Get a report back.</h2><p>Trends, drivers, customer concentration and a data quality check in about ten seconds. Your file never leaves your browser.</p><a class="bm " href="preview.html"><span>Open the analyser</span></a></div>
+  <figure class="fig"><div class="spark" aria-hidden="true"><div class="d" id="spD">Sales · sample data</div><div class="v" id="spV">—</div><svg id="sp" viewBox="0 0 300 90" preserveAspectRatio="none"></svg></div><figcaption><b>Fig. 1</b> A line from a finished report.</figcaption></figure></section>
+ <section class="t s7 book shop2" id="shop"><h2>Build a shop in a minute.</h2><p>Type in a shop name, products and prices, pick your colours, and watch a small online store build itself as you go.</p><figure class="fig shopd">  <div class="mini" aria-hidden="true"><b>Ridge &amp; Kiln <span>Cart 2</span></b><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 34h38v30a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z' fill='%23b5653a'/%3E%3Cpath d='M66 42h6a8 8 0 0 1 0 16h-6' fill='none' stroke='%23b5653a' stroke-width='5'/%3E%3C/svg%3E&quot;)"></i><small>Morning mug · $34</small></div><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M42 20h16v8c0 4 12 10 12 26 0 14-8 24-20 24S30 68 30 54c0-16 12-22 12-26z' fill='%23b5653a'/%3E%3C/svg%3E&quot;)"></i><small>Bud vase · $42</small></div><div><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 46h60c0 18-14 30-30 30S20 64 20 46z' fill='%23b5653a'/%3E%3Cellipse cx='50' cy='46' rx='30' ry='6' fill='%23b5653a'/%3E%3C/svg%3E&quot;)"></i><small>Serving bowl · $58</small></div></div>
+<figcaption><b>Fig. 2</b> A sample shop, made with the builder.</figcaption></figure><a class="bm " href="shop.html"><span>Try the shop builder</span></a></section>
+ <section class="t s5 note" id="tools"><h2>Useful tools, free</h2><p>Nothing you open leaves your browser.</p><ul>
+  <li><a href="preview.html"><svg class="pn" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#pencil)"><path d="M6 5L7 42M5 41L44 42M7 42L43 40"/><path d="M13 40V27L19 26 20 40M25 40V19L31 18 32 40M37 40V10L42 9 43 40"/><path class="h" d="M14 38L19 30M14 33L18 28M26 38L31 28M26 31L31 22M38 38L42 28M38 30L42 20M38 22L42 13"/><path d="M8 24C16 20 24 14 38 4M32 4L39 4 37 10"/></g></svg><span><b>Spreadsheet to report</b>one page, with charts</span></a></li><li><a href="pdf.html#convert"><svg class="pn" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#pencil)"><path d="M10 5L30 4 40 14 39 44 9 43 10 5M11 6L10 43M30 4L30 15 40 14"/><path d="M16 21L33 20M16 27L34 27M15 33L32 32M16 38L26 38"/></g></svg><span><b>Convert to PDF</b>Word, sheets and photos into one file</span></a></li><li><a href="ocr.html"><svg class="pn" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#pencil)"><path d="M4 24C12 11 34 10 44 24C34 37 13 37 4 24M5 23C14 13 33 12 43 25"/><path d="M24 16C31 16 32 31 24 31S16 17 24 16M23 21C27 20 28 27 24 27S20 22 23 21"/><path class="h" d="M21 24L25 20M21 27L27 21M23 28L28 23"/><path d="M8 12L5 8M17 8L15 3M29 8L31 3M39 12L43 8"/></g></svg><span><b>Text from image</b>copy the words out of a photo or scan</span></a></li></ul><a class="hand" href="tools.html"><span>see all the free tools</span><svg class="pn" viewBox="0 0 50 26" aria-hidden="true"><g filter="url(#pencil)"><path d="M3 13C16 9 30 10 45 12M44 13C30 12 17 11 4 15M34 4C38 8 42 10 46 12M46 12C41 14 37 18 35 22"/></g></svg></a></section>
+ <section class="t s12 gilt spread" id="writing"><figure class="pic"><img src="assets/art/socrates.webp" width="1300" height="846" loading="lazy" alt="Socrates on his prison bed, pointing upward as he reaches for the cup of poison while his friends grieve"><figcaption>Jacques Louis David, <i>The Death of Socrates</i>, 1787</figcaption></figure><div class="wr"><div class="wrh"><img src="mym111-logo.webp" width="56" height="56" alt="Mym111 logo"><h2>Writing on Mym111</h2></div><ol id="arts"></ol><a class="bm " href="https://mym111.com/blog/"><span>Read all the articles</span></a></div></section>
+ <section class="t s4"><h3>Data toolkit</h3><div class="chips" id="dataChips"></div><h3 style="margin-top:32px">Creative toolkit</h3><div class="chips" id="crChips"></div></section>
+ <section class="t s3 note cur"><h2>Currently</h2><ul><li><svg class="pn" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#pencil)"><path d="M6 5L7 42M5 41L44 42M7 42L43 40"/><path d="M13 40V27L19 26 20 40M25 40V19L31 18 32 40M37 40V10L42 9 43 40"/><path class="h" d="M14 38L19 30M14 33L18 28M26 38L31 28M26 31L31 22M38 38L42 28M38 30L42 20M38 22L42 13"/><path d="M8 24C16 20 24 14 38 4M32 4L39 4 37 10"/></g></svg><span>Building Power BI reports and Fabric pipelines at OTIP</span></li><li><svg class="pn" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#pencil)"><path d="M44 3C26 6 14 18 10 38M44 3C44 18 32 30 13 31M43 4C30 14 18 24 8 45M7 45C10 44 14 45 18 44"/><path class="h" d="M34 9L36 15M28 13L31 20M22 19L25 26M18 25L19 29"/></g></svg><span>Writing about BI, AI and art history on Mym111</span></li><li><svg class="pn" viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#pencil)"><path d="M24 3L43 13 42 35 24 45 5 34 6 13 24 3M24 3L42 14"/><path d="M24 12L37 32 11 32 24 12M24 3V12M43 13L37 32 42 35M6 13L11 32 5 34M24 45L37 32M24 45L11 32M6 13L24 12 43 13"/><path class="h" d="M7 18L10 30M8 24L9 31M41 18L38 29"/></g></svg><span>Making small games and tabletop worlds after hours</span></li></ul><ul id="now" hidden></ul></section>
+ <section class="t s5"><h3>Video and 3D</h3><div class="vids" id="vids"></div><a class="hand" href="https://www.youtube.com/channel/UC7XkWT21eS0eCG8sJqH46zw"><span>more on YouTube</span><svg class="pn" viewBox="0 0 50 26" aria-hidden="true"><g filter="url(#pencil)"><path d="M3 13C16 9 30 10 45 12M44 13C30 12 17 11 4 15M34 4C38 8 42 10 46 12M46 12C41 14 37 18 35 22"/></g></svg></a></section>
+ <section class="t s12 gilt spread flip" id="well" aria-labelledby="mwH"><div class="mw2"><div class="mwt"><img src="mymswell-logo.webp" width="64" height="64" alt="Mym's Well logo"><h2 id="mwH">Mym's Well</h2></div><p>A tabletop RPG and storytelling blog I run.</p><ol id="mwPosts" aria-label="Latest posts on Mym's Well"></ol></div><figure class="pic"><img src="assets/art/harvesters-page.webp" width="1300" height="953" loading="lazy" alt="Harvest workers cutting wheat and eating lunch under a tree, with a wide valley behind them"><figcaption>Pieter Bruegel the Elder, <i>The Harvesters</i>, 1565</figcaption></figure><a class="bm " href="https://mymswell.com/"><span>Visit Mym's Well</span></a><a class="cdoor" href="dungeon.html" title="Enter?" aria-label="A small dungeon door. Enter Legacy Crypt, a tiny game"><svg viewBox="0 0 22 26" aria-hidden="true"><circle class="glow" cx="2" cy="9" r="5" fill="#ffb02e"/><rect x="1" y="10" width="2" height="4" fill="#5b3a22"/><rect class="flame" x="1" y="7" width="2" height="3" fill="#ffb02e"/><rect class="flame" x="1.5" y="8" width="1" height="1" fill="#fff1b8"/><path d="M5 26V8h1V6h1V5h2V4h4v1h2v1h1v2h1v18z" fill="#6b5d50"/><path d="M6 10h4v3H6zM12 10h4v3h-4zM6 15h3v3H6zM14 15h2v3h-2zM6 20h4v3H6zM12 20h4v3h-4zM8 6h6v2H8z" fill="#7d6e60"/><path d="M8 26V10h1V9h1V8h2v1h1v1h1v16z" fill="#0b0806"/><g class="shut"><path d="M8 26V10h1V9h1V8h2v1h1v1h1v16z" fill="#7a4f2a"/><rect x="10" y="9" width="1" height="17" fill="#5e3b1e"/><rect x="12" y="10" width="1" height="16" fill="#5e3b1e"/><rect x="8" y="13" width="6" height="1" fill="#3b3b40"/><rect x="8" y="21" width="6" height="1" fill="#3b3b40"/><rect x="12" y="17" width="1" height="1" fill="#e8b450"/></g><g class="open"><rect x="8" y="10" width="1" height="16" fill="#7a4f2a"/><g class="eyes"><rect x="10" y="16" width="1" height="1" fill="#ffd23f"/><rect x="12" y="16" width="1" height="1" fill="#ffd23f"/></g></g></svg><span>enter?</span></a></section>
+ <section class="t s12 ig" id="insta" aria-labelledby="igH"><div class="intro"><h2 id="igH">The frog and the mushroom</h2><p>A few of my favourite Instagram posts.</p><a class="hand" href="https://www.instagram.com/thefrogandthemushroom/"><span>more on Instagram</span><svg class="pn" viewBox="0 0 50 26" aria-hidden="true"><g filter="url(#pencil)"><path d="M3 13C16 9 30 10 45 12M44 13C30 12 17 11 4 15M34 4C38 8 42 10 46 12M46 12C41 14 37 18 35 22"/></g></svg></a></div><ol id="igPosts" aria-label="Some of my Instagram posts"></ol></section>
+ <!-- STARLESS tile: hidden until the game has voice actors. Remove "hidden" to bring it back. -->
+ <section class="t s12 game" id="game" hidden>
+  <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/JZPuDGx6rkI" title="STARLESS official trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div>
+   <div class="k">Featured · my game · coming soon</div>
+   <h2>STARLESS</h2>
+   <p class="tag"><span class="serif">Once, every star had a name. The Warden made us forget.</span></p>
+   <p>A space match-3 where every swap keeps your ship alive.</p>
+   <a class="pill" href="https://youtube.com/shorts/JZPuDGx6rkI">Watch on YouTube ↗</a>
+  </div>
+ </section>
+ <section class="t s12 book res" id="resume">
+  <div class="rh"><h2>Résumé</h2></div>
+  <div class="cv">
+   <div><div id="jobs"></div><a class="bm " href="Michael-Kellett-Resume.pdf" download=""><span>Download the PDF</span></a><figure class="pic"><img src="assets/art/melencolia.webp" width="800" height="1039" loading="lazy" alt="Engraving of a winged figure sitting in thought among tools, a many-sided solid and a magic square"><figcaption>Albrecht Dürer, <i>Melencolia I</i>, 1514</figcaption></figure></div>
+   <div class="side">
+    <div class="edcard"><div class="sh"><span class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Education</h3></div><ul class="edu" id="edu"></ul></div>
+    <div class="cecard"><div class="sh"><span class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><h3>Certification highlights</h3></div><ul class="hi" id="certs"></ul></div>
+    <details class="allc"><summary>View all 87 certifications</summary><ul id="allCerts"></ul></details>
+   </div>
+  </div>
+ </section>
  <section class="t s12 contact" id="contact">
-  <div><div class="k">Contact</div><h2>Got data, words <span class="serif">or</span> pictures that need work?</h2></div>
+  <figure class="pic"><img src="assets/art/turner.webp" width="1300" height="966" loading="lazy" alt="Venice in bright hazy light, boats and gondolas on green water under a huge sky"><figcaption>J.M.W. Turner, <i>Venice, from the Porch of Madonna della Salute</i>, ca. 1835</figcaption></figure><div class="cr"><h2>Got data, words or pictures that need work?</h2>
   <div class="cl">
    <button type="button" id="copy"><span><small>Email · tap to copy</small><br><span class="em">hello@michaelkellett.com</span></span><span id="copied">⧉</span></button>
    <a href="/contact"><span><small>Or use the form</small><br>Send a message</span><span>→</span></a>
    <a id="li" href="https://www.linkedin.com/in/michael-kellett-965a5121/"><span><small>LinkedIn</small><br>Michael Kellett</span><span>↗</span></a>
-  </div>
+  </div></div>
  </section>
 </main>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Michael Kellett</span><span>Favourite animal: the quokka.</span><span>Articles and more at <a href="https://mym111.com">Mym111.com</a></span><span><a href="/links/">All my links</a></span></div></footer>
+<link rel="stylesheet" href="assets/pages.css">
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Michael Kellett</span><span>Favourite animal: the quokka.</span><span>Articles and more at <a href="https://mym111.com">Mym111.com</a></span><span><a href="/links/">All my links</a></span><span class="cred">Paintings: <a href="https://www.metmuseum.org/art/collection/search/436105">David</a>, <a href="https://www.metmuseum.org/art/collection/search/435809">Bruegel</a>, <a href="https://www.metmuseum.org/art/collection/search/336228">Dürer</a>, <a href="https://www.metmuseum.org/art/collection/search/437853">Turner</a>. The Metropolitan Museum of Art (public domain).</span></div></footer>
 
 <script>
 {
@@ -440,7 +422,7 @@ const pts=[21,19,18.6,21.5,24.5,28.7,40.9,26.2,22.6,26.7,24.8,25,24.6,24,22,27.8
 const sp=$('#sp');
 const draw=k=>{const a=pts.slice(0,k),mx=Math.max(...pts),mn=Math.min(...pts),X=i=>i/(pts.length-1)*300,Y=v=>84-(v-mn)/(mx-mn)*76;
  const d=a.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
- sp.innerHTML=`<polyline points="0,90 ${d} ${X(a.length-1)},90" fill="#e8b45022" stroke="none"/><polyline points="${d}" fill="none" stroke="#e8b450" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+ sp.innerHTML=`<polyline points="0,90 ${d} ${X(a.length-1)},90" fill="#d98a5822" stroke="none"/><polyline points="${d}" fill="none" stroke="#d98a58" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
  $('#spV').textContent=a[a.length-1].toFixed(1)+'K';};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce)draw(pts.length);else{let k=2;draw(k);const iv=setInterval(()=>{draw(++k);if(k>=pts.length)clearInterval(iv)},90)}

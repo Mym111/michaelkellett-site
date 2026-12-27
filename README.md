@@ -1,6 +1,10 @@
 # michaelkellett-site
 Portfolio site
 
+## Home page
+
+`index.html` with `assets/tiles.css` (base cards and tape) and `assets/pages.css` (page types, bookmark and pencil links). Paintings in `assets/art/` are public domain, from The Metropolitan Museum of Art.
+
 ## Services
 
 `services.html` is the page for small-business leads: what I can fix, working examples, how it works, and a starter email. No libraries. The contact form (also on `contact.html`, served at /contact; shared code in `assets/contact.css` and `assets/contact.js`) posts to `functions/api/contact.js`, which checks Cloudflare Turnstile and sends the message with Cloudflare Email Sending. The settings it needs are listed at the top of that file; until they are all set, the page shows an email button instead.
