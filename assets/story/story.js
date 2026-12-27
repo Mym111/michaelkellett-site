@@ -184,21 +184,43 @@ addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const on
 /* ---------- the sketchbook: the page is the window, and the cover is the same size, hinged on its left edge ----------
    'shut' on <html> closes it (story.css moves it). It starts shut, set in the page's head, unless motion is turned off. */
 let leaving=false;
+/* On the home page's own copy (open.js) the book starts and ends as the little one lying there: same middle, size and tilt. */
+const desk=root.classList.contains('desk')?parent.storyDesk:null,book=$('#book'),tf=(x,y,a,w,h,s)=>`translate(${x}px,${y}px) rotate(${a}deg) scale(${w},${h}) translate(${s}px,0px)`;
+function lying(){const o=desk.place(),W=root.clientWidth,H=root.clientHeight,m=Math.min(W,H)*.016;return tf(o.x-W/2,o.y-H/2,o.a,o.w/(W+m),o.h/(H+2*m),-m/2)}
+const lifted=()=>{const k=innerHeight>innerWidth?.72:.62;return tf(0,0,0,k,k,0)};
+const after=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
+function putBack(){
+ if(leaving)return true;if(!ready)return false;
+ leaving=true;root.classList.add('closing','shut');book.style.transform=lifted();
+ setTimeout(()=>{desk.closing();book.style.transition='transform .85s cubic-bezier(.5,0,.25,1)';book.style.transform=lying()},1300);
+ setTimeout(()=>{cancelAnimationFrame(raf);desk.done()},2190);return true;
+}
+if(desk){window.closeStory=putBack;document.querySelectorAll('a[href]:not(#leave):not(#close)').forEach(a=>a.target='_top')}
 function leave(href){
+ if(desk){putBack();return}
  if(leaving)return;if(still||!ready||hold!=null){location.href=href;return}
  leaving=true;root.classList.add('closing');$('#cover').offsetWidth;root.classList.add('shut');
  setTimeout(()=>location.href=href,1750);
 }
 [$('#leave'),$('#close')].forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();leave(a.href)}));
 addEventListener('pageshow',e=>{if(e.persisted&&leaving)location.reload()});   /* came back to a closed book: open it again */
+addEventListener('popstate',()=>{if(!/story/.test(location.pathname))location.reload()});       /* Back to the home page the book was opened from */
 
 /* ---------- start ---------- */
 let timer=0;
+function begin(){
+ size();held=[null,null];
+ if(gl){
+  /* the strokes blow in from outside and settle into the first picture */
+  const home=set(cur),far=home.slice();for(let i=0;i<N;i++){const a=Math.random()*6.283,d=.75+Math.random()*.5;far[i*3]=.5+Math.cos(a)*d;far[i*3+1]=.5+Math.sin(a)*d}
+  give(1,home);give(0,far);if(!still&&hold==null){p=0;fresh=true}
+ }
+}
 addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!ready)return;const W=stage.clientWidth,H=stage.clientHeight;if(W===L.W&&Math.abs(H-L.H)<2)return;
  size();was=null;p=1;queue=0;if(say){say=false;words()}held=[null,null];if(gl){give(0,set(cur));give(1,set(cur))}},160)});
 view.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
 words();
-Promise.all([load(),document.fonts?Promise.all(['Reenie Beanie','Young Serif'].map(f=>document.fonts.load(`40px "${f}"`))).catch(()=>{}):0]).then(()=>{
+Promise.all([load(),shut()&&Promise.all([...document.querySelectorAll('.front img')].map(i=>i.decode().catch(()=>{}))),document.fonts?Promise.all(['Reenie Beanie','Young Serif'].map(f=>document.fonts.load(`40px "${f}"`))).catch(()=>{}):0]).then(()=>{
  if(gl){
   [prog,U]=build(VS,FS);[pq,Uq]=build(VQ,FQ);R4=gl.createBuffer();bufs=[gl.createBuffer(),gl.createBuffer()];
   const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
@@ -207,17 +229,18 @@ Promise.all([load(),document.fonts?Promise.all(['Reenie Beanie','Young Serif'].m
   [[1,bufs[0],3],[2,bufs[1],3],[3,R4,4]].forEach(([i,b,n])=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(i,1)});
   gl.bindVertexArray(null);gl.activeTexture(gl.TEXTURE2);tooth=texture(paper(),gl.REPEAT);gl.activeTexture(gl.TEXTURE0);texs=[texture(),texture()];
  }
- size();
- if(gl){
-  /* the strokes blow in from outside and settle into the first picture */
-  const home=set(cur),far=home.slice();for(let i=0;i<N;i++){const a=Math.random()*6.283,d=.75+Math.random()*.5;far[i*3]=.5+Math.cos(a)*d;far[i*3+1]=.5+Math.sin(a)*d}
-  give(1,home);give(0,far);if(!still&&hold==null){p=0;fresh=true}
- }
+ begin();
  const play=()=>{ready=true;began=clock;lastT=performance.now();stage.dataset.ready='1';raf=requestAnimationFrame(frame);
   if(gl)setTimeout(()=>{if(scenes[cur+1]){set(cur+1);sharp(cur+1)}},3200)};
  if(!shut()){stage.classList.remove('blank');play();return}
  render();                                                    /* an empty page, waiting under the cover */
  if(!fresh)stage.classList.remove('blank');
- setTimeout(()=>{root.classList.remove('shut');setTimeout(play,650)},Math.max(60,1000-performance.now()));
-}).catch(e=>{console.error(e);location.replace('/')});
+ const open=()=>{root.classList.remove('shut');book.style.transform='';setTimeout(play,650)};
+ if(!desk){setTimeout(open,Math.max(60,1000-performance.now()));return}
+ desk.ready(()=>{                                             /* picked up: lie where the little book lies, rise, open */
+  if(stage.clientWidth!==L.W||stage.clientHeight!==L.H){begin();render()}
+  book.style.transition='none';book.style.transform=lying();
+  after(()=>{desk.up();book.style.transition='transform .95s cubic-bezier(.45,0,.2,1)';book.offsetWidth;book.style.transform=lifted();setTimeout(()=>{book.style.transition='';open()},1080)});
+ });
+}).catch(e=>{console.error(e);if(desk)desk.fail();else location.replace('/')});
 })();

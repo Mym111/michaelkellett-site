@@ -20,7 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/story/story.css">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]scene=/.test(location.search))document.documentElement.classList.add("shut")</script>
+<script>(r=>{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&](scene=|still)/.test(location.search))r.classList.add("shut");
+/* opened from the book on the home page: see-through until it has been picked up (assets/story/open.js) */
+try{if(parent!==window&&parent.storyDesk){r.classList.add("desk");r.style.colorScheme=getComputedStyle(parent.document.documentElement).colorScheme}}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
 <div id="book">
@@ -50,8 +52,12 @@
 </main>
 <div id="cover" aria-hidden="true">
  <div class="front"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice"><path d="M0 352L58 322 116 336 174 288 232 302 290 252 348 274 406 214 464 236 522 164 580 184 640 118"/></svg>
-  <div class="label"><b>My story</b><span>Michael Kellett</span></div><i class="band"></i></div>
- <div class="inside"></div>
+  <img class="ring" src="/assets/story/cover/ring.webp" alt=""><img class="blue" src="/assets/story/cover/blue.webp" alt=""><img class="pink" src="/assets/story/cover/pink.webp" alt=""><img class="cream" src="/assets/story/cover/cream.webp" alt=""><img class="spatter" src="/assets/story/cover/spatter.webp" alt=""><img class="thumb" src="/assets/story/cover/thumb.webp" alt=""><img class="dragon" src="/assets/story/cover/dragon.webp" alt=""><img class="d20" src="/assets/story/cover/d20-w.webp" alt=""><img class="flower" src="/assets/story/cover/flower-w.webp" alt="">
+  <div class="label"><b>My story</b><span>Michael Kellett</span></div><i class="band"></i>
+  <i class="edge e1"></i><i class="edge e2"></i><i class="edge e3"></i><img class="c1" src="/assets/story/cover/corner.webp" alt=""><img class="c2" src="/assets/story/cover/corner.webp" alt=""></div>
+ <div class="inside"><img class="ring" src="/assets/story/cover/ring.webp" alt=""><img class="pink" src="/assets/story/cover/pink.webp" alt=""><img class="blue" src="/assets/story/cover/blue.webp" alt=""><img class="cream" src="/assets/story/cover/cream.webp" alt=""><img class="dragon" src="/assets/story/cover/dragon.webp" alt=""></div>
+</div>
+<i class="sheet s1" aria-hidden="true"></i><i class="sheet s2" aria-hidden="true"></i><i class="sheet s3" aria-hidden="true"></i>
 </div>
 </div>
 <script src="/assets/drift/figures.js"></script>

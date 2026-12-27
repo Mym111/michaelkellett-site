@@ -40,6 +40,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #d98a58;outline-offset:3p
 #stage #words,#stage #nav,#stage #leave{transition:opacity .6s}
 #stage.blank #words,#stage.blank #nav,#stage.blank #leave,.closing #nav,.closing #leave{opacity:0;pointer-events:none}
 
+/* over the home page: only the book shows, and swipes don't move the page underneath */
+html.desk,.desk body{background:none}.desk #stage{touch-action:pinch-zoom}
+
 /* The sketchbook. Open, the page fills the window and the cover has swung away to the left. */
 body{perspective:240vmax;perspective-origin:50% 45%}
 #book,#cover{pointer-events:none}#stage{pointer-events:auto;transform:translateZ(0)}
@@ -48,14 +51,36 @@ body{perspective:240vmax;perspective-origin:50% 45%}
 #book::after{content:"";position:absolute;inset:0 -.8vmin -.8vmin 0;border-radius:0 1vmin 1vmin 0;background:repeating-linear-gradient(90deg,#e9e1d0 0 2px,#cfc5b1 2px 3px);transform:translateZ(-2px)}
 #cover{position:absolute;inset:-1.6vmin;left:0;transform-origin:0 50%;transform:rotateY(-172deg);transform-style:preserve-3d;visibility:hidden;transition:transform 1.25s cubic-bezier(.5,.05,.3,1),visibility 0s 1.35s}
 #cover>div{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.front{border-radius:0 2vmin 2vmin 0;background:linear-gradient(90deg,#0000003d 0 5vmin,#00000060 5vmin 5.5vmin,#ffffff14 5.5vmin 6vmin,#0000 6vmin),repeating-linear-gradient(45deg,#ffffff09 0 2px,#0000 2px 5px),repeating-linear-gradient(-45deg,#00000012 0 2px,#0000 2px 5px),#a4501f}
-.front svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#5e2a10;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
-.label{position:absolute;left:50%;top:40%;translate:-50% -50%;rotate:-1.5deg;padding:4vmin 8vmin 4.6vmin;text-align:center;white-space:nowrap;background:#fffdf6;color:#16233b;box-shadow:0 .4vmin 1.2vmin #0004}
-.label b{display:block;font:400 13vmin/1.05 "Young Serif",Georgia,serif;letter-spacing:-.01em}
-.label span{display:block;margin-top:1vmin;font:400 8vmin/1 "Reenie Beanie",cursive}
+.front{border-radius:.6vmin 2.6vmin 3.2vmin .6vmin;background:linear-gradient(90deg,#0000004d,#0000001f 1.4vmin 4.6vmin,#00000075 5vmin 5.4vmin,#e8b78a40 5.8vmin,#0000 7.5vmin),repeating-linear-gradient(45deg,#ffffff0b 0 2px,#0000 2px 5px),repeating-linear-gradient(-45deg,#00000014 0 2px,#0000 2px 5px),url(cover/cloth.webp) 50%/cover #9a4b20}
+.front svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#4d210ab3;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1.5px 0 #e0a47a66)}
+/* a sketchbook that has been used: paint, doodles, a mug ring, and cloth rubbed through at the corners */
+#cover img{position:absolute;max-width:none;user-select:none}
+.front .ring{width:46vmin;left:31%;bottom:-13vmin}
+.front .blue{width:52vmin;left:9%;top:8%;rotate:-11deg}
+.front .pink{width:31vmin;left:50%;bottom:7%;rotate:7deg}
+.front .cream{width:22vmin;left:12%;top:41%;rotate:78deg;opacity:.85}
+.front .spatter{width:62vmin;left:46%;top:-9vmin}
+.front .thumb{width:11vmin;right:2.5%;top:52%;rotate:24deg;opacity:.8}
+.front .dragon{height:39vmin;left:11%;bottom:5%;rotate:-5deg;opacity:.88}
+.front .d20{height:25vmin;right:14.5%;top:7%;rotate:13deg;opacity:.9}
+.front .flower{height:35vmin;right:15%;bottom:4%;rotate:9deg;opacity:.85}
+.front .c1,.front .c2{width:19vmin;right:0;top:0}.front .c2{top:auto;bottom:0;width:23vmin;transform:scaleY(-1)}
+.edge{position:absolute;background:url(cover/edge.webp) 0 0/90vmin 100%}
+.e1{left:4vmin;right:0;top:0;height:1.9vmin}.e2{left:0;right:0;bottom:0;height:2.6vmin;transform:scale(-1)}
+.e3{right:0;top:0;width:100vmax;height:2.4vmin;transform-origin:100% 0;transform:rotate(90deg) translateX(100%);background-position:30vmin 0}
+.label{position:absolute;left:50%;top:41%;translate:-50% -50%;rotate:-2.5deg;padding:3vmin 9vmin 4vmin;text-align:center;white-space:nowrap;color:#1b2740;background:radial-gradient(12vmin 7vmin at 88% 92%,#b9803d40,#0000),radial-gradient(9vmin 6vmin at 6% 10%,#b9803d30,#0000),#f3e9d2;clip-path:polygon(0 3%,14% 0,37% 2%,61% 0,83% 3%,100% 0,99% 34%,100% 63%,98% 88%,93% 100%,70% 98%,46% 100%,21% 98%,1% 100%,2% 66%,0 38%)}
+.label::before,.label::after{content:"";position:absolute;width:13vmin;height:5vmin;background:#d9b98cc9;top:-1.6vmin;left:-4.5vmin;rotate:-38deg}
+.label::after{left:auto;right:-4.5vmin;rotate:35deg}
+.label b{display:block;font:400 21vmin/.82 "Reenie Beanie",cursive;letter-spacing:-.02em;-webkit-text-stroke:.35vmin currentColor}
+.label span{display:block;margin-top:1.4vmin;font:400 8vmin/1 "Reenie Beanie",cursive}
+/* pages that don't sit straight any more */
+.sheet{position:absolute;inset:0;transform:translateZ(-1px);background:#f1e9d8;box-shadow:0 0 .5vmin #0005;pointer-events:none}
+.s1{rotate:.5deg;right:-1.3vmin}.s2{rotate:-.7deg;bottom:-1.5vmin;background:#e6dcc6}
+.s3{left:38%;right:16%;top:-3.4vmin;rotate:1.2deg;background:linear-gradient(90deg,#2f6aa3 0 18%,#0000 18%) 0 0/100% 1.6vmin no-repeat,#fbf7ec;transform:translateZ(-1.5px)}
 .band{position:absolute;top:0;bottom:0;right:9%;width:2.6vmin;background:linear-gradient(90deg,#0b1424,#22344f 40%,#0b1424);box-shadow:0 0 1vmin #0006;transition:translate .35s ease-in}
 html:not(.shut) .band{translate:30vmin 0}
-.inside{transform:rotateY(180deg);border-radius:2vmin 0 0 2vmin;background:linear-gradient(270deg,#0003,#0000 12%),#efe6d4}
+.inside{transform:rotateY(180deg);border-radius:2vmin 0 0 2vmin;background:linear-gradient(270deg,#0003,#0000 12%),radial-gradient(60vmin 40vmin at 20% 80%,#b9803d2e,#0000),#e9dfc9}
+.inside .ring{width:40vmin;right:12%;top:8%;opacity:.55}.inside .blue{width:46vmin;left:14%;top:12%;rotate:-4deg}.inside .pink{width:40vmin;left:17%;top:33%;rotate:3deg}.inside .cream{width:30vmin;left:12%;top:52%;filter:brightness(.86)}.inside .dragon{height:44vmin;right:16%;bottom:9%;scale:-1 1;opacity:.75}
 .shut #book{transform:scale(.62)}
 .shut #cover{transform:rotateY(0);visibility:visible}
 .closing.shut #cover{transition:transform 1.2s cubic-bezier(.5,0,.3,1)}
