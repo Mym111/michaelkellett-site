@@ -14,6 +14,9 @@ h1,h2{margin:0;font:400 clamp(31px,min(4.3vw,7.4vh),66px)/1.08 "Young Serif",Geo
 /* darkness behind the words, only over the photo and the painting */
 #words::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(#0d0c0d00,#0d0c0dcc 62%,#0d0c0d);opacity:0;transition:opacity .9s;pointer-events:none}
 #stage.shade #words::before{opacity:1}
+#stage.shade.left #words::before{inset:0;background:radial-gradient(75% 85% at 0 100%,#0d0c0df2 25%,#0d0c0dc0 55%,#0d0c0d00),linear-gradient(#0d0c0d00 78%,#0d0c0dcc),radial-gradient(340px 150px at 100% 0,#0d0c0dd0,#0d0c0d00)}
+#words p a{color:inherit;text-underline-offset:4px}
+[hidden]{display:none!important}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .go a{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:1.5px solid currentColor;border-radius:3px;color:inherit;font-weight:600;text-decoration:none}
 .go a.main{background:#fff6df;border-color:#fff6df;color:#16233b}
@@ -27,13 +30,14 @@ h1,h2{margin:0;font:400 clamp(31px,min(4.3vw,7.4vh),66px)/1.08 "Young Serif",Geo
 #nav [disabled]{visibility:hidden}
 #count{font-size:15px;font-variant-numeric:tabular-nums;min-width:3em;text-align:center}
 #leave{position:absolute;top:max(16px,env(safe-area-inset-top));right:var(--pad);padding:11px 0;color:inherit;font-size:16px;text-underline-offset:4px}
-#stage.shade #leave,#stage.shade #nav{text-shadow:0 1px 10px #0009}
+#stage.shade #leave,#stage.shade #nav{text-shadow:0 1px 3px #000c,0 0 12px #000c}
 a:focus-visible,button:focus-visible{outline:3px solid #d98a58;outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #stage.end{cursor:default}#stage.end #next{display:none}
 @media(min-width:761px) and (orientation:landscape){#words section:last-of-type{max-width:min(42vw,620px)}}
 /* tall screens: words sit above the buttons */
 @media(max-width:760px),(orientation:portrait){
+ #stage.shade.left #words::before{inset:38% 0 0;background:linear-gradient(#0d0c0d00,#0d0c0dcc 62%,#0d0c0d)}
  #words section{max-width:none;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 66px)}
  .go{gap:10px}.go a{padding:10px 14px;font-size:16.5px}
  #nav{left:var(--pad);bottom:max(20px,env(safe-area-inset-bottom));justify-content:space-between}

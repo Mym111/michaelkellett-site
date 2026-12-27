@@ -1,7 +1,8 @@
-/* The eight pictures. Each scene is drawn as a small, flat picture by paint(); story.js then redraws it live in pastel strokes.
+/* The pictures: one for each slide, two for slide 4. Each scene is drawn as a small, flat picture by paint(); story.js then redraws it live in pastel strokes.
    ink() adds pencil lines on top. Both get a canvas context, its size, the seconds since the scene began, and the layout.
    Options: paper = colour under the strokes; light = dark words on pale paper; shade = darkness behind the words;
    sharp = the real photo or painting comes through once the strokes have settled; wide = picture is wider than the screen;
+   slide = which words go with it; then = seconds before the next picture on the same slide arrives by itself;
    from/fly/wind = how the strokes arrive; rest = the second to show when motion is turned off; keys = seconds worth detail. */
 window.STORY=(()=>{
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,part=(t,a,b)=>clamp((t-a)/(b-a)),smooth=t=>t*t*(3-2*t),
@@ -9,7 +10,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,part=(
 const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const img={};
 const load=()=>Promise.all(Object.entries({me:'/assets/opening/me-large.webp',wall:'/assets/opening/wall.webp',socrates:'/assets/art/socrates.webp',
- horse:'/assets/ig/neigh.jpg',daisies:'/assets/ig/daisies.jpg',hydrangea:'/assets/ig/hydrangea.jpg'}).map(([k,src])=>{const i=img[k]=new Image();i.src=src;return i.decode()}));
+ horse:'/assets/ig/neigh.jpg',harvesters:'/assets/art/harvesters.webp',study:'/assets/story/art-study.jpg',logo:'/mym111-logo.webp'}).map(([k,src])=>{const i=img[k]=new Image();i.src=src;return i.decode()}));
 const fall=(c,x0,y0,x1,y1,stops)=>{const g=c.createLinearGradient(x0,y0,x1,y1);stops.forEach(([o,v])=>g.addColorStop(o,v));return g};
 const glow=(c,x,y,r,stops)=>{const g=c.createRadialGradient(x,y,0,x,y,r);stops.forEach(([o,v])=>g.addColorStop(o,v));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)};
 const poly=(c,pts,fill)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill()};
@@ -64,6 +65,16 @@ const data={paper:'#f4efe3',light:1,fly:.9,wind:[0,-.25],from:'down',rest:7,keys
 const WALL=[['#3f6f9f','#2b527c'],['#b3623a','#8a4524'],['#d8c3a0','#b39a74'],['#56799a','#3a5a78'],['#a7a08a','#7f7964'],['#2f5c8d','#1f436b'],['#c06c36','#96491f']];
 /* the tall bars settle to the height of a main street */
 const shops=(R,t,g)=>{const k=smooth(part(t,.5,1.7));return R.bars.map((b,i)=>({...b,h:mix(b.h,b.w*[1.2,1.75,1.35,1.8,1.3,2.15,1.7][i]*g,k)}))};
+/* one example of the work on each shop; the words come from the Services page */
+const SIGNS=['Spreadsheets','Reports','Reminders','Month-end','Stock','Approvals','Trying AI'],FEW=['Spreadsheets','Reports','Month-end','Stock','Trying AI'];
+function signs(c,w,t,R,u,tall){
+ const S=shops(R,t,tall?1.3:1),z=tall?Math.max(15,S[0].w*.24):Math.max(12,S[0].w*.135);c.font=`400 ${z}px "Young Serif",serif`;c.textAlign='center';c.textBaseline='middle';
+ S.forEach((b,i)=>{const word=(tall?FEW:SIGNS)[i],k=back(part(t,2.3+i*.35,2.8+i*.35));if(part(t,2.3+i*.35,2.8+i*.35)<=0)return;
+  const W=Math.max(c.measureText(word).width+z*1.1,tall?0:b.w*.86),H=z*1.65,up=tall&&i%2,       /* on a phone every second sign sits on the roof, so wide words fit */
+   x=clamp(b.x+b.w/2,W/2+6,w-W/2-6),y=up?R.base-b.h-H*.35:R.base-b.w*.58-H*.62;
+  c.save();c.translate(x,y);c.scale(1,Math.max(0,k));c.fillStyle='#fff3d9';c.fillRect(-W/2,-H/2,W,H);
+  pencil(c,[[-W/2,-H/2],[W/2,-H/2],[W/2,H/2],[-W/2,H/2],[-W/2,-H/2]],1,'#0c1830',2.4*u,.6);c.fillStyle=INK;c.fillText(word,0,z*.04);c.restore()});
+}
 const street={paper:'#1a2740',fly:.12,wind:[0,0],from:'right',rest:7,keys:[7],
  paint(c,w,h,t,L){
   const R=row(w,h,L.tall),dusk=smooth(part(t,0,4)),b0=R.base;
@@ -97,6 +108,7 @@ const street={paper:'#1a2740',fly:.12,wind:[0,0],from:'right',rest:7,keys:[7],
    const e=[];for(let k=0;k<=40;k++)e.push([b.x-s*.05+s*1.1*k/40,y1+ah*.5+Math.abs(Math.sin(k/40*Math.PI*4))*ah*.28]);pencil(c,e,q,I,2.4*u,.3);
    pencil(c,[[b.x+s*.08,y1+ah*.7],[b.x+s*.08,y1+s*.36],[b.x+s*.58,y1+s*.36],[b.x+s*.58,y1+ah*.7]],q,I,2*u);pencil(c,[[b.x+s*.67,R.base],[b.x+s*.67,y1+ah*.7]],q,I,2*u);pencil(c,[[b.x+s*.91,R.base],[b.x+s*.91,y1+ah*.7]],q,I,2*u);
    if(q>=1){c.fillStyle=I;c.beginPath();c.arc(b.x+s*.71,R.base-s*.2,3*u,0,TAU);c.fill()}});
+  signs(c,w,t,R,u,L.tall);
  }};
 
 /* ---- 1, 4, 7: the photo, the painting and the drawings ---- */
@@ -108,21 +120,38 @@ const portrait={paper:'#0d0c0d',shade:1,sharp:[2.5,4.3],still:1,fly:1.1,wind:[.1
   const m=document.createElement('canvas');m.width=Math.ceil(s);m.height=Math.ceil(s);const g=m.getContext('2d');g.drawImage(img.me,0,0,s,s);g.globalCompositeOperation='destination-in';
   g.fillStyle=L.tall?fall(g,0,0,0,s,[[0,'#000'],[.8,'#000'],[1,'#0000']]):fall(g,0,0,f,0,[[0,'#0000'],[1,'#000']]);g.fillRect(0,0,s,s);c.drawImage(m,x,y);
  }};
-const PW=1300/846;
-const socrates={paper:'#15110d',shade:1,sharp:[2,8.5],reveal:'read',still:1,fly:.8,wind:[.2,0],from:'left',rest:12,keys:[0],
- /* on a tall screen the painting is wider than the window, and the view moves along with the reading */
- wide:L=>L.tall?Math.max(1,L.H*.66*PW/L.W):1,
- pan:(t,L)=>{const x=smooth(part(t,2.2,8.5));return mix(0,.74,x)},
- paint(c,w,h,t,L){c.fillStyle='#15110d';c.fillRect(0,0,w,h);
-  if(L.tall)c.drawImage(img.socrates,0,0,w,w/PW);else{const s=Math.max(w,h*PW);c.drawImage(img.socrates,(w-s)/2,Math.min(0,(h-s/PW)*.35),s,s/PW)}}};
+/* On a tall screen a painting is wider than the window, and the view moves along it from left to right */
+const painting=(key,ratio,o)=>({shade:1,sharp:[1.7,5.2],reveal:'read',still:1,rest:12,keys:[0],
+ wide:L=>L.tall?Math.max(1,L.H*.66*ratio/L.W):1,pan:(t,L)=>mix(0,o.end,smooth(part(t,1.6,6))),
+ paint(c,w,h,t,L){c.fillStyle=o.paper;c.fillRect(0,0,w,h);
+  if(L.tall)c.drawImage(img[key],0,0,w,w/ratio);else{const s=Math.max(w,h*ratio);c.drawImage(img[key],(w-s)/2,Math.min(0,(h-s/ratio)*o.crop),s,s/ratio)}},...o});
+const socrates=painting('socrates',1300/846,{paper:'#15110d',crop:.35,end:.74,fly:.8,wind:[.2,0],from:'left',then:7.5});
+const harvesters=painting('harvesters',1300/954,{paper:'#1c150c',crop:.92,end:.93,fly:.9,wind:[.12,-.1],from:'left',shade:'left'});
+
+/* ---- 7: a drawing, a video and some writing, taped to the wall ---- */
+const ARTICLES=['Homer Watson: Canada\u2019s First Landscape Artist','Video Games That Actually Teach You to Code','BI Analyst\u2019s AI Roadmap: 2026\u20132027','Tabular Editor for Power BI'];
+function writing(c,W,H,tall){                                  /* a page from Mym111, W by H, drawn from its middle */
+ const m=W*(tall?.055:.08),z=H*(tall?.088:.047),x=-W/2+m;let y=-H/2+m;c.fillStyle='#fffdf6';c.fillRect(-W/2,-H/2,W,H);
+ const l=z*2;c.drawImage(img.logo,x,y,l,l);c.fillStyle=INK;c.textAlign='left';c.textBaseline='middle';c.font=`400 ${z*1.15}px "Young Serif",serif`;c.fillText('Writing on Mym111',x+l*1.25,y+l*.54);y+=l+m*(tall?.45:.7);
+ const list=tall?ARTICLES.slice(0,3):ARTICLES,step=(H/2-m*.5-y)/list.length;c.font=`400 ${z}px "Young Serif",serif`;
+ if(tall){const k=Math.min(1,...list.map(a=>(W-m*2.1)/c.measureText(a).width));c.font=`400 ${z*k}px "Young Serif",serif`}   /* one line each */
+ list.forEach((a,i)=>{const t=y+i*step;c.fillStyle='#c06c3680';c.fillRect(x,t,W-m*2,Math.max(1,H*.003));c.fillStyle=INK;
+  const lines=[''];a.split(' ').forEach(q=>{const k=lines.length-1,n=(lines[k]+' '+q).trim();if(c.measureText(n).width>W-m*2)lines.push(q);else lines[k]=n});
+  lines.forEach((q,k)=>c.fillText(q,x,t+step/2+(k-(lines.length-1)/2)*z*1.25))});
+}
+function video(c,W,H){const i=img.study,k=Math.max(W/i.width,H/i.height);c.drawImage(i,(i.width-W/k)/2,(i.height-H/k)/2,W/k,H/k,-W/2,-H/2,W,H);
+ const b=H*.09;c.save();c.translate(W*.41,-H*.36);c.fillStyle='#0d1320c0';c.beginPath();c.roundRect(-b*1.4,-b,b*2.8,b*2,b*.4);c.fill();poly(c,[[-b*.42,-b*.55],[b*.62,0],[-b*.42,b*.55]],'#fffdf6');c.restore()}
 const art={paper:'#e9e0d0',light:1,sharp:[2.6,5.4],reveal:'read',still:1,fly:1.2,wind:[0,.2],from:'out',rest:9,keys:[0],
  paint(c,w,h,t,L){
   c.fillStyle='#eee6d8';c.fillRect(0,0,w,h);glow(c,w*.1,h*.9,h*.7,[[0,'#d9a98255'],[1,'#d9a98200']]);glow(c,w*.95,h*.2,h*.8,[[0,'#9db8d455'],[1,'#9db8d400']]);
-  const P=L.tall?[['horse',.5,.25,.33,-1.2],['hydrangea',.27,.55,.23,2],['daisies',.74,.56,.23,-1.6]]:[['hydrangea',.5,.37,0,-1.6],['horse',.5,.36,0,.8],['daisies',.5,.375,0,-1]];
-  const H=Math.min(h*.54,w*.94/3/.8*.9);
-  P.forEach(([k,x,y,s,a],i)=>{let ph=s*h,X=x*w;if(!L.tall){ph=H;X=w/2+(i-1)*H*.8*1.09}else ph=Math.min(ph,(i?.45:.8)*w/.8);const pw=ph*.8;
-   c.save();c.translate(X,y*h);c.rotate(a*Math.PI/180);c.fillStyle='#00000030';c.fillRect(-pw/2-ph*.01,-ph/2+ph*.012,pw+ph*.04,ph+ph*.03);c.fillStyle='#fffdf6';c.fillRect(-pw/2-ph*.018,-ph/2-ph*.018,pw+ph*.036,ph+ph*.036);
-   c.drawImage(img[k],-pw/2,-ph/2,pw,ph);c.rotate(-.05);c.fillStyle='#d9a37f';c.globalAlpha=.8;c.fillRect(-ph*.09,-ph/2-ph*.045,ph*.18,ph*.055);c.restore()});
+  const horse=(c,W,H)=>c.drawImage(img.horse,-W/2,-H/2,W,H),put=(draw,x,y,W,H,a)=>{const e=Math.min(w,h)*.011,q=Math.min(W,H);
+   c.save();c.translate(x,y);c.rotate(a*Math.PI/180);c.fillStyle='#00000030';c.fillRect(-W/2-e*.5,-H/2+e*.6,W+e*2,H+e*1.4);c.fillStyle='#fffdf6';c.fillRect(-W/2-e,-H/2-e,W+e*2,H+e*2);
+   draw(c,W,H);c.rotate(-.05);c.fillStyle='#d9a37f';c.globalAlpha=.8;c.fillRect(-q*.13,-H/2-q*.055,q*.26,q*.07);c.restore()};
+  if(L.tall){const H=Math.min(h*.26,w*.39/.8),W=H*.8;
+   put((c,W,H)=>writing(c,W,H,1),w*.5,h*.205,w*.86,Math.min(h*.215,w*.52),-.8);put(horse,w*.06+W/2,h*.35+H/2,W,H,-1.6);
+   const v=w*.9-W-w*.06;put(video,w*.95-v/2,h*.35+H*.45,v,v*.5625,1.8);
+  }else{const H=Math.min(h*.54,w*.93/2.86),W=H*.8,V=H*1.1,g=H*.08,x=w/2-(W*2+V+g*2)/2;
+   put(horse,x+W/2,h*.36,W,H,-1.4);put(writing,x+W*1.5+g,h*.37,W,H,.8);put(video,x+W*2+g*2+V/2,h*.365,V,V*.5625,-1.2)}
  }};
 
 /* ---- 5: the ridge climbs, one point at a time ---- */
@@ -203,5 +232,7 @@ const fire={paper:'#0c1529',fly:1,wind:[0,-.35],from:'in',rest:8,keys:[8,6],
   if(t>3){c.save();c.translate((((t-3)*.035)%1.5)*w*1.05-w*.1,h*.17+Math.sin(t*.5)*h*.02);c.scale(.2*u,.2*u);DriftDragon.draw(c,t,{body:'#0b1a34',near:'#4a80ba',far:'#23497a',line:'#f0a56c'});c.restore()}
   const s=PEAK.map((v,i)=>[i*w/11,h*(L.tall?.39:.56)-h*.035-h*(L.tall?.2:.27)*v]);pencil(c,s,smooth(part(t,1,4)),'#f0a56c99',2.4*u,.5)}};
 
-return {load,scenes:[portrait,data,street,socrates,mountain,dragon,art,fire],clamp,mix,part,smooth};
+const scenes=[portrait,data,street,socrates,harvesters,mountain,dragon,art,fire];
+[0,1,2,3,3,4,5,6,7].forEach((n,i)=>scenes[i].slide=n);
+return {load,scenes,clamp,mix,part,smooth};
 })();

@@ -2,15 +2,15 @@
    One set of pastel strokes makes every picture. A scene (scenes.js) paints a small flat picture; each stroke has a home in it,
    takes its colour from the picture under it and lies along the shapes it finds there, so moving pictures stay hand-made.
    Between scenes the same strokes fly from their old homes to their new ones. Drawn with WebGL 2; without it the flat pictures show.
-   To check one scene: /story?scene=4. To hold it still at a moment: /story?scene=4&at=6. */
+   To check one slide: /story?scene=4 (scene=4b for its second picture). To hold it still at a moment: /story?scene=4&at=6. */
 (()=>{
 const {scenes,load,clamp,mix,smooth,part}=window.STORY,$=s=>document.querySelector(s),Q=new URLSearchParams(location.search);
 const stage=$('#stage'),view=$('#paint'),inkC=$('#ink'),ink=inkC.getContext('2d'),slides=[...document.querySelectorAll('#words section')];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,hold=Q.has('at')?parseFloat(Q.get('at')):null;
-const LAST=scenes.length-1,FLY=2.5,FADE=.7;
+const s0=()=>scenes[cur],LAST=scenes.length-1,FLY=2.5,FADE=.7;
 const gl=view.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
 const flat=gl?null:view.getContext('2d');
-let L,dpr,N,cur=clamp((parseInt(Q.get('scene'))||1)-1,0,LAST),was=null,queue=0,p=1,rate=1,say=false,clock=0,began=0,left=0,ready=false;
+let L,dpr,N,cur=scenes.findIndex(s=>s.slide===clamp((parseInt(Q.get('scene'))||1)-1,0,slides.length-1))+(/b$/.test(Q.get('scene'))?1:0),was=null,queue=0,p=1,rate=1,say=false,clock=0,began=0,left=0,ready=false;
 
 /* ---------- strokes ---------- */
 const VS=`#version 300 es
@@ -121,7 +121,8 @@ function frame(now){
  raf=requestAnimationFrame(frame);let dt=(now-lastT)/1000;lastT=now;if(dt>.5)dt=.016;
  if(!still&&p>=1&&frames<90&&!Q.has('n')&&gl){frames++;slow+=dt;if(frames===45&&slow/45>.03){draws=Math.round(N*.62);if(dpr>1){dpr=1;view.width=L.W;view.height=L.H}}}
  dt=Math.min(dt,.05);clock+=dt;
- if(p<1){p=Math.min(1,p+dt*rate/(still?FADE:FLY));if(say&&p>.55){say=false;words();if(byKey&&cur===LAST)slides[LAST].querySelector('a').focus({preventScroll:true,focusVisible:false})}if(p>=1){was=null;rate=1;if(queue){const q=queue;queue=0;go(cur+q)}}}
+ if(p<1){p=Math.min(1,p+dt*rate/(still?FADE:FLY));if(say&&p>.55){say=false;words();if(byKey&&cur===LAST)slides.at(-1).querySelector('a').focus({preventScroll:true,focusVisible:false})}if(p>=1){was=null;rate=1;if(queue){const q=queue;queue=0;step(q)}}}
+ if(p>=1&&!still&&hold==null&&s0().then&&clock-began>s0().then)go(cur+1);
  render();
 }
 function render(){
@@ -154,21 +155,23 @@ function plain(s,t){const w=view.width,h=view.height,v=cam(cur,t),z=v[2];flat.gl
 
 /* ---------- moving on ---------- */
 function words(){
- slides.forEach((e,i)=>{e.classList.toggle('on',i===cur);e.inert=i!==cur});
- const s=scenes[cur];stage.classList.toggle('paper',!!s.light);stage.classList.toggle('shade',!!s.shade);stage.classList.toggle('end',cur===LAST);
- $('#count').textContent=`${cur+1} / ${LAST+1}`;$('#back').disabled=!cur;$('#next').disabled=cur===LAST;
+ const s=s0();slides.forEach((e,i)=>{e.classList.toggle('on',i===s.slide);e.inert=i!==s.slide});
+ document.querySelectorAll('.credit [data-pic]').forEach(e=>e.hidden=+e.dataset.pic!==cur);stage.classList.toggle('paper',!!s.light);stage.classList.toggle('shade',!!s.shade);stage.classList.toggle('left',s.shade==='left');stage.classList.toggle('end',cur===LAST);
+ $('#count').textContent=`${s.slide+1} / ${slides.length}`;$('#back').disabled=!cur;$('#next').disabled=cur===LAST;
  document.querySelector('meta[name=theme-color]').content=s.paper;
 }
 function go(i){
  if(!ready||i<0||i>LAST||i===cur)return;
- if(p<1){queue=clamp(i-cur,-1,1);rate=5;return}                 /* already moving: hurry, then carry on */
+ if(p<1){queue=Math.sign(i-cur);rate=5;return}                 /* already moving: hurry, then carry on */
  was=cur;left=hold!=null?hold:still?scenes[cur].rest:clock-began;cur=i;began=clock;p=0;
  if(gl){give(0,set(was));give(1,set(cur));held[0]=null;held[1]=null;if(still){give(0,set(cur))}}
- slides[was].classList.remove('on');slides[was].inert=true;say=true;$('#live').textContent=[...slides[cur].querySelectorAll('h1,h2,p:not(.mail)')].map(e=>e.textContent).join('. ');
+ say=true;const A=slides[scenes[was].slide],B=slides[s0().slide];if(A!==B){A.classList.remove('on');A.inert=true}
+ if(A!==B)$('#live').textContent=[...B.querySelectorAll('h1,h2,p:not(.mail,.credit)')].map(e=>e.textContent).join('. ');
  if(gl)later(()=>{[cur+1,cur-1].forEach(j=>{if(scenes[j]){set(j);sharp(j)}})});
 }
 const later=f=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1500}):f(),FLY*1000+300);
-const step=d=>go(cur+d);
+/* back from a slide's second picture goes to the slide before */
+const step=d=>go(cur+(d<0&&cur&&scenes[cur-1].slide===s0().slide?-2:d));
 let byKey=false;                                              /* the Next button goes away on the last slide: hand its focus on */
 $('#next').addEventListener('click',e=>{byKey=e.detail===0;step(1)});
 $('#back').addEventListener('click',()=>step(-1));
@@ -187,7 +190,7 @@ addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!rea
  size();was=null;p=1;queue=0;if(say){say=false;words()}held=[null,null];if(gl){give(0,set(cur));give(1,set(cur))}},160)});
 view.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
 words();
-Promise.all([load(),document.fonts?document.fonts.load('40px "Reenie Beanie"').catch(()=>{}):0]).then(()=>{
+Promise.all([load(),document.fonts?Promise.all(['Reenie Beanie','Young Serif'].map(f=>document.fonts.load(`40px "${f}"`))).catch(()=>{}):0]).then(()=>{
  if(gl){
   [prog,U]=build(VS,FS);[pq,Uq]=build(VQ,FQ);R4=gl.createBuffer();bufs=[gl.createBuffer(),gl.createBuffer()];
   const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
