@@ -64,9 +64,11 @@ function mount(el){
   if(say)say.textContent=`216 rolls of three dice. ${t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t[0]} came up most.`;if(btn)btn.disabled=false;busy=0};
  function roll(){if(busy)return;busy=1;sc.replaceChildren();if(btn)btn.disabled=true;const c=D3.map(()=>0);let n=0;
   if(still){while(n++<216)add(c);return done(c)}
-  let last=-1;const step=()=>{for(let j=0;j<2&&n<216;j++,n++){if(last>=0)dots[last].classList.remove('hit');last=add(c);dots[last].classList.add('hit')}
+  let last=-1;const t0=performance.now();
+  const step=()=>{const goal=Math.min(216,Math.ceil((performance.now()-t0)/5000*216)); /* five seconds, whatever the frame rate */
+   for(;n<goal;n++){if(last>=0)dots[last].classList.remove('hit');last=add(c);dots[last].classList.add('hit')}
    if(say)say.textContent=`Rolling three dice: ${n} of 216`;
-   if(n<216)requestAnimationFrame(()=>setTimeout(step,18));else{dots[last].classList.remove('hit');done(c)}};step()}
+   if(n<216)requestAnimationFrame(step);else{dots[last].classList.remove('hit');done(c)}};step()}
  if(btn)btn.addEventListener('click',roll);
  if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();roll()}},{threshold:.4});io.observe(el)}else roll();
 }
