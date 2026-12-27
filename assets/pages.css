@@ -95,3 +95,17 @@ html .contact{gap:26px 36px;padding:40px}.contact .pic{width:210px}
 @media(min-width:601px){.res .pic{display:grid;grid-template-columns:212px minmax(0,1fr);gap:26px;align-items:center;width:min(100%,520px);margin-left:44px;padding:0;background:none;box-shadow:none;rotate:none}.res .pic img{padding:9px;background:light-dark(#fffdf6,#232a35);box-shadow:0 1px 1px #0001,0 8px 18px -8px #0006;rotate:-1.6deg}.res .pic figcaption{margin:0}}
 .contact .pic .say{color:#3a4150}
 @media(max-width:600px){html .contact .pic{aspect-ratio:auto}.contact .pic img{position:static;height:auto}.contact .pic figcaption{position:static;background:none;padding:14px 28px 0;color:#c9d3e3}.contact .pic .say{color:#eef3fb}}
+
+/* The dragon in Mym's Well, a chart like the ridge (assets/dragon.js). Larger than the paintings on purpose. */
+.dragon{overflow:hidden;background:#0f2542}.dragon svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.gilt .drg .dragon{box-shadow:0 0 0 1px #572a10,0 0 0 5px #b9662f,0 0 0 6px #572a10,0 6px 14px -4px #0007}
+.drg .dn{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.drg b{font:400 17px "Young Serif",serif;color:var(--ink)}
+html .drg .dayb{color:var(--ink);background:none;border:1.5px solid currentColor;border-radius:3px;min-height:36px}.drg .dayb:disabled{opacity:.5}
+.drg .ds{display:block;font-size:13.5px;margin-top:4px}
+@media(min-width:601px){html .spread.flip{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:16px 48px}}
+@media(min-width:601px) and (max-width:980px){html .spread.flip{grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:16px 32px}}
+.dst circle{animation:tw 3s ease-in-out infinite alternate}
+.dwn{transform-origin:322px 322px;animation:dw 6s ease-in-out infinite alternate}.dwf{transform-origin:346px 326px;animation:dw 6s ease-in-out infinite alternate-reverse}
+@keyframes dw{from{transform:rotate(-1.2deg)}to{transform:rotate(1.8deg)}}
+.dey{transform-box:fill-box;transform-origin:center;animation:db 7s infinite}@keyframes db{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ddt .hit{fill:#ffd9b5}
