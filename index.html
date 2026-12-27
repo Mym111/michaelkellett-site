@@ -115,6 +115,9 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 #line.night{filter:url(#glow)}
 #stars circle{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.35}}
 .art .cap b{font-family:"Young Serif",serif;font-style:normal;font-weight:400;font-size:16px}
+.art .drift{position:absolute;right:4px;bottom:4px;padding:8px 6px 4px;font-size:11px;line-height:1;color:var(--mute);opacity:.65;text-decoration:none}.art .drift:hover,.art .drift:focus-visible{opacity:1;text-decoration:underline}
+.art .cap .cm{padding-right:44px}
+.driftin{position:fixed;inset:0;z-index:99;width:100%;height:100%;border:0;background:#0a1628}
 .wx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 2s}
 .wx.on{opacity:1}
 </style>
@@ -309,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
    </g>
   </svg>
   <canvas class="wx" id="wx" aria-hidden="true"></canvas>
-  <figcaption class="cap"><b>Ascending Ridge</b><button type="button" id="day" class="dayb">Watch a day ↻</button><span class="cm"><span id="phase">live</span><span id="wxCap"></span></span></figcaption>
+  <figcaption class="cap"><b>Ascending Ridge</b><button type="button" id="day" class="dayb">Watch a day ↻</button><span class="cm"><span id="phase">live</span><span id="wxCap"></span></span><a class="drift" href="/drift" title="Drift">drift</a></figcaption>
  </figure>
  <section class="t s7 book" id="demo"><div><h2>Drop in a spreadsheet. Get a report back.</h2><p>Trends, drivers, customer concentration and a data quality check in about ten seconds. Your file never leaves your browser.</p><a class="bm " href="/preview"><span>Open the analyser</span></a></div>
   <figure class="fig"><div class="spark" aria-hidden="true"><div class="d" id="spD">Sales · sample data</div><div class="v" id="spV">—</div><svg id="sp" viewBox="0 0 300 90" preserveAspectRatio="none"></svg></div><figcaption><b>Fig. 1</b> A line from a finished report.</figcaption></figure></section>
@@ -562,6 +565,23 @@ async function load(){
 }
 load();setInterval(()=>{if(!document.hidden&&!test)load()},15*60000);
 }
+/* Drift: the tiny link under the painting opens /drift over this page, full screen where the browser allows it */
+$('.drift').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
+ const f=document.createElement('iframe'),link=e.currentTarget,y=scrollY,root=document.documentElement;
+ f.className='driftin';f.title='Drift';f.allow='autoplay; fullscreen; screen-wake-lock';f.src='/drift';document.body.append(f);root.style.overflow='hidden';
+ let wasFull=false,shut=false;
+ const ask=()=>f.contentWindow.postMessage('drift-leave',location.origin);
+ const close=()=>{if(shut)return;shut=true;document.removeEventListener('fullscreenchange',full);removeEventListener('message',msg);removeEventListener('popstate',close);
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});f.remove();root.style.overflow='';if(history.state&&history.state.drift)history.back();
+  link.focus({preventScroll:true});requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}))};
+ const full=()=>{if(document.fullscreenElement===f)wasFull=true;else if(wasFull)ask()};
+ const msg=ev=>{if(ev.source===f.contentWindow&&ev.data==='drift-left')close()};
+ document.addEventListener('fullscreenchange',full);addEventListener('message',msg);
+ history.pushState({drift:1},'');addEventListener('popstate',close); /* the phone's Back button closes it */
+ f.addEventListener('load',()=>f.contentWindow.focus());
+ if(f.requestFullscreen)f.requestFullscreen().catch(()=>{});
+});
 /* tap the portrait for colour on touch screens */
 
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@michaelkellett.com');$('#copied').textContent='Copied ✓'}catch(e){$('#copied').textContent='Select & copy'}});

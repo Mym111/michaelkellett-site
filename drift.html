@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drift · Ascending Ridge · Michael Kellett</title>
+<meta name="description" content="A slow day over the Ascending Ridge, on a loop.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/drift/drift.css">
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="A lake and mountains under a slowly changing sky. The nearest ridge is a line chart with pine trees on it."></canvas>
+<div id="ui">
+ <div class="top">
+  <div><h1>Drift</h1><p id="when">&nbsp;</p></div>
+  <button type="button" id="leave" aria-label="Leave Drift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+ </div>
+ <div class="low">
+  <div class="pace" role="group" aria-label="Speed">
+   <button type="button" id="slower" aria-label="Slower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19"/></svg></button>
+   <span id="pace">Drift</span>
+   <button type="button" id="faster" aria-label="Faster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M12 5V19"/></svg></button>
+  </div>
+  <button type="button" id="sound" aria-pressed="false">Turn sound on</button>
+  <button type="button" id="full">Full screen</button>
+  <a class="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
+ </div>
+</div>
+<p id="note" aria-live="polite"></p>
+<script src="/assets/drift/figures.js"></script>
+<script src="/assets/drift/music.js"></script>
+<script src="/assets/drift/dragon.js"></script>
+<script src="/assets/drift/drift.js"></script>
+</body>
+</html>
