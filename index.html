@@ -83,12 +83,12 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .tabs a:hover::before,.tabs a.on::before{transform:scaleX(1)}
 .tabs a:nth-child(2){rotate:-.6deg}.tabs a:nth-child(4){rotate:.5deg}
 @media(max-width:1020px){header.bar .wrap{flex-wrap:wrap;row-gap:0}.bar .name{margin-right:auto}.tabs{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tabs a{flex:none;padding:9px 11px 10px;letter-spacing:.08em}}
-#demo,#tools,#writing,#resume,#contact,#insta{scroll-margin-top:24px}
+#demo,#tools,#writing,#resume,#contact,#insta,.bento a,.bento button{scroll-margin-top:88px}
 </style>
 <div class="op-card op-only"><p class="op-hi" aria-hidden="true">Here's mine</p><div class="op-cap" aria-hidden="true"><b>That's me.</b> <span>Stratford, Ontario</span></div><div class="op-ph"><img src="assets/opening/me-large.webp" alt="" width="1254" height="1254"><div class="op-floor"></div><div class="op-wall"></div><div class="op-q"><p>What's your story?</p><p>Michael Kellett, business intelligence analyst and storyteller</p></div><p class="op-hi" aria-hidden="true">Here's mine</p></div></div>
 <a class="op-go op-only hand" href="#top"><span>Here's mine</span><svg class="pn" viewBox="0 0 26 50" aria-hidden="true"><g filter="url(#pencil)"><path d="M13 3C17 16 16 30 14 45M13 44C14 30 14 17 11 4M22 34C18 38 16 42 14 46M14 46C12 41 8 37 4 35"/></g></svg></a>
 <div class="op-track"><div class="op-home">
-<header class="bar"><div class="wrap"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%"><polyline class="mm" points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mk" d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="md" cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></span><span class="name">Michael Kellett</span><nav class="tabs" aria-label="Sections"><a href="services.html">Services</a><a href="#demo">Demo</a><a href="tools.html">Tools</a><a href="#writing">Writing</a><a href="#resume">Résumé</a><a href="/contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
+<header class="bar"><div class="wrap"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="100%" height="100%"><polyline class="mm" points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path class="mk" d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="md" cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></span><span class="name">Michael Kellett</span><nav class="tabs" aria-label="Main"><a href="#demo">Demo</a><a href="#writing">Writing</a><a href="#resume">Résumé</a><a href="tools.html">Tools</a><a href="services.html">Services</a><a href="/contact">Contact</a></nav><span class="clock"><i></i><span class="where">My time in Stratford, ON ·</span><span id="clock">—</span></span></div></header>
 
 <style>
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-bottom:14px}
@@ -606,6 +606,24 @@ $('#yr').textContent=new Date().getFullYear();
  T.forEach(t=>{if(!below.includes(t))t.classList.add('in')});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  below.forEach(t=>io.observe(t));
+})();
+</script>
+<script>
+/* The header stays at the top (on narrow screens, only its row of tabs) and lifts the tab of the section being read. */
+(()=>{
+ const bar=document.querySelector('header.bar'),tabs=bar.querySelector('.tabs'),at=s=>document.querySelector(s),tiles=[...document.querySelectorAll('.bento>.t')];
+ const parts=[['#demo','#demo'],['#shop','#demo'],['#writing','#writing'],['#well','#writing'],['#resume','#resume']].map(([s,t])=>[at(s),tabs.querySelector(`[href="${t}"]`)]);
+ let q=0,now=null;
+ const go=()=>{q=0;
+  bar.classList.toggle('stuck',scrollY>8&&bar.getBoundingClientRect().top<=0&&!document.documentElement.classList.contains('op-moving'));
+  const line=innerHeight*.38,on=s=>{const r=s.getBoundingClientRect();return r.top<=line&&r.bottom>line},hit=parts.find(([s])=>on(s)),t=hit?hit[1]:tiles.some(on)?null:now; // between two pages, keep the last one lit
+  if(t===now)return;
+  if(now){now.classList.remove('on');now.removeAttribute('aria-current')}
+  if(t){t.classList.add('on');t.setAttribute('aria-current','location');tabs.scrollLeft=t.offsetLeft-tabs.offsetLeft-40}
+  now=t};
+ const size=()=>{bar.style.top=-Math.max(0,tabs.offsetTop-bar.offsetTop)*(getComputedStyle(tabs).order==='3')+'px';go()};
+ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(go)},{passive:true});
+ addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);size();
 })();
 </script>
 <script src="assets/dragon.js"></script>
