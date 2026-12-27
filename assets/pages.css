@@ -68,3 +68,24 @@ html .cl a,html .cl button{border-radius:0;background:none;border:0;border-top:1
 @media(max-width:600px){html .t{--pad:44px}html .t.book:not(.art):not(.x),html .t.gilt:not(.art):not(.x){--pad:26px;padding:34px 26px!important}html .t.gilt:not(.art):not(.x){--cn:40px;--pad:28px;padding:50px 28px 62px!important}.bm{margin-left:calc(-1*var(--pad) - 9px)}.res .pic{margin-left:0}}
 
 html .t::before{background-color:light-dark(#c06c3666,#c06c3650)}html .spark .d{color:#e6a883}
+
+/* Paintings are snapshots beside the content, not the main event */
+@media(min-width:601px){
+html .spread{grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:56px}
+html .spread.flip{grid-template-columns:minmax(0,1fr) minmax(0,270px);grid-template-areas:'text pic' 'link door';gap:16px 56px}
+.gilt .pic img{box-shadow:0 0 0 1px #572a10,0 0 0 5px #b9662f,0 0 0 6px #572a10,0 6px 14px -4px #0007}
+.gilt .pic figcaption{margin-top:16px}
+html .t.gilt:not(.art):not(.x){padding-top:54px!important;padding-bottom:58px!important}
+html .contact{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:'head links' 'pic links';gap:30px 56px;padding:52px;align-items:center}
+.contact .cr{display:contents}.contact h2{grid-area:head;align-self:end}.contact .cl{grid-area:links}
+.contact .pic{grid-area:pic;min-height:0;aspect-ratio:auto;align-self:start;width:250px;padding:9px 9px 11px;background:#fffdf6;rotate:-1.4deg;box-shadow:0 8px 18px -6px #0008}
+.contact .pic img{position:static;height:auto}.contact .pic figcaption{position:static;background:none;color:#5d6472;padding:0;margin-top:8px;font-size:13px}
+.res .pic{width:230px;margin:36px 0 0 148px}
+}
+@media(min-width:601px) and (max-width:980px){
+html .spread{grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:36px}
+html .spread.flip{grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:16px 36px}
+html .contact{gap:26px 36px;padding:40px}.contact .pic{width:210px}
+}
+@media(min-width:601px){#writing{grid-template-columns:minmax(0,1fr) minmax(0,270px)!important}#writing .pic{order:1}}
+@media(min-width:601px) and (max-width:980px){#writing{grid-template-columns:minmax(0,1fr) minmax(0,210px)!important}}
