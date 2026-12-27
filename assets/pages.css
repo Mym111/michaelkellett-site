@@ -89,3 +89,7 @@ html .contact{gap:26px 36px;padding:40px}.contact .pic{width:210px}
 }
 @media(min-width:601px){#writing{grid-template-columns:minmax(0,1fr) minmax(0,270px)!important}#writing .pic{order:1}}
 @media(min-width:601px) and (max-width:980px){#writing{grid-template-columns:minmax(0,1fr) minmax(0,210px)!important}}
+
+/* Mike's own words under a painting, in pencil, above the artist, title and year */
+.pic .say{display:block;font:400 26px/1.02 "Reenie Beanie",cursive;color:var(--pencil);margin-bottom:10px}
+@media(min-width:601px){.res .pic{display:grid;grid-template-columns:212px minmax(0,1fr);gap:26px;align-items:center;width:min(100%,520px);margin-left:44px;padding:0;background:none;box-shadow:none;rotate:none}.res .pic img{padding:9px;background:light-dark(#fffdf6,#232a35);box-shadow:0 1px 1px #0001,0 8px 18px -8px #0006;rotate:-1.6deg}.res .pic figcaption{margin:0}}
