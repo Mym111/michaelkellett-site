@@ -13,6 +13,10 @@ The header tabs are written into each page: parts of the home page first (Demo, 
 
 `drift.html` (/drift) is a hidden, ambient version of the Ascending Ridge: a ten-minute day on a loop. The tiny "drift" link under the painting opens it full screen in an iframe over the home page. It is marked noindex and left out of the sitemap on purpose. The code is in `assets/drift/`: `drift.js` (scene, weather, controls), `dragon.js` (the visitor), `figures.js` (constellations; add one by adding a list of lines) and `music.js` (live Web Audio, no sound files). To check it: `?weather=snow`, `?at=22.5` (hour to start at) and `?dragon` (comes after a few seconds).
 
+## Story
+
+`story.html` (/story) is an animated slide show for people who would rather watch than read: eight pictures, moved along by a click, swipe or arrow key. It is a preview for now: noindex, not in the sitemap, and nothing links to it. The words are in `story.html`. The pictures are in `assets/story/scenes.js`, each one a small flat drawing; `assets/story/story.js` redraws them live in pastel strokes (WebGL 2) and flies the same strokes from one picture to the next. It borrows the dragon and the d20 from `assets/drift/`. To check one picture: `?scene=4`, or `?scene=4&at=6` to hold it still at six seconds.
+
 ## Addresses
 
 Cloudflare Pages serves `tools.html` at /tools and redirects the `.html` address, so links and canonical tags leave `.html` off. `404.html` is shown for addresses that don't exist. When you add a page, add it to `sitemap.xml`. `dungeon.html` and `drift.html` are left out on purpose.

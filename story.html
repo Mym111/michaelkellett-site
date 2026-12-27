@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My story, in pictures · Michael Kellett</title>
+<meta name="description" content="A short animated story about Michael Kellett: data, tools for small businesses, paintings, games and art.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0c0d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/story/story.css">
+</head>
+<body>
+<main id="stage" aria-roledescription="slide show" aria-label="My story, in pictures">
+ <canvas id="paint" aria-hidden="true"></canvas>
+ <canvas id="ink" aria-hidden="true"></canvas>
+ <div id="words">
+  <section class="on"><h1>I look for the story in things.</h1><p>Michael Kellett, analyst and storyteller</p></section>
+  <section><h2>At work, I find it in the numbers.</h2><p>Business intelligence analyst: Power BI, Microsoft Fabric and automation</p></section>
+  <section><h2>For small businesses, I build better tools.</h2><p>Spreadsheets, automations and a first try at AI</p></section>
+  <section><h2>This painting taught me to read paintings.</h2><p>Left to right, I see the five stages of grief.</p><p class="credit">Jacques Louis David, <i>The Death of Socrates</i>, 1787</p></section>
+  <section><h2>So I want a report to read like a painting.</h2><p>This mountain is a chart.</p></section>
+  <section><h2>After hours, I make games and tabletop worlds.</h2><p>Every table rolls the same dice. No two tell the same story.</p></section>
+  <section><h2>And I make art.</h2><p>Flowers, mostly, and a horse called Neigh</p></section>
+  <section><h2>Let's tell a story together.</h2><p>Got data, words or pictures that need work? Tell me about it.</p>
+   <div class="go"><a class="main" href="/contact">Send me a message</a><a href="/services">See my services</a></div>
+   <p class="mail"><a href="mailto:hello@michaelkellett.com">hello@michaelkellett.com</a></p></section>
+ </div>
+ <p id="live" class="vh" aria-live="polite"></p>
+ <a id="leave" href="/">Go to the site</a>
+ <nav id="nav" aria-label="Slides">
+  <button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 5.5L4 12L10 18.5"/></svg></button>
+  <span id="count" aria-hidden="true">1 / 8</span>
+  <button type="button" id="next" aria-label="Next"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 5.5L20 12L14 18.5"/></svg></button>
+ </nav>
+</main>
+<script src="/assets/drift/figures.js"></script>
+<script src="/assets/drift/dragon.js"></script>
+<script src="/assets/story/scenes.js"></script>
+<script src="/assets/story/story.js"></script>
+</body>
+</html>
