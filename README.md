@@ -1,6 +1,10 @@
 # michaelkellett-site
 Portfolio site
 
+## After changing a style or script
+
+Run `python3 scripts/stamp.py` before committing anything in `assets/`. It gives every style and script address a version made from the file's contents. Browsers keep these files for four hours, so without it a returning visitor can get a new page with old styles.
+
 ## Home page
 
 `index.html` with `assets/tiles.css` (base cards and tape) and `assets/pages.css` (page types, bookmark and pencil links). Paintings in `assets/art/` are public domain, from The Metropolitan Museum of Art.
