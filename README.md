@@ -9,9 +9,13 @@ Other pages in the same style load `assets/tiles.css`, `assets/pages.css` and th
 
 The header tabs are written into each page: parts of the home page first (Demo, Writing, Résumé), a gap, then pages of their own (Tools, Services, Contact). Mark the current one with `class="on"`. The gap and phone sizes are in `pages.css`, `sub.css` and `tool-look.css`; on the home page a small script keeps the tabs in view and lifts the one being read.
 
+## Drift
+
+`drift.html` (/drift) is a hidden, ambient version of the Ascending Ridge: a ten-minute day on a loop. The tiny "drift" link under the painting opens it full screen in an iframe over the home page. It is marked noindex and left out of the sitemap on purpose. The code is in `assets/drift/`: `drift.js` (scene, weather, controls), `dragon.js` (the visitor), `figures.js` (constellations; add one by adding a list of lines) and `music.js` (live Web Audio, no sound files). To check it: `?weather=snow`, `?at=22.5` (hour to start at) and `?dragon` (comes after a few seconds).
+
 ## Addresses
 
-Cloudflare Pages serves `tools.html` at /tools and redirects the `.html` address, so links and canonical tags leave `.html` off. `404.html` is shown for addresses that don't exist. When you add a page, add it to `sitemap.xml`. `dungeon.html` is left out on purpose.
+Cloudflare Pages serves `tools.html` at /tools and redirects the `.html` address, so links and canonical tags leave `.html` off. `404.html` is shown for addresses that don't exist. When you add a page, add it to `sitemap.xml`. `dungeon.html` and `drift.html` are left out on purpose.
 
 ## Services
 

@@ -1,0 +1,28 @@
+/* Drift: the scene fills the window, and the controls fade away after a few seconds */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a1628;color:#f6efe4;font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;overscroll-behavior:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;transition:opacity .9s;padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#ui button,#ui a{pointer-events:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;text-shadow:0 1px 10px #0a162899}
+h1{margin:0;font:400 28px/1.1 "Young Serif",Georgia,serif}
+#when{margin:4px 0 0;font-size:15px}
+.low{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+button{min-height:44px;padding:8px 16px;border:1.5px solid #f6efe466;border-radius:3px;background:#0a1628a6;color:inherit;font:600 15px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+button:hover{background:#0a1628e0;border-color:#f6efe4}
+button:disabled{opacity:.4;cursor:default}
+button svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#leave,.pace button{width:44px;padding:0;display:grid;place-items:center}
+.pace{display:flex;align-items:center;border:1.5px solid #f6efe466;border-radius:3px;background:#0a1628a6}
+.pace button{border:0;background:none}
+.pace span{min-width:64px;text-align:center;font-weight:600;font-size:15px}
+.credit{margin-left:auto;padding:12px 0;color:#f6efe4d9;font-size:13px;text-shadow:0 1px 6px #0a1628}
+a:focus-visible,button:focus-visible{outline:3px solid #e6a883;outline-offset:3px}
+#note{position:fixed;left:0;right:0;top:44%;margin:0;padding:0 20px;text-align:center;font:400 24px/1.3 "Young Serif",Georgia,serif;text-shadow:0 1px 14px #0a1628;opacity:0;transition:opacity .6s;pointer-events:none}
+#note.on{opacity:1}
+body.quiet #ui{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+body.quiet{cursor:none}
+body::after{content:"";position:fixed;inset:0;background:#0a1628;opacity:0;pointer-events:none;transition:opacity .7s}
+body.leaving::after{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:600px){.credit{width:100%;margin:0;padding:4px 0}}
