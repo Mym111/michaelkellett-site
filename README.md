@@ -9,6 +9,10 @@ Other pages in the same style load `assets/tiles.css`, `assets/pages.css` and th
 
 The header tabs are written into each page: parts of the home page first (Demo, Writing, Résumé), a gap, then pages of their own (Tools, Services, Contact). Mark the current one with `class="on"`. The gap and phone sizes are in `pages.css`, `sub.css` and `tool-look.css`; on the home page a small script keeps the tabs in view and lifts the one being read.
 
+## Addresses
+
+Cloudflare Pages serves `tools.html` at /tools and redirects the `.html` address, so links and canonical tags leave `.html` off. `404.html` is shown for addresses that don't exist. When you add a page, add it to `sitemap.xml`. `dungeon.html` is left out on purpose.
+
 ## Services
 
 `services.html` is the page for small-business leads: what I can fix, working examples, how it works, and a starter email. No libraries. The contact form (also on `contact.html`, served at /contact; shared code in `assets/contact.css` and `assets/contact.js`) posts to `functions/api/contact.js`, which checks Cloudflare Turnstile and sends the message with Cloudflare Email Sending. The settings it needs are listed at the top of that file; until they are all set, the page shows an email button instead.
