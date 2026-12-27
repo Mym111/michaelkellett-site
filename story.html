@@ -13,9 +13,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Reenie+Beanie&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/story/story.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]scene=/.test(location.search))document.documentElement.classList.add("shut")</script>
 </head>
 <body>
-<main id="stage" aria-roledescription="slide show" aria-label="My story, in pictures">
+<div id="book">
+<main id="stage" class="blank" aria-roledescription="slide show" aria-label="My story, in pictures">
  <canvas id="paint" aria-hidden="true"></canvas>
  <canvas id="ink" aria-hidden="true"></canvas>
  <div id="words">
@@ -36,8 +38,15 @@
   <button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 5.5L4 12L10 18.5"/></svg></button>
   <span id="count" aria-hidden="true">1 / 8</span>
   <button type="button" id="next" aria-label="Next"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 5.5L20 12L14 18.5"/></svg></button>
+   <a id="close" href="/">Close the book</a>
  </nav>
 </main>
+<div id="cover" aria-hidden="true">
+ <div class="front"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice"><path d="M0 352L58 322 116 336 174 288 232 302 290 252 348 274 406 214 464 236 522 164 580 184 640 118"/></svg>
+  <div class="label"><b>My story</b><span>Michael Kellett</span></div><i class="band"></i></div>
+ <div class="inside"></div>
+</div>
+</div>
 <script src="/assets/drift/figures.js"></script>
 <script src="/assets/drift/dragon.js"></script>
 <script src="/assets/story/scenes.js"></script>

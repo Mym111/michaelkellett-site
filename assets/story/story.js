@@ -7,10 +7,10 @@
 const {scenes,load,clamp,mix,smooth,part}=window.STORY,$=s=>document.querySelector(s),Q=new URLSearchParams(location.search);
 const stage=$('#stage'),view=$('#paint'),inkC=$('#ink'),ink=inkC.getContext('2d'),slides=[...document.querySelectorAll('#words section')];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,hold=Q.has('at')?parseFloat(Q.get('at')):null;
-const LAST=scenes.length-1,FLY=2.5,FADE=.7;
+const root=document.documentElement,shut=()=>root.classList.contains('shut'),PAGE='#fffdf6',LAST=scenes.length-1,FLY=2.5,FADE=.7;
 const gl=view.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
 const flat=gl?null:view.getContext('2d');
-let L,dpr,N,cur=clamp((parseInt(Q.get('scene'))||1)-1,0,LAST),was=null,queue=0,p=1,rate=1,say=false,clock=0,began=0,left=0,ready=false;
+let L,dpr,N,cur=clamp((parseInt(Q.get('scene'))||1)-1,0,LAST),was=null,queue=0,p=1,rate=1,fresh=false,say=false,clock=0,began=0,left=0,ready=false;
 
 /* ---------- strokes ---------- */
 const VS=`#version 300 es
@@ -121,7 +121,7 @@ function frame(now){
  raf=requestAnimationFrame(frame);let dt=(now-lastT)/1000;lastT=now;if(dt>.5)dt=.016;
  if(!still&&p>=1&&frames<90&&!Q.has('n')&&gl){frames++;slow+=dt;if(frames===45&&slow/45>.03){draws=Math.round(N*.62);if(dpr>1){dpr=1;view.width=L.W;view.height=L.H}}}
  dt=Math.min(dt,.05);clock+=dt;
- if(p<1){p=Math.min(1,p+dt*rate/(still?FADE:FLY));if(say&&p>.55){say=false;words();if(byKey&&cur===LAST)slides[LAST].querySelector('a').focus({preventScroll:true,focusVisible:false})}if(p>=1){was=null;rate=1;if(queue){const q=queue;queue=0;go(cur+q)}}}
+ if(p<1){p=Math.min(1,p+dt*rate/(still?FADE:FLY));if(fresh&&p>.5)stage.classList.remove('blank');if(say&&p>.55){say=false;words();if(byKey&&cur===LAST)slides[LAST].querySelector('a').focus({preventScroll:true,focusVisible:false})}if(p>=1){was=null;fresh=false;rate=1;if(queue){const q=queue;queue=0;go(cur+q)}}}
  render();
 }
 function render(){
@@ -136,7 +136,7 @@ function strokes(s,t,tA){
  const A=was==null?cur:was,a=scenes[A];
  if(held[1]!==cur||!s.still||p<1){if(!(s.still&&held[1]===cur)){show(1,cur,s.still?0:t);held[1]=cur}}
  if(was!=null&&held[0]!==was){show(0,was,scenes[was].still?0:tA);held[0]=was}
- gl.viewport(0,0,view.width,view.height);const c0=rgb(a.paper),c1=rgb(s.paper),e=smooth(p);gl.clearColor(...c0.map((v,i)=>mix(v,c1[i],e)),1);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.viewport(0,0,view.width,view.height);const c0=rgb(fresh&&p<1?PAGE:a.paper),c1=rgb(s.paper),e=smooth(p);gl.clearColor(...c0.map((v,i)=>mix(v,c1[i],e)),1);gl.clear(gl.COLOR_BUFFER_BIT);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  const vA=cam(A,was==null?t:tA),vB=cam(cur,t);
  gl.useProgram(prog);gl.uniform1i(U.tA,was==null?1:0);gl.uniform1i(U.tB,1);gl.uniform1i(U.tooth,2);gl.uniform2f(U.res,L.W,L.H);
@@ -160,7 +160,7 @@ function words(){
  document.querySelector('meta[name=theme-color]').content=s.paper;
 }
 function go(i){
- if(!ready||i<0||i>LAST||i===cur)return;
+ if(!ready||shut()||i<0||i>LAST||i===cur)return;
  if(p<1){queue=clamp(i-cur,-1,1);rate=5;return}                 /* already moving: hurry, then carry on */
  was=cur;left=hold!=null?hold:still?scenes[cur].rest:clock-began;cur=i;began=clock;p=0;
  if(gl){give(0,set(was));give(1,set(cur));held[0]=null;held[1]=null;if(still){give(0,set(cur))}}
@@ -179,7 +179,18 @@ stage.addEventListener('pointercancel',()=>down=null);
 stage.addEventListener('click',e=>{if(performance.now()-swiped<400){e.preventDefault();return}if(e.target.closest('a,button')||String(getSelection()))return;step(1)});
 stage.addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const on=e.target.closest&&e.target.closest('a,button');
- if(e.key==='ArrowRight'||e.key==='PageDown'||(!on&&(e.key===' '||e.key==='Enter')))step(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);else if(e.key==='Escape')location.href=$('#leave').href;else return;e.preventDefault()});
+ if(e.key==='ArrowRight'||e.key==='PageDown'||(!on&&(e.key===' '||e.key==='Enter')))step(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);else if(e.key==='Escape')$('#leave').click();else return;e.preventDefault()});
+
+/* ---------- the sketchbook: the page is the window, and the cover is the same size, hinged on its left edge ----------
+   'shut' on <html> closes it (story.css moves it). It starts shut, set in the page's head, unless motion is turned off. */
+let leaving=false;
+function leave(href){
+ if(leaving)return;if(still||!ready||hold!=null){location.href=href;return}
+ leaving=true;root.classList.add('closing');$('#cover').offsetWidth;root.classList.add('shut');
+ setTimeout(()=>location.href=href,1750);
+}
+[$('#leave'),$('#close')].forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();leave(a.href)}));
+addEventListener('pageshow',e=>{if(e.persisted&&leaving)location.reload()});   /* came back to a closed book: open it again */
 
 /* ---------- start ---------- */
 let timer=0;
@@ -196,13 +207,17 @@ Promise.all([load(),document.fonts?Promise.all(['Reenie Beanie','Young Serif'].m
   [[1,bufs[0],3],[2,bufs[1],3],[3,R4,4]].forEach(([i,b,n])=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(i,1)});
   gl.bindVertexArray(null);gl.activeTexture(gl.TEXTURE2);tooth=texture(paper(),gl.REPEAT);gl.activeTexture(gl.TEXTURE0);texs=[texture(),texture()];
  }
- size();ready=true;
+ size();
  if(gl){
   /* the strokes blow in from outside and settle into the first picture */
   const home=set(cur),far=home.slice();for(let i=0;i<N;i++){const a=Math.random()*6.283,d=.75+Math.random()*.5;far[i*3]=.5+Math.cos(a)*d;far[i*3+1]=.5+Math.sin(a)*d}
-  give(1,home);give(0,far);if(!still&&hold==null){p=0}
-  setTimeout(()=>{if(scenes[cur+1]){set(cur+1);sharp(cur+1)}},3200);
+  give(1,home);give(0,far);if(!still&&hold==null){p=0;fresh=true}
  }
- began=clock;lastT=performance.now();stage.dataset.ready='1';raf=requestAnimationFrame(frame);
+ const play=()=>{ready=true;began=clock;lastT=performance.now();stage.dataset.ready='1';raf=requestAnimationFrame(frame);
+  if(gl)setTimeout(()=>{if(scenes[cur+1]){set(cur+1);sharp(cur+1)}},3200)};
+ if(!shut()){stage.classList.remove('blank');play();return}
+ render();                                                    /* an empty page, waiting under the cover */
+ if(!fresh)stage.classList.remove('blank');
+ setTimeout(()=>{root.classList.remove('shut');setTimeout(play,650)},Math.max(60,1000-performance.now()));
 }).catch(e=>{console.error(e);location.replace('/')});
 })();

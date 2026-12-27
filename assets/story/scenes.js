@@ -212,15 +212,17 @@ function person(c,x,y,s,f,col,rim,t){                         /* sitting on a lo
  c.strokeStyle=rim;c.lineWidth=3.4;c.lineCap='round';c.beginPath();c.ellipse(3,-98,15,17.5,.1,-1.1,1);c.stroke();c.beginPath();c.moveTo(12,-74);c.quadraticCurveTo(20,-60,44,-45);c.moveTo(24,-27);c.lineTo(46,-28);c.quadraticCurveTo(54,-26,52,-16);c.lineTo(47,12);c.stroke();c.restore();
 }
 const camp=(w,h,L)=>L.tall?{x:w*.52,y:h*.5,s:Math.min(w/390,h/844)*.74}:{x:w*.725,y:h*.735,s:Math.min(w/1440,h/860)*1.32};
+/* the ridge across the lake, high enough to clear the roofs of the little town */
+const distant=(w,h,L)=>PEAK.map((v,i)=>[i*w/11,h*(L.tall?.39-.09-.18*v:.56-.055-.26*v)]);
 const fire={paper:'#0c1529',fly:1,wind:[0,-.35],from:'in',rest:8,keys:[8,6],
  paint(c,w,h,t,L){
   const shore=h*(L.tall?.39:.56),F=camp(w,h,L),lit=smooth(part(t,1.2,3.2)),fl=1+.06*Math.sin(t*9)+.05*Math.sin(t*14.3+1);
   c.fillStyle=fall(c,0,0,0,shore,[[0,'#091328'],[.6,'#1f3562'],[1,'#5d5672']]);c.fillRect(0,0,w,shore+1);starry(c,w,h,t,h*.42);
-  const p=PEAK.map((v,i)=>[i*w/11,shore-h*.035-h*(L.tall?.2:.27)*v]);poly(c,[[0,shore],...p,[w,shore]],fall(c,0,shore-h*.3,0,shore,[[0,'#274a7c'],[1,'#152c52']]));
-  const n=L.tall?8:7,sw=w*(L.tall?.085:.042);for(let i=0;i<n;i++){const x=w*(L.tall?.08:.47)+i*sw*1.08,b=sw*(1+.8*((i*37)%10)/10);c.fillStyle=['#24406b','#4b3740','#2d4a72'][i%3];c.fillRect(x,shore-b,sw,b);if(i%2)poly(c,[[x-sw*.05,shore-b],[x+sw/2,shore-b-sw*.45],[x+sw*1.05,shore-b]],'#1a2a48');
+  const p=distant(w,h,L);poly(c,[[0,shore],...p,[w,shore]],fall(c,0,shore-h*.3,0,shore,[[0,'#274a7c'],[1,'#152c52']]));
+  const n=L.tall?8:7,sw=L.tall?w*.08:Math.min(w*.038,h*.058),x0=w*(L.tall?.5:.625)-n*sw*.54;for(let i=0;i<n;i++){const x=x0+i*sw*1.08,b=sw*(1+.55*((i*37)%10)/10);c.fillStyle=['#24406b','#4b3740','#2d4a72'][i%3];c.fillRect(x,shore-b,sw,b);if(i%2)poly(c,[[x-sw*.05,shore-b],[x+sw/2,shore-b-sw*.45],[x+sw*1.05,shore-b]],'#1a2a48');
    c.globalAlpha=part(t,1+i*.25,1.4+i*.25);c.fillStyle='#ffd08c';c.fillRect(x+sw*.18,shore-b*.8,sw*.27,sw*.32);c.fillRect(x+sw*.55,shore-b*.8,sw*.27,sw*.32);c.fillRect(x+sw*.2,shore-sw*.36,sw*.6,sw*.28);c.globalAlpha=1}
   c.fillStyle=fall(c,0,shore,0,h*.8,[[0,'#41466a'],[.35,'#1c335c'],[1,'#0c1a35']]);c.fillRect(0,shore,w,h-shore);
-  for(let i=0;i<n;i+=1){const x=w*(L.tall?.08:.47)+i*sw*1.08;c.globalAlpha=.4*part(t,1+i*.25,1.4+i*.25);c.fillStyle='#ffc988';for(let q=0;q<4;q++)c.fillRect(x+sw*.2+Math.sin(t*2+q*2+i)*sw*.12,shore+h*(.006+q*.013),sw*.5,h*.005)}c.globalAlpha=1;
+  for(let i=0;i<n;i+=1){const x=x0+i*sw*1.08;c.globalAlpha=.4*part(t,1+i*.25,1.4+i*.25);c.fillStyle='#ffc988';for(let q=0;q<4;q++)c.fillRect(x+sw*.2+Math.sin(t*2+q*2+i)*sw*.12,shore+h*(.006+q*.013),sw*.5,h*.005)}c.globalAlpha=1;
   poly(c,hills(w,h,F.y-20*F.s,h*.008,2),'#0c1629');
   c.save();c.globalCompositeOperation='lighter';c.globalAlpha=lit*fl;c.translate(F.x,F.y+8*F.s);c.save();c.scale(1,.36);glow(c,0,0,330*F.s,[[0,'#d5783aee'],[.4,'#8a452266'],[1,'#8a452200']]);c.restore();glow(c,0,-60*F.s,300*F.s,[[0,'#e08a4866'],[1,'#e08a4800']]);c.restore();
   const s=F.s,log=(x,W)=>{c.fillStyle='#2b1d1c';c.beginPath();c.roundRect(F.x+x*s,F.y-4*s,W*s,24*s,11*s);c.fill();c.fillStyle=`rgba(224,138,72,${.45*lit})`;c.fillRect(F.x+(x+8)*s,F.y-4*s,(W-16)*s,4*s)};
@@ -236,7 +238,7 @@ const fire={paper:'#0c1529',fly:1,wind:[0,-.35],from:'in',rest:8,keys:[8,6],
    const x=F.x+(b-.5)*50*F.s+Math.sin(k*7+a*9)*26*F.s*(1+k)+(b-.5)*k*w*.5,y=F.y-70*F.s-out(k)*(F.y-70*F.s-h*(.05+d*.25));
    c.globalAlpha=(k<.08?k/.08:1-part(k,.75,1))*.95;c.fillStyle=k<.45?'#ffb36b':'#fff0d6';c.beginPath();c.arc(x,y,mix(3.4,1.9,k)*u,0,TAU);c.fill()}c.globalAlpha=1;
   if(t>3){c.save();c.translate((((t-3)*.035)%1.5)*w*1.05-w*.1,h*.17+Math.sin(t*.5)*h*.02);c.scale(.2*u,.2*u);DriftDragon.draw(c,t,{body:'#0b1a34',near:'#4a80ba',far:'#23497a',line:'#f0a56c'});c.restore()}
-  const s=PEAK.map((v,i)=>[i*w/11,h*(L.tall?.39:.56)-h*.035-h*(L.tall?.2:.27)*v]);pencil(c,s,smooth(part(t,1,4)),'#f0a56c99',2.4*u,.5)}};
+  pencil(c,distant(w,h,L),smooth(part(t,1,4)),'#f0a56c99',2.4*u,.5)}};
 
 return {load,scenes:[portrait,data,street,paintings,mountain,dragon,art,fire],clamp,mix,part,smooth};
 })();
