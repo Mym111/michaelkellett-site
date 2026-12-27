@@ -42,6 +42,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #d98a58;outline-offset:3p
 
 /* The sketchbook. Open, the page fills the window and the cover has swung away to the left. */
 body{perspective:240vmax;perspective-origin:50% 45%}
+#book,#cover{pointer-events:none}#stage{pointer-events:auto;transform:translateZ(0)}
 #book{position:fixed;inset:0;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.6,0,.2,1)}
 #book::before{content:"";position:absolute;inset:-1.6vmin;left:0;border-radius:0 2vmin 2vmin 0;background:#7d3c1a;transform:translateZ(-3px);box-shadow:0 4vmin 9vmin #0007}
 #book::after{content:"";position:absolute;inset:0 -.8vmin -.8vmin 0;border-radius:0 1vmin 1vmin 0;background:repeating-linear-gradient(90deg,#e9e1d0 0 2px,#cfc5b1 2px 3px);transform:translateZ(-2px)}
