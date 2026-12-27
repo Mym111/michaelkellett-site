@@ -1,0 +1,30 @@
+/* Pages other than the home page. Load after tool.css, tiles.css and pages.css, which hold the papers, bookmarks and pencil links. */
+.desk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 24px;padding-top:30px;padding-bottom:34px}
+html .desk>.t{--pad:52px;position:relative;grid-column:span 12;padding:36px 34px 34px 52px;scroll-margin-top:70px}
+html .desk>.t.w8{grid-column:span 8}html .desk>.t.w4{grid-column:span 4}
+html .desk>.t.book{--pad:36px;padding:38px 36px 34px!important}
+html .desk>.t.note{--tilt:.6deg}
+.desk h2{font-size:clamp(26px,2.6vw,34px)}
+.desk a:focus-visible{outline:3px solid light-dark(#1f4f8a,#c06c36);outline-offset:3px}
+/* opening page */
+html .desk>.t.top{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px 64px;align-items:center;padding-right:64px}
+html .top h1{font-size:clamp(42px,5.4vw,70px);line-height:1.05;text-wrap:balance}
+.top p{max-width:36em;margin:0 0 14px;line-height:32px;color:var(--mute)}.top p b{color:var(--ink)}.top .lead{font-size:19px;margin-top:20px;color:var(--ink)}
+.top .asis{font-size:14px;line-height:1.6;margin:0}
+.top .pic img{padding:9px;background:light-dark(#fffdf6,#232a35);box-shadow:0 1px 1px #0001,0 8px 18px -8px #0006;rotate:1.4deg}
+.top .pic figcaption{font-size:13.5px;margin-top:14px}
+/* the main tool of a page, with its bookmark */
+.first{display:grid;gap:16px;justify-items:start;margin:20px 0 14px}.first h3{font-size:24px}.first p{margin:6px 0 0;color:var(--mute);max-width:34em}
+/* a list of tools: pencil icon, name, what it does, file types */
+html .tl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px 34px;align-content:start}.book .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+html .tl a,html .note .tl li a{display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;color:inherit;text-decoration:none}
+html .tl .pn,html .note li .pn{width:36px;height:36px;margin-top:2px;stroke-width:1.5;color:light-dark(#1f4f8a,#e6a883)}
+.tl .tx>*{display:block}.tl b{font:400 20px/1.2 "Young Serif",Georgia,serif;color:var(--ink)}
+.tl .tx>span{color:var(--mute);font-size:16px;line-height:1.45;margin-top:5px}.tl small{font-size:13.5px;color:var(--mute);margin-top:5px}
+.tl a:hover b,.tl a:focus-visible b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+html .note .tl b{font:400 33px/.95 "Reenie Beanie",cursive}html .note .tl .tx>span{font:400 25px/1.02 "Reenie Beanie",cursive;color:var(--pencil)}.note .tl small{display:none}
+footer .cred{display:block;margin-top:6px}
+@media(max-width:980px){html .desk>.t.w8,html .desk>.t.w4{grid-column:span 12}html .desk>.t.top{gap:36px;padding-right:40px}}
+@media(max-width:600px){.desk{gap:30px 0}html .desk>.t{--pad:44px;padding:32px 22px 28px 44px}html .desk>.t.book,html .desk>.t.note{--pad:26px;padding:34px 26px 28px!important}
+ html .desk>.t.top{grid-template-columns:minmax(0,1fr);padding-right:22px}.top .pic{width:200px}.book .tl{grid-template-columns:minmax(0,1fr)}}
+html header.bar .tabs a{font:600 14.5px "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none}
