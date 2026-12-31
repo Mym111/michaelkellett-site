@@ -143,8 +143,10 @@ export async function onRequestGet({ request }) {
     attempt('Trending', async () => trending(await get(TRENDS)), []),
     attempt('Forecast', async () => forecast(await get(FORECAST)), { now: null, stories: [] }),
     Promise.all(Object.entries(CHANNELS).map(([k, h]) => attempt(k, async () => {
-      const page = await get(`https://www.youtube.com/${h}/live`);
-      const id = page.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/)?.[1];
+      const url = `https://www.youtube.com/${h}/live`, find = (page) => page.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})/)?.[1];
+      let id = find(await get(url));
+      // now and then YouTube answers with the channel's page instead, so ask once more, plainly
+      if (!id) id = find(await (await fetch(url, { headers: { 'user-agent': UA['user-agent'], 'accept-language': 'en-CA,en' }, signal: AbortSignal.timeout(6000) })).text());
       if (!id) throw new Error('no live stream found');
       return id;
     }, ''))),
@@ -167,8 +169,8 @@ export async function onRequestGet({ request }) {
   Object.keys(CHANNELS).forEach((k, i) => { if (lives[i]) live[k] = lives[i]; });
   if (lofi) live.lofi = lofi;
   const body = { at: Date.now(), stories, live, now: sky.now };
-  if (check) body.check = report;
+  if (check) return new Response(JSON.stringify({ check: report, now: sky.now }, null, 1), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
   return new Response(JSON.stringify(body), {
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': check || !stories.news.length ? 'no-store' : `public, max-age=${KEEP}` },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': !stories.news.length ? 'no-store' : `public, max-age=${KEEP}` },
   });
 }
