@@ -173,7 +173,7 @@ function start(){
  move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active','Forecast'],pick:i=>set(MODES[i])});
  move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode!=='active')set('active')}});
  move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sound',col:62,stops:['Mute all','Very low','Medium','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
- marks();Forecast.start({icon,deg});
+ marks();Forecast.start({deg});
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
  let m='active';try{const v=localStorage.getItem('lookout-mode');if(MODES.includes(v))m=v}catch(e){}set(m);
