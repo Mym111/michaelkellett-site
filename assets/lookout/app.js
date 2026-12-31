@@ -176,6 +176,9 @@ function start(){
  marks();Forecast.start({deg});
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
+ /* keep the screen on while Lookout is showing; ask again if the browser lets go */
+ let lock=null;const awake=async()=>{if(!navigator.wakeLock||document.hidden||lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+ document.addEventListener('visibilitychange',awake);setInterval(awake,6e4);awake();
  let m='active';try{const v=localStorage.getItem('lookout-mode');if(MODES.includes(v))m=v}catch(e){}set(m);
  $('#pause').hidden=Scene.STILL;$('#pause').onclick=e=>{const b=e.currentTarget,p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);Scene.pause(p)};
  $('#prev').onclick=()=>Scene.step(-1);$('#next').onclick=()=>Scene.step(1);
