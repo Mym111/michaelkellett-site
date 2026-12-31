@@ -1,26 +1,33 @@
 // Fresh stories and current stream ids for /lookout. Reads public news feeds, keeps each headline, the feed's own
-// short description, its picture and its link, and mixes them by mood: news, fun and weather.
+// short description, its picture and its link, and mixes them by mood: news, local, fun and weather.
 // Nothing about the visitor is used, stored or logged. Ask for one mood at a time: ?mood=fun. Add &check to see how each source is doing.
 const yt = (id) => `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`;
+const NEWS_LIVE = { cbc: '@CBCNewsToronto', cbcn: '@CBCNews', aje: '@aljazeeraenglish' }; // CBC's own feed turns this server away (Dec 2026), but its video is fine
 // One entry for each mood. To add a mood: an entry here, and one with the same name in assets/lookout/feed.js.
 //   feeds: name, address, how many stories to take, and if needed { days: how old a story may be, cover: true if the pictures are only on the articles }
 //   live:  a YouTube handle ('@name'), or a list to try in order, where a name without @ is a Twitch channel. The first one that is live wins
-//   extra: 'trending' (what Canada is searching for), 'forecast' (the week in Stratford) or 'today' (just today and any warnings), which need reading in their own way
+//   extra: 'trending' (what people are searching for), 'forecast' (the week in Stratford) or 'today' (just today and any warnings), which need reading in their own way
 const MOODS = {
-  news: {
-    extra: ['today', 'trending'],
+  news: { // the world, and what people are looking up
+    extra: ['trending'],
     feeds: [
-      // Local first: Stratford, then the region around it. (The Beacon Herald has no feed, and Global's Kitchener one isn't local)
-      ['Stratford Today', 'https://www.stratfordtoday.ca/rss/local-news', 4],
-      ['CTV Kitchener', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/kitchener/?outputType=xml', 3],
-      ['Blackburn News', 'https://blackburnnews.com/midwestern-ontario/feed/', 2],
-      // CBC's feed turns this server away (Dec 2026), so CTV stands in for it
-      ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/?outputType=xml', 3],
-      ['Global News', 'https://globalnews.ca/feed/', 3],
-      ['BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml', 3],
+      ['BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml', 4],
       ['The Guardian', 'https://www.theguardian.com/international/rss', 3],
+      ['Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml', 3, { cover: true }],
+      ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/world/?outputType=xml', 2],
+      ['Global News', 'https://globalnews.ca/world/feed/', 2],
     ],
-    live: { cbc: '@CBCNewsToronto', cbcn: '@CBCNews', aje: '@aljazeeraenglish' },
+    live: NEWS_LIVE,
+  },
+  local: { // Stratford, then the region around it. (The Beacon Herald has no feed, and Global's Kitchener one isn't local)
+    extra: ['today'],
+    feeds: [
+      ['Stratford Today', 'https://www.stratfordtoday.ca/rss/local-news', 8],
+      ['CTV Kitchener', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/kitchener/?outputType=xml', 5],
+      ['Blackburn News', 'https://blackburnnews.com/midwestern-ontario/feed/', 4],
+      ['CityNews Kitchener', 'https://kitchener.citynews.ca/feed/', 3, { cover: true }],
+    ],
+    live: NEWS_LIVE,
   },
   fun: {
     feeds: [
@@ -64,7 +71,8 @@ const MOODS = {
     live: { twn: '@weathernetwork' },
   },
 };
-const TRENDS = 'https://trends.google.com/trending/rss?geo=CA'; // what people in Canada are searching for, with a news story for each
+const TRENDS = [['US', 'the U.S.'], ['CA', 'Canada'], ['GB', 'the U.K.']]; // Google's lists go by country; each search comes with a news story
+const searches = (place) => `https://trends.google.com/trending/rss?geo=${place}`;
 const FORECAST = 'https://weather.gc.ca/rss/weather/43.37_-80.98_e.xml'; // Environment Canada, Stratford
 const KEEP = 600; // seconds
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; Lookout/1.0; +https://michaelkellett.com)', accept: 'application/rss+xml, application/xml, text/xml, text/html;q=0.8, */*;q=0.5', 'accept-language': 'en-CA,en;q=0.9' };
@@ -127,14 +135,14 @@ function parse(xml, src, take, { days = 7, cover } = {}) {
   }
   return out;
 }
-function trending(xml) {
+function trending(xml, where) {
   const out = [];
   for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
     const q = plain(raw(item, 'title')), n = raw(item, 'ht:news_item');
     const t = plain(raw(n, 'ht:news_item_title')), u = https(raw(n, 'ht:news_item_url')), img = https(raw(n, 'ht:news_item_picture') || raw(item, 'ht:picture')), src = plain(raw(n, 'ht:news_item_source'));
-    if (/\b(voici|les|des|une|pour|dans|cette|avec|sur)\b/i.test(t)) continue; // the list is for all of Canada; the page is in English
-    if (/[a-z]/i.test(q) && t && u && img && src && t.length < 130) out.push({ t, say: `Trending in Canada: people are searching for “${q}”.`, u, src, img, at: 0 });
-    if (out.length >= 5) break;
+    if (/\b(voici|les|des|une|pour|dans|cette|avec|sur)\b/i.test(t)) continue; // the page is in English
+    if (/[a-z]/i.test(q) && t && u && img && src && t.length < 130) out.push({ t, say: `Trending in ${where}: people are searching for “${q}”.`, u, src, img, at: 0 });
+    if (out.length >= 3) break;
   }
   return out;
 }
@@ -204,7 +212,7 @@ const covered = (list) => Promise.all(list.map(async (s) => {
 }));
 
 // The last good copy of each mood, source by source. It answers for the first few minutes, and fills in for a source that is having a bad day
-const FRESH = 300, box = (name) => new Request(`https://michaelkellett.com/api/lookout-kept/3/${name}`);
+const FRESH = 300, box = (name) => new Request(`https://michaelkellett.com/api/lookout-kept/4/${name}`);
 const kept = async (name) => { try { const r = await caches.default.match(box(name)); return r ? await r.json() : null; } catch { return null; } };
 const keep = async (name, v) => { try { await caches.default.put(box(name), new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } })); } catch { /* it only saves work */ } };
 
@@ -217,12 +225,12 @@ export async function onRequestGet(context) {
   const attempt = async (what, f, none) => { try { const v = await f(); good[what] = v; report.push([what, Array.isArray(v) ? v.length : v.stories ? v.stories.length : v]); return v; } catch (e) { const was = old?.good?.[what]; if (was) good[what] = was; report.push([what, String(e) + (was ? ', so the last good copy is used' : '')]); return was || none; } };
   const [lists, trends, sky, lives, lofi] = await Promise.all([
     Promise.all(mood.feeds.map(([src, url, take, more]) => attempt(src, async () => { const list = parse(await get(url), src, take, more); return more?.cover ? covered(list) : list; }, []))),
-    mood.extra?.includes('trending') ? attempt('Trending', async () => trending(await get(TRENDS)), []) : [],
+    mood.extra?.includes('trending') ? Promise.all(TRENDS.map(([place, where]) => attempt(`Trending ${place}`, async () => trending(await get(searches(place)), where), []))) : [],
     mood.extra?.some((x) => x === 'forecast' || x === 'today') ? attempt('Forecast', async () => forecast(await get(FORECAST)), { now: null, stories: [] }) : null,
     Promise.all(Object.entries(mood.live).map(async ([k, who]) => [k, await attempt(k, () => liveNow(who), '')])),
     attempt('lofi', lofiGirl, ''),
   ]);
-  const news = turns([...lists.slice(0, 1), ...(trends.length ? [trends] : []), ...lists.slice(1)]);
+  const news = turns(lists.flatMap((l, i) => (trends[i] ? [trends[i], l] : [l]))); // a trending story, then a news story
   const days = sky ? sky.stories.map(({ day, ...s }) => ({ ...s, first: !!day })) : [], today = days.findIndex((s) => s.first);
   for (const s of days) delete s.first;
   const stories = mood.extra?.includes('today') ? [...days.slice(0, today + 1), ...news] : between(days, news);

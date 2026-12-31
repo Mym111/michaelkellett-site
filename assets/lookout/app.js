@@ -27,7 +27,7 @@ function place(at,top){
 /* ---- sound. One thing is heard at a time: Live video, Music or Lofi Girl. Changing channel only changes the picture while music plays.
    Lofi Girl's player stays open, silent, while you listen to the video. The volume covers all of it, and Mute always wins ---- */
 const VOL={mute:0,low:.05,medium:.3,normal:1},YT='https://www.youtube-nocookie.com';
-const VOLS=['mute','low','medium','normal'],HEAR=['','video','music','lofi'],FEEL=['news','fun','weather'],MODES=['drift','active'],move={};   /* move: puts each slider where it belongs, see sliders.js */
+const VOLS=['mute','low','medium','normal'],HEAR=['','video','music','lofi'],FEEL=['news','local','fun','weather'],MODES=['drift','active'],move={};   /* move: puts each slider where it belongs, see sliders.js */
 let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
 const talk=()=>saying?.2:1;
 const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}" src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -121,10 +121,10 @@ async function weather(){
 /* When Open-Meteo can't be reached, Environment Canada's reading stands in */
 let reading=null;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
 function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
- const d=(ALL.weather||ALL.news||[]).find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
+ const d=(ALL.weather||ALL.local||[]).find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
  $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
 
-/* ---- moods: News, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */
+/* ---- moods: News, Local, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */
 function deal(fresh){STORIES=ALL&&ALL[mood]||FEED;stale=STORIES===FEED;$('#old').hidden=!stale;if(fresh){for(const a of cards.values())a.remove();cards.clear();first=null}}
 function feel(m){if(m===mood||!MOODS[m])return;mood=m;hush();now=ON[m];marks();if(ALL||stale)deal(true);screen();try{localStorage.setItem('lookout-mood',m)}catch(e){}}
 const marks=()=>move.mood(FEEL.indexOf(mood));
@@ -164,7 +164,7 @@ function begin(){
 function start(){
  try{const v=localStorage.getItem('lookout-vol');if(v in VOL){vol=v;if(v!=='mute')loud=v}}catch(e){}
  try{const m=localStorage.getItem('lookout-mood');if(MOODS[m]){mood=m;now=ON[m]}}catch(e){}
- move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Fun','Weather'],pick:i=>feel(FEEL[i])});
+ move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Local','Fun','Weather'],pick:i=>feel(FEEL[i])});
  move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active'],pick:i=>set(MODES[i])});
  move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode==='drift')set('active')}});
  move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sound',col:62,stops:['Mute all','Very low','Medium','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
