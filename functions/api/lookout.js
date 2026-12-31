@@ -3,7 +3,7 @@
 // Nothing about the visitor is used, stored or logged. Ask for one mood at a time: ?mood=fun. Add &check to see how each source is doing.
 const yt = (id) => `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`;
 // One entry for each mood. To add a mood: an entry here, and one with the same name in assets/lookout/feed.js.
-//   feeds: name, address, how many stories to take
+//   feeds: name, address, how many stories to take, and if needed { days: how old a story may be, cover: true if the pictures are only on the articles }
 //   live:  a YouTube handle ('@name'), or a list to try in order, where a name without @ is a Twitch channel. The first one that is live wins
 //   extra: 'trending' or 'forecast', which need reading in their own way
 const MOODS = {
@@ -20,13 +20,13 @@ const MOODS = {
   },
   fun: {
     feeds: [
-      ['N4G', 'https://n4g.com/feed', 4],
+      ['N4G', 'https://n4g.com/feed', 4, { cover: true }],
       ['EN World', 'https://www.enworld.org/ewr-porta/index.rss', 3],
       ['Rotten Tomatoes Trailers', yt('UCi8e0iOVk1fEOogdfu4YgfA'), 2],
       ['Polygon', 'https://www.polygon.com/feed/', 2],
       ['Dropout', yt('UCPDXXXJj9nax0fr0Wfc048g'), 2],
       ['Geek Native', 'https://www.geeknative.com/feed/', 2],
-      ['Colossal', 'https://www.thisiscolossal.com/feed/', 1],
+      ['Colossal', 'https://www.thisiscolossal.com/feed/', 1, { days: 14 }],
       ['Critical Role', yt('UCpXBGqwsBkpvcYjsJBQ7LEQ'), 1],
       ['Eurogamer', 'https://www.eurogamer.net/feed', 1],
       ['Rascal', 'https://www.rascal.news/rss/', 1],
@@ -40,7 +40,7 @@ const MOODS = {
       ['Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index', 1],
     ],
     live: {
-      gaming: ['gamesdonequick', 'esamarathon', 'rpglimitbreak', 'eslcs', 'riotgames', 'speedrun', 'twitchplayspokemon'],
+      gaming: ['gamesdonequick', 'esamarathon', 'rpglimitbreak', 'eslcs', 'speedrun', 'twitchplayspokemon'],
       chess: ['chess', 'chess24', 'chessbrah', '@STLChessClub', 'gmhikaru', 'gothamchess'],
       ross: '@bobross_thejoyofpainting', mst: '@MST3K', cats: '@kittenacademy', bay: '@MontereyBayAquarium',
     },
@@ -51,9 +51,9 @@ const MOODS = {
       ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/climate-and-environment/?outputType=xml', 4],
       ['The Guardian', 'https://www.theguardian.com/environment/rss', 3],
       ['Global News', 'https://globalnews.ca/environment/feed/', 3],
-      ['The Narwhal', 'https://thenarwhal.ca/feed/', 2],
+      ['The Narwhal', 'https://thenarwhal.ca/feed/', 2, { days: 14 }],
       ['NASA Earth Observatory', 'https://earthobservatory.nasa.gov/feeds/earth-observatory.rss', 1],
-      ['Grist', 'https://grist.org/feed/', 2],
+      ['Grist', 'https://grist.org/feed/', 2, { days: 14 }],
     ],
     live: { twn: '@weathernetwork' },
   },
@@ -95,12 +95,13 @@ function picture(item) {
     if (!url || /(video|audio)\//i.test(tag) || /medium=["']video/i.test(tag)) continue;
     found.push([+(tag.match(/\bwidth=["'](\d+)/i)?.[1] || 400), url]);
   }
+  item = item.replace(/<img\b[^>]*emoji[^>]*>/gi, '').replace(/&lt;img\b[^&]*emoji/gi, '');
   if (found.length) return https(found.sort((a, b) => Math.abs(a[0] - 480) - Math.abs(b[0] - 480))[0][1]);
   const img = decode(item).match(/<img\b[^>]*\bsrc=["']([^"']+)/i)?.[1];
   return img ? https(img) : '';
 }
 const blurb = (s) => s.split(/\s*(?:►|▶|https?:|Subscribe\b|SUBSCRIBE\b|Sign up\b|Buy Tickets\b|#\w)/)[0]; // video descriptions turn into adverts after the first lines
-function parse(xml, src, take) {
+function parse(xml, src, take, { days = 7, cover } = {}) {
   const out = [];
   for (const [item] of xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)) {
     const video = raw(item, 'yt:videoId');
@@ -111,11 +112,11 @@ function parse(xml, src, take) {
     const u = https(raw(item, 'link') || item.match(/<link\b[^>]*\bhref=["']([^"']+)/i)?.[1] || '');
     const at = Date.parse(raw(item, 'pubDate') || raw(item, 'published') || raw(item, 'updated') || raw(item, 'dc:date')) || 0;
     const when = at > Date.now() ? 0 : at; // some feeds (CTV) stamp stories in the future; better no time than a wrong one
-    const img = video ? '' : picture(item);
-    if (at && Date.now() - at > (video ? 21 : 7) * 864e5) continue; // a week old is not news
+    const img = video || cover ? '' : picture(item);
+    if (at && Date.now() - at > (video ? 21 : days) * 864e5) continue; // a week old is not news
     if (!t || !u || SKIP.test(t) || t.length >= 130) continue;
     if (video) { if (!/\/shorts\//.test(u) && !/#short/i.test(item) && /^[\w-]{11}$/.test(video)) out.push({ t, say: say || `New from ${src}.`, u, src, yt: video, from: src, at: when }); }
-    else if (img && (say.length > 30 || (!say && src === 'AV Club')) && !/\/the-curator\//.test(u)) out.push({ t, say, u, src, img: smaller(img), at: when });
+    else if ((img || cover) && (say.length > 30 || (!say && src === 'AV Club')) && !/\/the-curator\//.test(u)) out.push({ t, say, u, src, img: smaller(img), at: when });
     if (out.length >= take) break;
   }
   return out;
@@ -151,7 +152,7 @@ function forecast(xml) {
   return { now, stories: [...alerts, ...days] };
 }
 const get = async (url) => {
-  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(6000), cf: { cacheTtl: KEEP, cacheEverything: true } });
+  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(6000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': KEEP, '300-599': 0 } } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.text();
 };
@@ -188,11 +189,25 @@ async function lofiGirl() { // she runs many streams at once, so look for the ma
   return ids.pop()[1];
 }
 
-export async function onRequestGet({ request }) {
+// Some feeds have no pictures, but their articles name one for sharing
+const covered = (list) => Promise.all(list.map(async (s) => {
+  const tag = await get(s.u).then((page) => page.match(/<meta\b[^>]*property=["']og:image["'][^>]*>/i)?.[0] || '', () => '');
+  return { ...s, img: https(tag.match(/content=["']([^"']+)/i)?.[1] || '') };
+}));
+
+// The last good copy of each mood, source by source. It answers for the first few minutes, and fills in for a source that is having a bad day
+const FRESH = 300, box = (name) => new Request(`https://michaelkellett.com/api/lookout-kept/3/${name}`);
+const kept = async (name) => { try { const r = await caches.default.match(box(name)); return r ? await r.json() : null; } catch { return null; } };
+const keep = async (name, v) => { try { await caches.default.put(box(name), new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } })); } catch { /* it only saves work */ } };
+
+export async function onRequestGet({ request, waitUntil }) {
   const ask = new URL(request.url).searchParams, check = ask.has('check'), name = Object.hasOwn(MOODS, ask.get('mood')) ? ask.get('mood') : 'news', mood = MOODS[name], report = [];
-  const attempt = async (what, f, none) => { try { const v = await f(); report.push([what, Array.isArray(v) ? v.length : v.stories ? v.stories.length : v]); return v; } catch (e) { report.push([what, String(e)]); return none; } };
+  const old = await kept(name), send = (body, ok) => new Response(JSON.stringify(body, null, check ? 1 : 0), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': check || !ok ? 'no-store' : `public, max-age=${FRESH}` } });
+  if (old && !check && Date.now() - old.body.at < FRESH * 1000) return send(old.body, true);
+  const good = {};
+  const attempt = async (what, f, none) => { try { const v = await f(); good[what] = v; report.push([what, Array.isArray(v) ? v.length : v.stories ? v.stories.length : v]); return v; } catch (e) { const was = old?.good?.[what]; if (was) good[what] = was; report.push([what, String(e) + (was ? ', so the last good copy is used' : '')]); return was || none; } };
   const [lists, trends, sky, lives, lofi] = await Promise.all([
-    Promise.all(mood.feeds.map(([src, url, take]) => attempt(src, async () => parse(await get(url), src, take), []))),
+    Promise.all(mood.feeds.map(([src, url, take, more]) => attempt(src, async () => { const list = parse(await get(url), src, take, more); return more?.cover ? covered(list) : list; }, []))),
     mood.extra === 'trending' ? attempt('Trending', async () => trending(await get(TRENDS)), []) : [],
     mood.extra === 'forecast' ? attempt('Forecast', async () => forecast(await get(FORECAST)), { now: null, stories: [] }) : null,
     Promise.all(Object.entries(mood.live).map(async ([k, who]) => [k, await attempt(k, () => liveNow(who), '')])),
@@ -202,8 +217,7 @@ export async function onRequestGet({ request }) {
   const stories = sky ? between(sky.stories.map(({ day, ...s }) => s), news) : news;
   const live = Object.fromEntries(lives.filter(([, v]) => v));
   if (lofi) live.lofi = lofi;
-  const body = check ? { mood: name, moods: Object.keys(MOODS), check: report, first: stories.slice(0, 8).map((s) => `${s.src}: ${s.t}`) } : { at: Date.now(), stories, live, now: sky?.now };
-  return new Response(JSON.stringify(body, null, check ? 1 : 0), {
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': check || !stories.length ? 'no-store' : `public, max-age=${KEEP}` },
-  });
+  const body = { at: Date.now(), stories, live, now: sky?.now };
+  if (stories.length) { const saving = keep(name, { body, good }); if (waitUntil) waitUntil(saving); else await saving; }
+  return send(check ? { mood: name, moods: Object.keys(MOODS), check: report, first: stories.slice(0, 8).map((s) => `${s.src}: ${s.t}`) } : body, stories.length);
 }
