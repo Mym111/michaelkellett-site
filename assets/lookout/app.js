@@ -97,14 +97,14 @@ async function weather(){
   const next=h.time.map((t,i)=>({t,i,n:+t.slice(11,13)})).filter(x=>x.t>c.time&&x.n%3===0&&(x.n>=6||x.n===0)).slice(0,3),hour=n=>n===0?'12 AM':n===12?'Noon':n<12?n+' AM':n-12+' PM';
   const p=d.precipitation_probability_max[0],feels=Math.round(c.apparent_temperature)!==Math.round(c.temperature_2m)?`, feels like ${deg(c.apparent_temperature)}`:'';
   $('#sky').innerHTML=`${icon(c.weather_code,c.is_day)}<b>${deg(c.temperature_2m)}</b><div><p>${Scene.WORD[Scene.KIND(c.weather_code)]}${feels}</p><p>High ${deg(d.temperature_2m_max[0])}, low ${deg(d.temperature_2m_min[0])}${p==null?'':`, ${p}% chance of rain or snow`}</p></div>`;
-  $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();
+  $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();credit('Weather data by Open-Meteo.com','https://open-meteo.com/');
  }catch(e){if(!weather.at||Date.now()-weather.at>72e5){weather.at=0;$('#later').textContent='';spare()}}   /* better none than old */
 }
 
 /* When Open-Meteo can't be reached, Environment Canada's reading stands in */
-let reading=null;
+let reading=null;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
 function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
- const d=ALL.weather.find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);
+ const d=ALL.weather.find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
  $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
 
 /* ---- moods: News, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */
