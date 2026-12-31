@@ -93,8 +93,20 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 #news h2,#news p{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}#news p{-webkit-line-clamp:4}#news nav{margin-left:156px}
 </style>
 <main id="news" aria-label="Headlines"></main>
+<style>
+#fore{position:fixed;inset:0;z-index:3;pointer-events:none}#fore .fh{position:absolute;left:20px;top:122px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;pointer-events:auto;max-width:calc(100% - 40px)}
+#fore h2{font-size:24px}#fore .fh>h2,#fnote:not(:empty),#falert a{background:#0a1628d9;border-radius:3px;padding:9px 13px}#falert{display:flex;gap:8px;flex-wrap:wrap}#falert a{background:var(--orange);color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+#lofibox:not([hidden])~#fore .fh{max-width:calc(100% - 420px)}
+#days{list-style:none;margin:0;padding:0;animation:arrive 1s}@keyframes arrive{0%,45%{opacity:0}}#days li{position:absolute;top:0;bottom:0}
+#days .day{position:absolute;inset:auto 6px 0;text-align:center;line-height:1.35;color:#e4e6ea;font-size:15px}#days .day b{font:400 21px/1.2 "Young Serif",Georgia,serif;color:var(--cream)}#days .day span{color:#c3cad6;font-size:14px;white-space:nowrap}#days .wet{color:#a9d0f7}#days .more{color:#c3cad6}
+#days .hi{position:absolute;left:50%;transform:translate(-50%,calc(-100% - 13px));display:flex;align-items:center;gap:4px;background:#0a1628c7;border-radius:3px;padding:2px 11px 2px 7px;white-space:nowrap}#days .hi svg{width:38px;height:38px}#days .hi b{font:400 28px/1 "Young Serif",Georgia,serif}
+#days .lo{position:absolute;left:100%;transform:translate(-50%,calc(-100% - 11px));background:#0a1628c7;border-radius:3px;padding:2px 8px;font-size:16px;font-weight:600;color:#c9dcf3;white-space:nowrap;z-index:1}#days .lo.end{transform:translate(calc(-100% - 6px),calc(-100% - 11px))}
+#days .day{height:148px}[data-size=wide] #days .day{font-size:17px;height:198px}[data-size=slim] #days .hi{flex-direction:column;gap:0;padding:2px 8px 4px}[data-size=slim] #days .hi b{font-size:23px}[data-size=slim] #days .day{font-size:14px;inset-inline:2px}[data-size=slim] #days .day b{font-size:18px}
+.forecast #news{display:none}.forecast #watch{opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .9s,transform .9s,visibility 0s .9s}.seg button:disabled{opacity:.35;cursor:default}
+</style>
+<section id="fore" aria-label="Stratford forecast" hidden><div class="fh"><h2>Stratford forecast</h2><div id="span"></div><div id="falert"></div><p id="fnote" role="status"></p></div><ol id="days"></ol></section>
 <a id="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
 <style>#credit{padding:2px 7px;border-radius:3px;background:#0a1628cc;position:fixed;z-index:3;right:14px;bottom:7px;font-size:13px;color:#c3cad6;transition:opacity .8s}.quiet #credit{opacity:0}</style>
-<script src="/assets/lookout/feed.js?v=645ef3f2"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/radar.js?v=3c7e06dd"></script><script src="/assets/lookout/sliders.js?v=9209f0a3"></script><script src="/assets/lookout/app.js?v=8097eef9"></script><script src="/assets/lookout/scene.js?v=2345e7dc"></script><script>Lookout.start()</script>
+<script src="/assets/lookout/feed.js?v=e5eadf4e"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/forecast.js?v=bb5083b5"></script><script src="/assets/lookout/radar.js?v=3c7e06dd"></script><script src="/assets/lookout/sliders.js?v=c5eed59c"></script><script src="/assets/lookout/app.js?v=f8ec3ba2"></script><script src="/assets/lookout/scene.js?v=a483287e"></script><script>Lookout.start()</script>
 </body>
 </html>

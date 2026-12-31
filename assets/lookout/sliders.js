@@ -9,9 +9,9 @@ const THEMES={
  peaks(c,n){const y=[17,14,18,15],W=c*n;let d='M0 27';for(let i=0;i<n;i++)d+=`L${c*(i+.5)} ${y[i]}L${c*(i+1)} ${i<n-1?26:27}`;
   return {y:i=>y[i],back:`<path d="${d}V${H}H0z" fill="#24497a"/>${line(d)}${y.slice(0,n).map((v,i)=>dot(c*(i+.5),v)).join('')}`,
    thumb:`<path d="M0 0V-13" stroke="${CREAM}" stroke-width="1.8" stroke-linecap="round"/><path d="M.8-13L12-9.500.8-6z" fill="${CREAM}"/><circle r="3.200" fill="${LINE}"/>`}},
- /* calm water on the left, livelier on the right */
+ /* calm water on the left, livelier on the right, and a lighthouse to see ahead from */
  water(c,n){const W=c*n;let d='M0 22',e='M0 27';for(let x=2;x<=W;x+=2){const a=3.2*Math.max(0,(x/W-.38)/.62);d+=`L${x} ${(22+Math.sin(x*.42)*a).toFixed(1)}`;e+=`L${x} ${(27+Math.sin(x*.42+2)*a*.5).toFixed(1)}`}
-  return {y:()=>20,back:`<path d="${d}V${H}H0z" fill="#24497a"/>${line(d)}<path d="${e}" fill="none" stroke="#5f86b8" stroke-width="1.300"/>`,
+  return {y:()=>20,back:`<path d="${d}V${H}H0z" fill="#24497a"/>${line(d)}<path d="${e}" fill="none" stroke="#5f86b8" stroke-width="1.300"/>${n>2?`<path d="M${W-14} 21l1.500-14h5l1.500 14z" fill="${CREAM}"/><path d="M${W-13.300} 7h6.600v-3.500l-3.300-2.500-3.300 2.500z" fill="${LINE}"/><path d="M${W-13} 13h6" stroke="${LINE}" stroke-width="2"/>`:''}`,
    thumb:`<path d="M-9-1H9L5.500 4H-5.500z" fill="${LINE}"/><path d="M-1-3V-17L-8-3z" fill="${CREAM}"/><path d="M1-3V-14L7-3z" fill="${CREAM}" opacity=".8"/>`}},
  /* a bird that sits by what you're hearing */
  wire(c,n){const W=c*n,y=x=>18+7*(1-((x/W-.5)*2)**2)-3;let d=`M0 ${y(0)}`;for(let x=6;x<=W;x+=6)d+=`L${x} ${y(x).toFixed(1)}`;
