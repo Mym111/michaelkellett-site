@@ -1,5 +1,5 @@
 /* Lookout. Three frames: headlines along the mountains, the drifting scene, and a live video.
-   Active shows all three; Drift leaves out the video. Stories come from /api/lookout, channels are in feed.js, drawings in art.js, the landscape in scene.js. */
+   Active shows all three; Drift leaves out the video; Forecast (forecast.js) turns the mountains into the days ahead. Stories come from /api/lookout, channels are in feed.js, drawings in art.js, the landscape in scene.js. */
 window.Lookout=(()=>{
 const $=s=>document.querySelector(s),B=document.body;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,7 +27,7 @@ function place(at,top){
 /* ---- sound. One thing is heard at a time: Live video, Music or Lofi Girl. Changing channel only changes the picture while music plays.
    Lofi Girl's player stays open, silent, while you listen to the video. The volume covers all of it, and Mute always wins ---- */
 const VOL={mute:0,low:.05,medium:.3,normal:1},YT='https://www.youtube-nocookie.com';
-const VOLS=['mute','low','medium','normal'],HEAR=['','video','music','lofi'],FEEL=['news','local','fun','weather'],MODES=['drift','active'],move={};   /* move: puts each slider where it belongs, see sliders.js */
+const VOLS=['mute','low','medium','normal'],HEAR=['','video','music','lofi'],FEEL=['news','local','fun'],MODES=['drift','active','forecast'],move={};   /* move: puts each slider where it belongs, see sliders.js */
 let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
 const talk=()=>saying?.2:1;
 const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}" src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -46,7 +46,7 @@ function use(what){ /* hand the sound over */
  if(what!=='lofi'&&what!=='video'){$('#lofibox').innerHTML='';$('#lofibox').hidden=true}
  src=what;if(what==='music')DriftMusic.start();
  if(what==='lofi'&&$('#lofibox').hidden){$('#lofibox').hidden=false;$('#lofibox').innerHTML=open?player({t:'Lofi Girl',yt:LOFI.yt},'lofi',true):picture({art:'live'})}
- sound();if(what&&vol==='mute')nudge();
+ Forecast.redraw();sound();if(what&&vol==='mute')nudge();
 }
 const unhear=()=>use($('#lofibox').hidden?'':'lofi');       /* the video goes silent, and Lofi Girl comes back if she was on */
 function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Turn the volume up to hear it.',60);const b=$('#vol');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
@@ -112,22 +112,23 @@ function icon(code,light){const k=Scene.KIND(code),c='#f6efe4',
  return `<svg viewBox="0 0 44 44" aria-hidden="true">${b}</svg>`}
 async function weather(){
  if(!open)return;
- try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.37&longitude=-80.98&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FToronto&forecast_days=2',{signal:AbortSignal.timeout(10000)});
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.37&longitude=-80.98&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_probability_max,rain_sum,snowfall_sum,wind_speed_10m_max,sunrise,sunset&timezone=America%2FToronto&forecast_days=11',{signal:AbortSignal.timeout(10000)});
   if(!r.ok)throw 0;const w=await r.json(),c=w.current,h=w.hourly,d=w.daily;Scene.weather(c.weather_code,c.wind_speed_10m,c.wind_direction_10m);
   const next=h.time.map((t,i)=>({t,i,n:+t.slice(11,13)})).filter(x=>x.t>c.time&&x.n%3===0&&(x.n>=6||x.n===0)).slice(0,3),hour=n=>n===0?'12 AM':n===12?'Noon':n<12?n+' AM':n-12+' PM';
+  const list=Forecast.openMeteo(w);Forecast.take(list,'meteo');
   const p=d.precipitation_probability_max[0],feels=Math.round(c.apparent_temperature)!==Math.round(c.temperature_2m)?`, feels like ${deg(c.apparent_temperature)}`:'';
-  $('#sky').innerHTML=`${icon(c.weather_code,c.is_day)}<b>${deg(c.temperature_2m)}</b><div><p>${Scene.WORD[Scene.KIND(c.weather_code)]}${feels}</p><p>High ${deg(d.temperature_2m_max[0])}, low ${deg(d.temperature_2m_min[0])}${p==null?'':`, ${p}% chance of rain or snow`}</p></div>`;
+  $('#sky').innerHTML=`${icon(c.weather_code,c.is_day)}<b>${deg(c.temperature_2m)}</b><div><p>${Scene.WORD[Scene.KIND(c.weather_code)]}${feels}</p><p>High ${deg(d.temperature_2m_max[0])}, low ${deg(list[0].lo??d.temperature_2m_min[0])}${p==null?'':`, ${p}% chance of rain or snow`}</p></div>`;
   $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();credit('Weather data by Open-Meteo.com','https://open-meteo.com/');
- }catch(e){if(!weather.at||Date.now()-weather.at>72e5){weather.at=0;$('#later').textContent='';spare()}}   /* better none than old */
+ }catch(e){if(!weather.at||Date.now()-weather.at>72e5){weather.at=0;$('#later').textContent='';Forecast.lost();if(ahead)Forecast.take(Forecast.canada(ahead),'canada');Forecast.redraw();spare()}}   /* better none than old */
 }
 
 /* When Open-Meteo can't be reached, Environment Canada's reading stands in */
-let reading=null;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
+let reading=null,ahead=null;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
 function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
- const d=(ALL.weather||ALL.local||[]).find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
+ const d=(ALL.local||[]).find(s=>'wx' in s&&!s.alert),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
  $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
 
-/* ---- moods: News, Local, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */
+/* ---- moods: News, Local or Fun. Each has its own stories and its own channels. Volume and music carry over ---- */
 function deal(fresh){STORIES=ALL&&ALL[mood]||FEED;stale=STORIES===FEED;$('#old').hidden=!stale;if(fresh){for(const a of cards.values())a.remove();cards.clear();first=null}}
 function feel(m){if(m===mood||!MOODS[m])return;mood=m;hush();now=ON[m];marks();if(ALL||stale)deal(true);screen();try{localStorage.setItem('lookout-mood',m)}catch(e){}}
 const marks=()=>move.mood(FEEL.indexOf(mood));
@@ -135,7 +136,7 @@ const marks=()=>move.mood(FEEL.indexOf(mood));
 /* ---- modes ---- */
 let mode='',quietAt=0;
 const wake=()=>{B.classList.remove('quiet');quietAt=performance.now()+4000};
-function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();if(m==='drift'&&src==='video')unhear();screen();Scene.dream(m==='drift');
+function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();if(m!=='active'&&src==='video')unhear();screen();Forecast.open(m==='forecast');for(const id of ['#prev','#next'])$(id).disabled=m==='forecast';Scene.dream(m==='drift');
  move.mode(MODES.indexOf(m));
  try{localStorage.setItem('lookout-mode',m)}catch(e){}}
 
@@ -145,6 +146,7 @@ async function refresh(){
  const got=await Promise.allSettled([mood,...FEEL.filter(m=>m!==mood)].map(async m=>{
   const r=await fetch(`/api/lookout?mood=${m}`,{signal:AbortSignal.timeout(20000)}),d=await r.json();if(!d.stories.length)throw 0;
   const first=stale||!ALL||!ALL[m];ALL={...ALL,[m]:d.stories};let due=false;if('now' in d){reading=d.now;spare()}
+  if(m==='local'){Forecast.warn(d.stories.filter(s=>s.alert));if(d.days){ahead=d.days;Forecast.take(Forecast.canada(ahead),'canada')}}
   if(m===mood){stale=false;$('#old').hidden=true;deal(first)}
   for(const c of MOODS[m]){const v=d.live[c.key];if(!v)continue;const shown=c===now,n=typeof v==='string'?{yt:v}:v,same=!!c.off===!!n.off&&(n.off||(c.yt===n.yt&&c.tw===n.tw));if(same)continue;
    if(!n.off){c.yt=n.yt;c.tw=n.tw}c.off=n.off;if(c.off&&ON[m]===c){ON[m]=MOODS[m].find(x=>!x.off);if(now===c)now=ON[m]}
@@ -167,14 +169,14 @@ function begin(){
 function start(){
  try{const v=localStorage.getItem('lookout-vol');if(v in VOL){vol=v;if(v!=='mute')loud=v}}catch(e){}
  try{const m=localStorage.getItem('lookout-mood');if(MOODS[m]){mood=m;now=ON[m]}}catch(e){}
- move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Local','Fun','Weather'],pick:i=>feel(FEEL[i])});
- move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active'],pick:i=>set(MODES[i])});
- move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode==='drift')set('active')}});
+ move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Local','Fun'],pick:i=>{feel(FEEL[i]);if(mode==='forecast')set('active')}});
+ move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active','Forecast'],pick:i=>set(MODES[i])});
+ move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode!=='active')set('active')}});
  move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sound',col:62,stops:['Mute all','Very low','Medium','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
- marks();
+ marks();Forecast.start({icon,deg});
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
- let m='active';try{m=localStorage.getItem('lookout-mode')==='drift'?'drift':'active'}catch(e){}set(m);
+ let m='active';try{const v=localStorage.getItem('lookout-mode');if(MODES.includes(v))m=v}catch(e){}set(m);
  $('#pause').hidden=Scene.STILL;$('#pause').onclick=e=>{const b=e.currentTarget,p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);Scene.pause(p)};
  $('#prev').onclick=()=>Scene.step(-1);$('#next').onclick=()=>Scene.step(1);
  $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(MOODS[mood][i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
@@ -189,7 +191,7 @@ function start(){
  news.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;Scene.hold(true);news.scrollLeft=0;const a=e.target.closest('article'),w=a.offsetWidth;if(a.x<0||a.x+w>innerWidth)Scene.show(a.x-Math.max(0,(innerWidth-w)/2))});
  news.addEventListener('focusout',()=>Scene.hold(false));
  addEventListener('pointermove',e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)wake()});addEventListener('pointerdown',wake);
- addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='m'||e.key==='M'){volume(vol==='mute'?loud:'mute');return}if(e.target.type==='range')return;if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
+ addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='m'||e.key==='M'){volume(vol==='mute'?loud:'mute');return}if(e.target.type==='range')return;if(mode==='forecast'&&/^Arrow/.test(e.key))return;if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
  setInterval(()=>{if(mode==='drift'&&performance.now()>quietAt&&!document.activeElement.matches(':focus-visible'))B.classList.add('quiet')},500);
 }
 return {start:begin,place};

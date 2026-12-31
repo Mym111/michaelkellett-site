@@ -12,14 +12,14 @@ window.MOODS={
   {key:'chess',t:'Chess',say:'Whoever is on, from Chess.com to the Saint Louis Chess Club.',yt:'sTWnsFMcQyc',art:'live'},
   {key:'mst',t:'MST3K',say:'Bad movies, good company.',yt:'PkI53hoyrkk',art:'live'},
   {key:'cats',t:'Kitten Academy',say:'Live kittens.',yt:'lSGLULlTZHk',art:'live'},
-  {key:'bay',t:'Monterey Bay Aquarium',say:'Whichever of the aquarium’s cams is on.',yt:'QWGYS9IOqYc',art:'live'}],
- weather:[
-  {key:'twn',t:'The Weather Network',say:'Canadian forecasts and weather news, around the clock.',yt:'8QqfFfN6-tg',art:'live'},
-  {t:'Canada right now',say:'Radar, alerts, wildfires, quakes and aurora on one live map.',yt:'pgSloR2fjsw',art:'live'}]
+  {key:'bay',t:'Monterey Bay Aquarium',say:'Whichever of the aquarium’s cams is on.',yt:'QWGYS9IOqYc',art:'live'}]
 };
-const RADAR={radar:1,t:'Stratford radar',say:'Rain and snow around Stratford, from Environment Canada.',art:'storm'};   /* drawn by radar.js, no sound */
-MOODS.local=[{...RADAR},...MOODS.news.map(c=>({...c}))];      /* Local has the radar, then the same channels as News */
-MOODS.weather.splice(1,0,{...RADAR});
+/* News and Local share their channels. The radar is drawn by radar.js and has no sound */
+const SKY=[{radar:1,t:'Stratford radar',say:'Rain and snow around Stratford, from Environment Canada.',art:'storm'},
+ {key:'twn',t:'The Weather Network',say:'Canadian forecasts and weather news, around the clock.',yt:'8QqfFfN6-tg',art:'live'},
+ {t:'Canada right now',say:'Radar, alerts, wildfires, quakes and aurora on one live map.',yt:'pgSloR2fjsw',art:'live'}];
+MOODS.local=[SKY[0],...MOODS.news,...SKY.slice(1)].map(c=>({...c}));
+MOODS.news.push(...SKY);
 /* The main “beats to relax/study to” stream. /api/lookout finds its current id */
 window.LOFI={yt:'rFZHOHl-L8A'};
 window.FEED=[

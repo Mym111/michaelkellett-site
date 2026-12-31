@@ -1,12 +1,12 @@
 // Fresh stories and current stream ids for /lookout. Reads public news feeds, keeps each headline, the feed's own
-// short description, its picture and its link, and mixes them by mood: news, local, fun and weather.
+// short description, its picture and its link, and mixes them by mood: news, local and fun.
 // Nothing about the visitor is used, stored or logged. Ask for one mood at a time: ?mood=fun. Add &check to see how each source is doing.
 const yt = (id) => `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`;
-const NEWS_LIVE = { cbc: '@CBCNewsToronto', cbcn: '@CBCNews', aje: '@aljazeeraenglish' }; // CBC's own feed turns this server away (Dec 2026), but its video is fine
+const NEWS_LIVE = { cbc: '@CBCNewsToronto', cbcn: '@CBCNews', aje: '@aljazeeraenglish', twn: '@weathernetwork' }; // CBC's own feed turns this server away (Dec 2026), but its video is fine
 // One entry for each mood. To add a mood: an entry here, and one with the same name in assets/lookout/feed.js.
-//   feeds: name, address, how many stories to take, and if needed { days: how old a story may be, cover: true if the pictures are only on the articles }
+//   feeds: name, address, how many stories to take, and if needed { days: how old a story may be, cover: true if the pictures are only on the articles, as: the name to show }
 //   live:  a YouTube handle ('@name'), or a list to try in order, where a name without @ is a Twitch channel. The first one that is live wins
-//   extra: 'trending' (what people are searching for), 'forecast' (the week in Stratford) or 'today' (just today and any warnings), which need reading in their own way
+//   extra: 'trending' (what people are searching for) or 'today' (Stratford's weather today and any warnings), which need reading in their own way
 const MOODS = {
   news: { // the world, and what people are looking up
     extra: ['trending'],
@@ -16,6 +16,12 @@ const MOODS = {
       ['Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml', 3, { cover: true }],
       ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/world/?outputType=xml', 2],
       ['Global News', 'https://globalnews.ca/world/feed/', 2],
+      // climate and environment
+      ['The Guardian, environment', 'https://www.theguardian.com/environment/rss', 2, { as: 'The Guardian' }],
+      ['CTV News, climate', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/climate-and-environment/?outputType=xml', 2, { as: 'CTV News' }],
+      ['The Narwhal', 'https://thenarwhal.ca/feed/', 1, { days: 14 }],
+      ['Grist', 'https://grist.org/feed/', 1, { days: 14 }],
+      ['NASA Earth Observatory', 'https://earthobservatory.nasa.gov/feeds/earth-observatory.rss', 1],
     ],
     live: NEWS_LIVE,
   },
@@ -57,18 +63,6 @@ const MOODS = {
       chess: ['chess', 'chess24', 'chessbrah', '@STLChessClub', 'gmhikaru', 'gothamchess'],
       ross: '@bobross_thejoyofpainting', mst: '@MST3K', cats: '@kittenacademy', bay: '@MontereyBayAquarium',
     },
-  },
-  weather: {
-    extra: ['forecast'],
-    feeds: [
-      ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/climate-and-environment/?outputType=xml', 4],
-      ['The Guardian', 'https://www.theguardian.com/environment/rss', 3],
-      ['Global News', 'https://globalnews.ca/environment/feed/', 3],
-      ['The Narwhal', 'https://thenarwhal.ca/feed/', 2, { days: 14 }],
-      ['NASA Earth Observatory', 'https://earthobservatory.nasa.gov/feeds/earth-observatory.rss', 1],
-      ['Grist', 'https://grist.org/feed/', 2, { days: 14 }],
-    ],
-    live: { twn: '@weathernetwork' },
   },
 };
 const TRENDS = [['US', 'the U.S.'], ['CA', 'Canada'], ['GB', 'the U.K.']]; // Google's lists go by country; each search comes with a news story
@@ -150,21 +144,25 @@ function trending(xml, where) {
 const code = (s) => /thunder/i.test(s) ? 95 : /snow|flurr|blizzard|ice pellets/i.test(s) ? 73 : /rain|shower/i.test(s) ? 63 : /drizzle/i.test(s) ? 53 : /\bfog|mist|haze|smoke/i.test(s) ? 45 : /mix of sun|partly|cloudy periods|sunny periods|few clouds|clearing|increasing cloud/i.test(s) ? 2 : /cloud|overcast/i.test(s) ? 3 : 0;
 const figures = (s) => s.replace(/\bminus (\d+)/gi, '−$1').replace(/\bplus (\d+)/gi, '$1').replace(/\b(High|Low|Temperature \w+ to) zero\b/gi, '$1 0').replace(/ percent/g, '%').replace(/\b(High|Low|Wind chill|Humidex) (−?\d+)/g, '$1 $2°');
 function forecast(xml) {
-  const days = [], alerts = [];let now = null;
+  const days = [], alerts = [], week = [];let now = null;
+  const at = (s, what) => { const m = figures(s).match(new RegExp(`${what}\\D{0,12}?(−?\\d+)°?`, 'i')); return m ? +m[1].replace('−', '-') : null; };
   for (const [item] of xml.matchAll(/<entry>[\s\S]*?<\/entry>/gi)) {
     const title = plain(raw(item, 'title')), kind = item.match(/<category\b[^>]*term="([^"]*)/i)?.[1] || '', u = https(item.match(/<link\b[^>]*\bhref="([^"]+)/i)?.[1] || ''), src = 'Environment Canada';
     const text = figures(plain(raw(item, 'summary')).replace(/\s*Forecast issued .*$/i, ''));
     if (/^current conditions/i.test(title)) { const m = title.match(/:\s*(?:(.*?),\s*)?(-?[\d.]+)\s*°C/); if (m) now = { say: m[1] || '', temp: +m[2], code: code(m[1] || '') }; continue; }
     if (/warnings and watches/i.test(kind) || /\b(warning|watch|advisory|statement)\b/i.test(title.split(':')[0])) {
-      if (!/^no /i.test(title)) { const t = title.replace(/,[^,]*$/, '').toLowerCase().replace(/ - /, ': '); alerts.push({ t: t[0].toUpperCase() + t.slice(1), say: `In effect for the Stratford area. ${text}`.trim(), u, src, wx: 95, light: 1, at: 0 }); }
+      if (!/^no /i.test(title)) { const t = title.replace(/,[^,]*$/, '').toLowerCase().replace(/ - /, ': '); alerts.push({ t: t[0].toUpperCase() + t.slice(1), say: `In effect for the Stratford area. ${text}`.trim(), u, src, wx: 95, light: 1, at: 0, alert: 1 }); }
       continue;
     }
     const m = title.match(/^([A-Za-z ]+):\s*(.*)$/);if (!m || !text) continue;
+    const isNight = /night/i.test(m[1]), before = week[week.length - 1]; // the same days as numbers, for the Forecast landscape
+    if (isNight) { if (before && m[1].startsWith(before.day)) before.lo = at(m[2], 'Low'); }
+    else week.push({ day: m[1], hi: at(m[2], 'High'), lo: null, code: code(m[2]), word: m[2].split('.')[0], pop: +(m[2].match(/POP (\d+)/)?.[1] || 0) });
     const night = /night/i.test(m[1]), last = days[days.length - 1];
     if (night && last && last.light && m[1].startsWith(last.day)) last.say += ` Overnight: ${figures(m[2]).replace(/\s*POP.*$/, '').replace(/^[A-Z]/, (c) => c.toLowerCase())}`;
     else days.push({ day: m[1], t: `${m[1]}: ${(figures(m[2]).match(/(High|Low) −?\d+°/i)?.[0] || figures(m[2]).split('.')[0]).replace(/^[A-Z]/, (c) => c.toLowerCase())}`, say: text, u, src, wx: code(m[2]), light: night ? 0 : 1, at: 0 });
   }
-  return { now, stories: [...alerts, ...days] };
+  return { now, week, stories: [...alerts, ...days] };
 }
 const get = async (url) => {
   let r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(6000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': KEEP, '300-599': 0 } } });
@@ -178,8 +176,6 @@ const turns = (lists) => { // one from each in turn, so no source takes over
   return out;
 };
 
-// Forecast first, then a story between the days that follow
-const between = (days, news) => { const out = days.splice(0, Math.max(2, days.length - 5)), rest = [...news]; for (const d of days) { const s = rest.shift(); if (s) out.push(s); out.push(d); } return [...out, ...rest]; };
 
 const plainly = (url, more) => fetch(url, { headers: { 'user-agent': UA['user-agent'], 'accept-language': 'en-CA,en' }, signal: AbortSignal.timeout(6000), ...more });
 async function onYouTube(handle) {
@@ -212,7 +208,7 @@ const covered = (list) => Promise.all(list.map(async (s) => {
 }));
 
 // The last good copy of each mood, source by source. It answers for the first few minutes, and fills in for a source that is having a bad day
-const FRESH = 300, box = (name) => new Request(`https://michaelkellett.com/api/lookout-kept/4/${name}`);
+const FRESH = 300, box = (name) => new Request(`https://michaelkellett.com/api/lookout-kept/5/${name}`);
 const kept = async (name) => { try { const r = await caches.default.match(box(name)); return r ? await r.json() : null; } catch { return null; } };
 const keep = async (name, v) => { try { await caches.default.put(box(name), new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } })); } catch { /* it only saves work */ } };
 
@@ -224,19 +220,19 @@ export async function onRequestGet(context) {
   const good = {};
   const attempt = async (what, f, none) => { try { const v = await f(); good[what] = v; report.push([what, Array.isArray(v) ? v.length : v.stories ? v.stories.length : v]); return v; } catch (e) { const was = old?.good?.[what]; if (was) good[what] = was; report.push([what, String(e) + (was ? ', so the last good copy is used' : '')]); return was || none; } };
   const [lists, trends, sky, lives, lofi] = await Promise.all([
-    Promise.all(mood.feeds.map(([src, url, take, more]) => attempt(src, async () => { const list = parse(await get(url), src, take, more); return more?.cover ? covered(list) : list; }, []))),
+    Promise.all(mood.feeds.map(([src, url, take, more]) => attempt(src, async () => { const list = parse(await get(url), more?.as || src, take, more); return more?.cover ? covered(list) : list; }, []))),
     mood.extra?.includes('trending') ? Promise.all(TRENDS.map(([place, where]) => attempt(`Trending ${place}`, async () => trending(await get(searches(place)), where), []))) : [],
-    mood.extra?.some((x) => x === 'forecast' || x === 'today') ? attempt('Forecast', async () => forecast(await get(FORECAST)), { now: null, stories: [] }) : null,
+    mood.extra?.includes('today') ? attempt('Forecast', async () => forecast(await get(FORECAST)), { now: null, stories: [] }) : null,
     Promise.all(Object.entries(mood.live).map(async ([k, who]) => [k, await attempt(k, () => liveNow(who), '')])),
     attempt('lofi', lofiGirl, ''),
   ]);
   const news = turns(lists.flatMap((l, i) => (trends[i] ? [trends[i], l] : [l]))); // a trending story, then a news story
   const days = sky ? sky.stories.map(({ day, ...s }) => ({ ...s, first: !!day })) : [], today = days.findIndex((s) => s.first);
   for (const s of days) delete s.first;
-  const stories = mood.extra?.includes('today') ? [...days.slice(0, today + 1), ...news] : between(days, news);
+  const stories = [...days.slice(0, today + 1), ...news];
   const live = Object.fromEntries(lives.filter(([, v]) => v));
   if (lofi) live.lofi = lofi;
-  const body = { at: Date.now(), stories, live, now: sky?.now };
+  const body = { at: Date.now(), stories, live, now: sky?.now, days: sky?.week };
   if (stories.length) { const saving = keep(name, { body, good }); if (context.waitUntil) context.waitUntil(saving); else await saving; }
   return send(check ? { mood: name, moods: Object.keys(MOODS), check: report, first: stories.slice(0, 8).map((s) => `${s.src}: ${s.t}`) } : body, stories.length);
 }
