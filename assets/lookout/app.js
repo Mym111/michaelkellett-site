@@ -3,10 +3,10 @@
 window.Lookout=(()=>{
 const $=s=>document.querySelector(s),B=document.body;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let STORIES=[],stale=false;for(const c of CHANNELS)c.live=1;
+let STORIES=[],ALL=null,stale=false,mood='news',first=null;const ON={};for(const k in MOODS){ON[k]=MOODS[k][0];for(const c of MOODS[k])c.live=1}   /* ON: the channel each mood was left on */
 /* claude.ai previews block outside pictures and players. Anywhere else, both load in place. */
 const open=!/claude|anthropic/i.test(location.hostname)&&/^http/.test(location.protocol);
-const picture=s=>ART[s.art||'live']+(open&&(s.yt||s.img)?`<img alt="" draggable="false" referrerpolicy="no-referrer" src="${esc(s.yt?`https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`:s.img)}" onerror="this.remove()">`:'');
+const picture=s=>'wx' in s?`<b class="wx">${icon(s.wx,s.light)}</b>`:ART[s.art||'live']+(open&&(s.yt||s.img)?`<img alt="" draggable="false" referrerpolicy="no-referrer" src="${esc(s.yt?`https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`:s.img)}" onerror="this.remove()">`:'');
 
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`};
 
@@ -14,10 +14,11 @@ const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?`${
 const cards=new Map();
 function place(at,top){
  if(!STORIES.length)return;const g=innerHeight-top;if(!(Math.abs(g-place.g)<.5)){place.g=g;document.documentElement.style.setProperty('--ground',g.toFixed(0)+'px')}
+ if(first===null)first=(at.find(([m,x])=>x>=-20)||at[0])[0];                /* the first story starts at the left edge */
  const seen=new Set();
  for(const [m,x,w] of at){if(x+w<-20)continue;seen.add(m);let a=cards.get(m);
-  if(!a){const i=((m%STORIES.length)+STORIES.length)%STORIES.length,s=STORIES[i];a=document.createElement('article');a.s=s;
-   a.innerHTML=`<div>${s.yt?`<button class="pic" data-play aria-label="Play video: ${esc(s.t)}">${picture(s)}<i></i></button>`:`<span class="pic">${picture(s)}</span>`}<h2>${esc(s.t)}</h2><p>${esc(s.say)}</p><nav role="presentation"><a href="${esc(s.u)}" target="_blank" rel="noopener" draggable="false">Read at ${esc(s.src)}</a>${s.at?`<span>${ago(s.at)}</span>`:''}${voice?`<button data-say>${saying===s?'Stop':'Listen'}</button>`:''}</nav></div>`;
+  if(!a){const n=STORIES.length,i=(((m-first)%n)+n)%n,s=STORIES[i];a=document.createElement('article');a.s=s;
+   a.innerHTML=`<div>${s.yt?`<button class="pic" data-play aria-label="Play video: ${esc(s.t)}">${picture(s)}<i></i></button>`:`<span class="pic">${picture(s)}</span>`}<h2>${esc(s.t)}</h2><p>${esc(s.say)}</p><nav role="presentation">${s.yt?'<button data-play>Play here</button>':''}<a href="${esc(s.u)}" target="_blank" rel="noopener" draggable="false">${s.yt?`${esc(s.src)} on YouTube`:`Read at ${esc(s.src)}`}</a>${s.at?`<span>${ago(s.at)}</span>`:''}${voice?`<button data-say>${saying===s?'Stop':'Listen'}</button>`:''}</nav></div>`;
    const after=[...cards].filter(([n])=>n>m).sort((p,q)=>p[0]-q[0])[0];cards.set(m,a);$('#news').insertBefore(a,after?after[1]:null)}   /* same order for Tab and screen readers as on screen */
   a.style.width=w+'px';a.style.transform=`translateX(${x.toFixed(1)}px)`;a.x=x}
  for(const [m,a] of cards)if(!seen.has(m)&&!a.contains(document.activeElement)){a.remove();cards.delete(m)}
@@ -58,17 +59,17 @@ addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.quer
 });
 
 /* ---- the video frame ---- */
-let now=CHANNELS[0];
+let now=ON.news;
 function screen(){
  const at=document.activeElement?.dataset?.c,s=now,el=$('#screen'),url=`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
- $('#chans').innerHTML=CHANNELS.map((c,i)=>`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on YouTube</a>`:'');
+ $('#chans').innerHTML=MOODS[mood].map((c,i)=>`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on YouTube</a>`:'');
  if(at)$(`[data-c="${at}"]`).focus({preventScroll:true});
  if(mode!=='active'){el.innerHTML='';return}
  /* a channel starts by itself with the sound off; anything you pressed plays with sound */
  el.innerHTML=open?player(s,'video',src==='video')
   :`${picture(s)}<div class="cap"><div><h2>${esc(s.t)}</h2><p>${esc(s.live?s.say:'From '+s.from)}</p></div><a href="${url}" target="_blank" rel="noopener">${s.live?'Watch live':'Play'} on YouTube</a></div>`;
 }
-function watch(s,hear){hush();const same=s===now&&$('#screen iframe');now=s;if(hear||!src)use('video');if(mode!=='active')set('active');else if(!same)screen()}
+function watch(s,hear){hush();const same=s===now&&$('#screen iframe');now=s;if(s.live)ON[mood]=s;if(hear||!src)use('video');if(mode!=='active')set('active');else if(!same)screen()}
 
 /* ---- reading aloud ---- */
 const voice=window.speechSynthesis;let saying=null;
@@ -97,8 +98,19 @@ async function weather(){
   const p=d.precipitation_probability_max[0],feels=Math.round(c.apparent_temperature)!==Math.round(c.temperature_2m)?`, feels like ${deg(c.apparent_temperature)}`:'';
   $('#sky').innerHTML=`${icon(c.weather_code,c.is_day)}<b>${deg(c.temperature_2m)}</b><div><p>${Scene.WORD[Scene.KIND(c.weather_code)]}${feels}</p><p>High ${deg(d.temperature_2m_max[0])}, low ${deg(d.temperature_2m_min[0])}${p==null?'':`, ${p}% chance of rain or snow`}</p></div>`;
   $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();
- }catch(e){if(!weather.at||Date.now()-weather.at>72e5){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';$('#later').textContent=''}}   /* better none than old */
+ }catch(e){if(!weather.at||Date.now()-weather.at>72e5){weather.at=0;$('#later').textContent='';spare()}}   /* better none than old */
 }
+
+/* When Open-Meteo can't be reached, Environment Canada's reading stands in */
+let reading=null;
+function spare(){if(weather.at||!ALL)return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
+ const d=ALL.weather.find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);
+ $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
+
+/* ---- moods: News, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */
+function deal(fresh){STORIES=ALL&&ALL[mood]&&ALL[mood].length?ALL[mood]:stale||!ALL?FEED:ALL.news;if(fresh){for(const a of cards.values())a.remove();cards.clear();first=null}}
+function feel(m){if(m===mood||!MOODS[m])return;mood=m;hush();now=ON[m];marks();if(ALL||stale)deal(true);screen();try{localStorage.setItem('lookout-mood',m)}catch(e){}}
+const marks=()=>document.querySelectorAll('#mood button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mood===mood));
 
 /* ---- modes ---- */
 let mode='',quietAt=0;
@@ -109,11 +121,10 @@ function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();$('#hear')
 
 /* ---- fresh stories: now, and every ten minutes. Mountains already in view keep the story they have ---- */
 async function refresh(){
- if(!open){STORIES=FEED;return}
- try{const r=await fetch('/api/lookout',{signal:AbortSignal.timeout(15000)}),d=await r.json();if(!d.stories.length)throw 0;
-  if(stale){for(const a of cards.values())a.remove();cards.clear();stale=false;$('#old').hidden=true}
-  STORIES=d.stories;for(const c of CHANNELS){const id=d.live[c.key];if(id&&id!==c.yt){c.yt=id;if(c===now&&mode==='active')screen()}}if(d.live.lofi)LOFI.yt=d.live.lofi;
- }catch(e){if(!STORIES.length){STORIES=FEED;stale=true;$('#old').hidden=false}}
+ if(!open){stale=true;deal();return}
+ try{const r=await fetch('/api/lookout',{signal:AbortSignal.timeout(15000)}),d=await r.json();if(!d.stories.news.length)throw 0;
+  const was=stale;ALL=d.stories;reading=d.now;stale=false;$('#old').hidden=true;deal(was);spare();for(const c of Object.values(MOODS).flat()){const id=d.live[c.key];if(id&&id!==c.yt){c.yt=id;if(c===now&&mode==='active')screen()}}if(d.live.lofi)LOFI.yt=d.live.lofi;
+ }catch(e){if(!ALL){stale=true;deal();$('#old').hidden=false}}
 }
 
 /* ---- phones, tablets and very small windows get a short note first. Nothing else loads until they choose to go on, or the window grows ---- */
@@ -126,6 +137,7 @@ function begin(){
 }
 function start(){
  try{const v=localStorage.getItem('lookout-vol');if(v in VOL){vol=v;if(v!=='mute')loud=v}}catch(e){}
+ try{const m=localStorage.getItem('lookout-mood');if(MOODS[m]){mood=m;now=ON[m]}}catch(e){}marks();$('#mood').onclick=e=>{const m=e.target.dataset.mood;if(m)feel(m)};
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
  let m='active';try{m=localStorage.getItem('lookout-mode')==='drift'?'drift':'active'}catch(e){}set(m);
@@ -133,7 +145,7 @@ function start(){
  $('#hear').onclick=()=>src==='video'?unhear():use('video');$('#music').onclick=()=>use(src==='music'?'':'music');$('#lofi').onclick=()=>use(src==='lofi'?'':'lofi');$('#vol').onclick=e=>{const v=e.target.dataset.vol;if(v)volume(v)};
  $('#pause').hidden=Scene.STILL;$('#pause').onclick=e=>{const b=e.currentTarget,p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);Scene.pause(p)};
  $('#prev').onclick=()=>Scene.step(-1);$('#next').onclick=()=>Scene.step(1);
- $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(CHANNELS[i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
+ $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(MOODS[mood][i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
  const news=$('#news');let down=null,dragged=false;
  news.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')Scene.hold(true)});news.addEventListener('pointerleave',()=>Scene.hold(false));
  news.addEventListener('pointerdown',e=>{down={x:e.clientX,id:e.pointerId};dragged=false});

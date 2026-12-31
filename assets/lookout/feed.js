@@ -1,12 +1,20 @@
-/* The channels for the video frame, and a back-up set of stories.
+/* The live channels for each mood, and a back-up set of stories.
    Channels: yt = the YouTube id of the live stream. A channel with a key gets its current id from /api/lookout.
    Stories normally come from /api/lookout too. FEED is a snapshot from Dec 30, 2026, shown only when that can't be reached. */
-window.CHANNELS=[
- {key:'cbc',t:'CBC News Toronto',say:'Live local news from Toronto and around Ontario.',yt:'XnKMRk7RLz8',art:'live'},
- {key:'twn',t:'The Weather Network',say:'Canadian forecasts and weather news, around the clock.',yt:'8QqfFfN6-tg',art:'live'},
- {t:'Canada right now',say:'Radar, alerts, wildfires, quakes and aurora on one live map.',yt:'pgSloR2fjsw',art:'live'},
- {key:'aje',t:'Al Jazeera English',say:'World news, live from Doha.',yt:'gCNeDWCI0vo',art:'live'}
-];
+window.MOODS={
+ news:[
+  {key:'cbc',t:'CBC News Toronto',say:'Live local news from Toronto and around Ontario.',yt:'XnKMRk7RLz8',art:'live'},
+  {key:'cbcn',t:'CBC News',say:'National news, live.',yt:'GTaENpC2aF0',art:'live'},
+  {key:'aje',t:'Al Jazeera English',say:'World news, live from Doha.',yt:'gCNeDWCI0vo',art:'live'}],
+ fun:[
+  {key:'ross',t:'Bob Ross',say:'The Joy of Painting, around the clock.',yt:'RGDwTMn019w',art:'live'},
+  {key:'mst',t:'MST3K',say:'Bad movies, good company.',yt:'PkI53hoyrkk',art:'live'},
+  {key:'cats',t:'Kitten Academy',say:'Live kittens.',yt:'lSGLULlTZHk',art:'live'},
+  {key:'bay',t:'Monterey Bay Aquarium',say:'Whichever of the aquarium’s cams is on.',yt:'QWGYS9IOqYc',art:'live'}],
+ weather:[
+  {key:'twn',t:'The Weather Network',say:'Canadian forecasts and weather news, around the clock.',yt:'8QqfFfN6-tg',art:'live'},
+  {t:'Canada right now',say:'Radar, alerts, wildfires, quakes and aurora on one live map.',yt:'pgSloR2fjsw',art:'live'}]
+};
 /* The main “beats to relax/study to” stream. /api/lookout finds its current id */
 window.LOFI={yt:'rFZHOHl-L8A'};
 window.FEED=[

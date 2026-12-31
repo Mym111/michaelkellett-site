@@ -1,21 +1,36 @@
 // Fresh stories and current stream ids for /lookout. Reads public news feeds, keeps each headline, the feed's own
-// short description, its picture and its link, and mixes the sources so no one of them takes over.
+// short description, its picture and its link, and sorts them into three moods: news, fun and weather.
 // Nothing about the visitor is used, stored or logged. Add ?check to see how each source is doing.
-const SOURCES = [
+const yt = (id) => `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`;
+const SOURCES = {
   // name, feed address, how many stories to take
-  // CBC's feed turns this server away (Dec 2026), so CTV stands in for it
-  ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/?outputType=xml', 3],
-  ['Global News', 'https://globalnews.ca/feed/', 3],
-  ['BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml', 3],
-  ['The Guardian', 'https://www.theguardian.com/international/rss', 2],
-  ['Polygon', 'https://www.polygon.com/feed/', 2],
-  ['Eurogamer', 'https://www.eurogamer.net/feed', 1],
-  ['Colossal', 'https://www.thisiscolossal.com/feed/', 1],
-  ['Hyperallergic', 'https://hyperallergic.com/rss/', 1],
-  ['NASA', 'https://www.nasa.gov/feed/', 1],
-  ['Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index', 1],
-];
-const CHANNELS = { cbc: '@CBCNewsToronto', aje: '@aljazeeraenglish', twn: '@weathernetwork' };
+  news: [
+    // CBC's feed turns this server away (Dec 2026), so CTV stands in for it
+    ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/?outputType=xml', 4],
+    ['Global News', 'https://globalnews.ca/feed/', 3],
+    ['BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml', 3],
+    ['The Guardian', 'https://www.theguardian.com/international/rss', 3],
+  ],
+  fun: [
+    ['Polygon', 'https://www.polygon.com/feed/', 3],
+    ['Rotten Tomatoes Trailers', yt('UCi8e0iOVk1fEOogdfu4YgfA'), 3],
+    ['Variety', 'https://variety.com/feed/', 2],
+    ['Dropout', yt('UCPDXXXJj9nax0fr0Wfc048g'), 2],
+    ['Colossal', 'https://www.thisiscolossal.com/feed/', 1],
+    ['AV Club', 'https://www.avclub.com/rss', 2],
+    ['IGN', yt('UCKy1dAqELo0zrOtPkf0eTMw'), 2],
+    ['Eurogamer', 'https://www.eurogamer.net/feed', 2],
+    ['Critical Role', yt('UCpXBGqwsBkpvcYjsJBQ7LEQ'), 1],
+    ['Hyperallergic', 'https://hyperallergic.com/rss/', 1],
+    ['Kurzgesagt', yt('UCsXVk37bltHxD1rDPwtNM8Q'), 1],
+    ['NASA', 'https://www.nasa.gov/feed/', 1],
+    ['NPR Music', yt('UC4eYXhJI4-7wSWc8UNRwD4A'), 1],
+    ['Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index', 1],
+  ],
+};
+const TRENDS = 'https://trends.google.com/trending/rss?geo=CA'; // what people in Canada are searching for, with a news story for each
+const FORECAST = 'https://weather.gc.ca/rss/weather/43.37_-80.98_e.xml'; // Environment Canada, Stratford
+const CHANNELS = { cbc: '@CBCNewsToronto', cbcn: '@CBCNews', aje: '@aljazeeraenglish', twn: '@weathernetwork', ross: '@bobross_thejoyofpainting', mst: '@MST3K', cats: '@kittenacademy', bay: '@MontereyBayAquarium' };
 const KEEP = 600; // seconds
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; Lookout/1.0; +https://michaelkellett.com)', accept: 'application/rss+xml, application/xml, text/xml, text/html;q=0.8, */*;q=0.5' };
 
@@ -55,57 +70,103 @@ function picture(item) {
   const img = decode(item).match(/<img\b[^>]*\bsrc=["']([^"']+)/i)?.[1];
   return img ? https(img) : '';
 }
+const blurb = (s) => s.split(/\s*(?:►|▶|https?:|Subscribe\b|SUBSCRIBE\b|Sign up\b|Buy Tickets\b|#\w)/)[0]; // video descriptions turn into adverts after the first lines
 function parse(xml, src, take) {
   const out = [];
   for (const [item] of xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)) {
+    const video = raw(item, 'yt:videoId');
     const t = plain(raw(item, 'title'));
-    const say = short(plain(raw(item, 'description') || raw(item, 'summary') || raw(item, 'content:encoded') || raw(item, 'content')));
+    const say = short(video ? blurb(plain(raw(item, 'media:description'))) : plain(raw(item, 'description') || raw(item, 'summary') || raw(item, 'content:encoded') || raw(item, 'content')));
     const u = https(raw(item, 'link') || item.match(/<link\b[^>]*\bhref=["']([^"']+)/i)?.[1] || '');
     const at = Date.parse(raw(item, 'pubDate') || raw(item, 'published') || raw(item, 'updated') || raw(item, 'dc:date')) || 0;
     const when = at > Date.now() ? 0 : at; // some feeds (CTV) stamp stories in the future; better no time than a wrong one
-    const img = picture(item);
-    if (at && Date.now() - at > 7 * 864e5) continue; // a week old is not news
-    if (t && u && img && !SKIP.test(t) && say.length > 30 && t.length < 130) out.push({ t, say, u, src, img: smaller(img), at: when });
+    const img = video ? '' : picture(item);
+    if (at && Date.now() - at > (video ? 21 : 7) * 864e5) continue; // a week old is not news
+    if (!t || !u || SKIP.test(t) || t.length >= 130) continue;
+    if (video) { if (!/\/shorts\//.test(u) && !/#short/i.test(item) && /^[\w-]{11}$/.test(video)) out.push({ t, say, u, src, yt: video, from: src, at: when }); }
+    else if (img && say.length > 30) out.push({ t, say, u, src, img: smaller(img), at: when });
     if (out.length >= take) break;
   }
   return out;
 }
+function trending(xml) {
+  const out = [];
+  for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
+    const q = plain(raw(item, 'title')), n = raw(item, 'ht:news_item');
+    const t = plain(raw(n, 'ht:news_item_title')), u = https(raw(n, 'ht:news_item_url')), img = https(raw(n, 'ht:news_item_picture') || raw(item, 'ht:picture')), src = plain(raw(n, 'ht:news_item_source'));
+    if (q && t && u && img && src && t.length < 130) out.push({ t, say: `Trending in Canada: people are searching for “${q}”.`, u, src, img, at: 0 });
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+// Environment Canada writes one entry for each day and each night. A day and its night share a mountain
+const code = (s) => /thunder/i.test(s) ? 95 : /snow|flurr|blizzard|ice pellets/i.test(s) ? 73 : /rain|shower/i.test(s) ? 63 : /drizzle/i.test(s) ? 53 : /\bfog|mist|haze|smoke/i.test(s) ? 45 : /mix of sun|partly|cloudy periods|sunny periods|few clouds|clearing|increasing cloud/i.test(s) ? 2 : /cloud|overcast/i.test(s) ? 3 : 0;
+const figures = (s) => s.replace(/\bminus (\d+)/gi, '−$1').replace(/\bplus (\d+)/gi, '$1').replace(/\b(High|Low|Temperature \w+ to) zero\b/gi, '$1 0').replace(/ percent/g, '%');
+function forecast(xml) {
+  const days = [], alerts = [];let now = null;
+  for (const [item] of xml.matchAll(/<entry>[\s\S]*?<\/entry>/gi)) {
+    const title = plain(raw(item, 'title')), kind = item.match(/<category\b[^>]*term="([^"]*)/i)?.[1] || '', u = https(item.match(/<link\b[^>]*\bhref="([^"]+)/i)?.[1] || ''), src = 'Environment Canada';
+    const text = figures(plain(raw(item, 'summary')).replace(/\s*Forecast issued .*$/i, ''));
+    if (/^current conditions/i.test(title)) { const m = title.match(/:\s*(?:(.*?),\s*)?(-?[\d.]+)\s*°C/); if (m) now = { say: m[1] || '', temp: +m[2], code: code(m[1] || '') }; continue; }
+    if (/warnings and watches/i.test(kind) || /\b(warning|watch|advisory|statement)\b/i.test(title.split(':')[0])) {
+      if (!/^no /i.test(title)) { const t = title.replace(/,[^,]*$/, '').toLowerCase().replace(/ - /, ': '); alerts.push({ t: t[0].toUpperCase() + t.slice(1), say: `In effect for the Stratford area. ${text}`.trim(), u, src, wx: 95, light: 1, at: 0 }); }
+      continue;
+    }
+    const m = title.match(/^([A-Za-z ]+):\s*(.*)$/);if (!m || !text) continue;
+    const night = /night/i.test(m[1]), last = days[days.length - 1];
+    if (night && last && last.light && m[1].startsWith(last.day)) last.say += ` Overnight: ${figures(m[2]).replace(/\s*POP.*$/, '').replace(/^[A-Z]/, (c) => c.toLowerCase())}`;
+    else days.push({ day: m[1], t: `${m[1]}: ${figures(m[2]).replace(/\s*POP (\d+%).*$/, '')}`.replace(/\.$/, ''), say: text, u, src, wx: code(m[2]), light: night ? 0 : 1, at: 0 });
+  }
+  return { now, stories: [...alerts, ...days] };
+}
+const OUTSIDE = /\b(snow\w*|storms?|blizzard|flood\w*|hurricane|tornado\w*|heat ?wave|weather|freezing rain|wildfires?|polar vortex|cold snap|typhoon|cyclone)\b/i;
 const get = async (url) => {
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(6000), cf: { cacheTtl: KEEP, cacheEverything: true } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.text();
 };
 
+const turns = (lists) => { // one from each in turn, so no source takes over
+  const out = [], seen = new Set();lists = lists.map((l) => [...l]);
+  while (lists.some((l) => l.length)) for (const l of lists) { const s = l.shift(); if (s && !seen.has(s.u)) { seen.add(s.u); out.push(s); } }
+  return out;
+};
+
 export async function onRequestGet({ request }) {
-  const check = new URL(request.url).searchParams.has('check');
-  const [feeds, lives, lofi] = await Promise.all([
-    Promise.allSettled(SOURCES.map(async ([name, url, take]) => parse(await get(url), name, take))),
-    Promise.allSettled(Object.values(CHANNELS).map(async (h) => {
+  const check = new URL(request.url).searchParams.has('check'), report = [];
+  const attempt = async (name, f, none) => { try { const v = await f(); report.push([name, Array.isArray(v) ? v.length : v.stories ? v.stories.length : v]); return v; } catch (e) { report.push([name, String(e)]); return none; } };
+  const [news, fun, trends, sky, lives, lofi] = await Promise.all([
+    Promise.all(SOURCES.news.map(([name, url]) => attempt(name, async () => parse(await get(url), name, 40), []))),
+    Promise.all(SOURCES.fun.map(([name, url, take]) => attempt(name, async () => parse(await get(url), name, take), []))),
+    attempt('Trending', async () => trending(await get(TRENDS)), []),
+    attempt('Forecast', async () => forecast(await get(FORECAST)), { now: null, stories: [] }),
+    Promise.all(Object.entries(CHANNELS).map(([k, h]) => attempt(k, async () => {
       const page = await get(`https://www.youtube.com/${h}/live`);
       const id = page.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/)?.[1];
       if (!id) throw new Error('no live stream found');
       return id;
-    })),
+    }, ''))),
     // Lofi Girl runs many streams at once, so look for the main one by its title: its picture's address comes just before
-    get('https://www.youtube.com/@LofiGirl/streams').then((page) => {
+    attempt('lofi', async () => {
+      const page = await get('https://www.youtube.com/@LofiGirl/streams');
       const end = page.indexOf('lofi hip hop radio');
       const ids = end < 0 ? [] : [...page.slice(0, end).matchAll(/\/vi\/([\w-]{11})\//g)];
       if (!ids.length) throw new Error('no main stream found');
       return ids.pop()[1];
-    }).then((value) => ({ value }), (reason) => ({ reason })),
+    }, ''),
   ]);
-  const lists = feeds.map((f) => (f.status === 'fulfilled' ? [...f.value] : []));
-  const stories = [], seen = new Set();
-  while (lists.some((l) => l.length)) for (const l of lists) { // one from each in turn
-    const s = l.shift();
-    if (s && !seen.has(s.u)) { seen.add(s.u); stories.push(s); }
-  }
+  const outside = turns(news.map((l) => l.filter((s) => OUTSIDE.test(s.t)))).slice(0, 5);
+  const stories = {
+    news: turns([trends, ...news.map((l, i) => l.slice(0, SOURCES.news[i][2]))]),
+    fun: turns(fun),
+    weather: [...sky.stories.map(({ day, ...s }) => s), ...outside],
+  };
   const live = {};
-  Object.keys(CHANNELS).forEach((k, i) => { if (lives[i].status === 'fulfilled') live[k] = lives[i].value; });
-  if (lofi.value) live.lofi = lofi.value;
-  const body = { at: Date.now(), stories, live };
-  if (check) body.check = [...SOURCES.map(([n], i) => [n, feeds[i].status === 'fulfilled' ? feeds[i].value.length : String(feeds[i].reason)]), ...Object.keys(CHANNELS).map((k, i) => [k, lives[i].value || String(lives[i].reason)]), ['lofi', lofi.value || String(lofi.reason)]];
+  Object.keys(CHANNELS).forEach((k, i) => { if (lives[i]) live[k] = lives[i]; });
+  if (lofi) live.lofi = lofi;
+  const body = { at: Date.now(), stories, live, now: sky.now };
+  if (check) body.check = report;
   return new Response(JSON.stringify(body), {
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': check || !stories.length ? 'no-store' : `public, max-age=${KEEP}` },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': check || !stories.news.length ? 'no-store' : `public, max-age=${KEEP}` },
   });
 }
