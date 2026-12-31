@@ -36,7 +36,7 @@ const raw = (item, tag) => {
 const plain = (s) => decode(decode(s).replace(/<(script|style|figure)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 const https = (u) => { try { const x = new URL(decode(u)); if (x.protocol === 'http:') x.protocol = 'https:'; return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
 
-const SKIP = /walkthrough|\b(all|every) .+ locations?\b|\bhow to (get|find|beat|unlock)\b|connections (hints|answers)|wordle|strands hints/i; // game guides and puzzle answers
+const SKIP = /^APOD:|walkthrough|\b(all|every) .+ locations?\b|\bhow to (get|find|beat|unlock)\b|connections (hints|answers)|wordle|strands hints/i; // game guides and puzzle answers
 function short(text) { // up to two sentences, and never a wall of text
   const s = text.replace(/\s*Do stories and artists like this matter to you\?.*$/i, '').replace(/\s*(The post .* appeared first on .*|Continue reading\.*|Read more\.*|\[…\]|\[\.\.\.\])\s*$/i, '').replace(/[\s*]+$/, '');
   if (s.length <= 165) return s;

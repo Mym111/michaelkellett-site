@@ -94,7 +94,7 @@ async function weather(){
   const p=d.precipitation_probability_max[0],feels=Math.round(c.apparent_temperature)!==Math.round(c.temperature_2m)?`, feels like ${deg(c.apparent_temperature)}`:'';
   $('#sky').innerHTML=`${icon(c.weather_code,c.is_day)}<b>${deg(c.temperature_2m)}</b><div><p>${Scene.WORD[Scene.KIND(c.weather_code)]}${feels}</p><p>High ${deg(d.temperature_2m_max[0])}, low ${deg(d.temperature_2m_min[0])}${p==null?'':`, ${p}% chance of rain or snow`}</p></div>`;
   $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();
- }catch(e){if(weather.at&&Date.now()-weather.at>72e5){$('#sky').textContent='';$('#later').textContent=''}}   /* better none than old */
+ }catch(e){if(!weather.at||Date.now()-weather.at>72e5){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';$('#later').textContent=''}}   /* better none than old */
 }
 
 /* ---- modes ---- */
