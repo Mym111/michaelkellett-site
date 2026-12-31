@@ -37,6 +37,7 @@ function sound(){
  DriftMusic.volume(VOL[vol]);
  for(const f of document.querySelectorAll('iframe[data-p]')){f.told=performance.now();const v=f.dataset.p===src?VOL[vol]*talk():0;
   if(v){tell(f,'setVolume',Math.max(1,Math.round(v*100)));tell(f,'unMute')}else tell(f,'mute')}
+ if(tw&&tw.ready){const v=src==='video'?VOL[vol]*talk():0;tw.told=performance.now();try{tw.setMuted(!v);if(v)tw.setVolume(v)}catch(e){}}
  move.hear(HEAR.indexOf(src));move.vol(VOLS.indexOf(vol));
 }
 function volume(v){vol=v;if(v!=='mute')loud=v;if(saying)hush();sound();try{localStorage.setItem('lookout-vol',v)}catch(e){}}
@@ -49,6 +50,16 @@ function use(what){ /* hand the sound over */
 }
 const unhear=()=>use($('#lofibox').hidden?'':'lofi');       /* the video goes silent, and Lofi Girl comes back if she was on */
 function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Choose Very low or Normal to hear it.',60);const b=$('#vol');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
+/* Twitch's player comes from Twitch's own script, fetched the first time it's needed */
+let tw=null,twitchScript=null;
+function twitch(s){
+ const box=$('#screen'),here=document.createElement('div');here.id='twitch';box.replaceChildren(here);
+ twitchScript=twitchScript||new Promise((ok,no)=>{const j=document.createElement('script');j.src='https://player.twitch.tv/js/embed/v1.js';j.onload=ok;j.onerror=()=>{twitchScript=null;j.remove();no()};document.head.append(j)});
+ twitchScript.then(()=>{if(!here.isConnected)return;const p=tw=new Twitch.Player('twitch',{channel:s.tw,width:'100%',height:'100%',parent:[location.hostname],muted:true,autoplay:true});
+  p.addEventListener(Twitch.Player.READY,()=>{if(tw!==p)return;p.ready=true;const f=here.querySelector('iframe');if(f)f.title=`${s.t} on Twitch`;sound()})},()=>{if(here.isConnected)here.textContent='Twitch can’t be reached right now.'});
+}
+setInterval(()=>{if(!tw||!tw.ready||performance.now()-tw.told<1500)return;let on=false;try{on=!tw.getMuted()}catch(e){}   /* unmuting in Twitch's player counts as picking it, too */
+ if(on&&(src!=='video'||vol==='mute')){if(vol==='mute')volume(loud);use('video')}},700);
 /* YouTube's players: greet each one until it answers, then set its volume. If you unmute in the player itself, that counts as picking it */
 setInterval(()=>{for(const f of document.querySelectorAll('iframe[data-p]'))if(!f.ready)say(f,{event:'listening',id:1,channel:'widget'})},400);
 addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.querySelectorAll('iframe[data-p]')].find(f=>f.contentWindow===e.source);if(!f)return;
@@ -60,16 +71,22 @@ addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.quer
 
 /* ---- the video frame ---- */
 let now=ON.news;
+const link=s=>s.tw?`https://www.twitch.tv/${encodeURIComponent(s.tw)}`:`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
+function names(){
+ const at=document.activeElement?.dataset?.c,s=now,url=link(s);
+ $('#chans').innerHTML=MOODS[mood].map((c,i)=>c.off?'':`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on ${s.tw?'Twitch':'YouTube'}</a>`:'');
+ if(at)$(`[data-c="${at}"]`)?.focus({preventScroll:true});
+}
 function screen(){
- const at=document.activeElement?.dataset?.c,s=now,el=$('#screen'),url=`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
- $('#chans').innerHTML=MOODS[mood].map((c,i)=>`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on YouTube</a>`:'');
- if(at)$(`[data-c="${at}"]`).focus({preventScroll:true});
+ const s=now,el=$('#screen'),url=link(s);tw=null;
+ names();
  if(mode!=='active'){el.innerHTML='';return}
+ if(open&&s.tw){twitch(s);return}
  /* a channel starts by itself with the sound off; anything you pressed plays with sound */
  el.innerHTML=open?player(s,'video',src==='video')
   :`${picture(s)}<div class="cap"><div><h2>${esc(s.t)}</h2><p>${esc(s.live?s.say:'From '+s.from)}</p></div><a href="${url}" target="_blank" rel="noopener">${s.live?'Watch live':'Play'} on YouTube</a></div>`;
 }
-function watch(s,hear){hush();const same=s===now&&$('#screen iframe');now=s;if(s.live)ON[mood]=s;if(hear||!src)use('video');if(mode!=='active')set('active');else if(!same)screen()}
+function watch(s,hear){hush();const same=s===now&&$('#screen iframe,#twitch');now=s;if(s.live)ON[mood]=s;if(hear||!src)use('video');if(mode!=='active')set('active');else if(!same)screen()}
 
 /* ---- reading aloud ---- */
 const voice=window.speechSynthesis;let saying=null;
@@ -104,11 +121,11 @@ async function weather(){
 /* When Open-Meteo can't be reached, Environment Canada's reading stands in */
 let reading=null;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
 function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
- const d=ALL.weather.find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
+ const d=(ALL.weather||[]).find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
  $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
 
 /* ---- moods: News, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */
-function deal(fresh){STORIES=ALL&&ALL[mood]&&ALL[mood].length?ALL[mood]:stale||!ALL?FEED:ALL.news;if(fresh){for(const a of cards.values())a.remove();cards.clear();first=null}}
+function deal(fresh){STORIES=ALL&&ALL[mood]||FEED;stale=STORIES===FEED;$('#old').hidden=!stale;if(fresh){for(const a of cards.values())a.remove();cards.clear();first=null}}
 function feel(m){if(m===mood||!MOODS[m])return;mood=m;hush();now=ON[m];marks();if(ALL||stale)deal(true);screen();try{localStorage.setItem('lookout-mood',m)}catch(e){}}
 const marks=()=>move.mood(FEEL.indexOf(mood));
 
@@ -122,9 +139,18 @@ function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();if(m==='dr
 /* ---- fresh stories: now, and every ten minutes. Mountains already in view keep the story they have ---- */
 async function refresh(){
  if(!open){stale=true;deal();return}
- try{const r=await fetch('/api/lookout',{signal:AbortSignal.timeout(15000)}),d=await r.json();if(!d.stories.news.length)throw 0;
-  const was=stale;ALL=d.stories;reading=d.now;stale=false;$('#old').hidden=true;deal(was);spare();for(const c of Object.values(MOODS).flat()){const id=d.live[c.key];if(id&&id!==c.yt){c.yt=id;if(c===now&&mode==='active')screen()}}if(d.live.lofi)LOFI.yt=d.live.lofi;
- }catch(e){if(!ALL){stale=true;deal();spare();$('#old').hidden=false}}
+ const got=await Promise.allSettled([mood,...FEEL.filter(m=>m!==mood)].map(async m=>{
+  const r=await fetch(`/api/lookout?mood=${m}`,{signal:AbortSignal.timeout(20000)}),d=await r.json();if(!d.stories.length)throw 0;
+  const first=stale||!ALL||!ALL[m];ALL={...ALL,[m]:d.stories};let due=false;if('now' in d){reading=d.now;spare()}
+  if(m===mood){stale=false;$('#old').hidden=true;deal(first)}
+  for(const c of MOODS[m]){const v=d.live[c.key];if(!v)continue;const shown=c===now,n=typeof v==='string'?{yt:v}:v,same=!!c.off===!!n.off&&(n.off||(c.yt===n.yt&&c.tw===n.tw));if(same)continue;
+   if(!n.off){c.yt=n.yt;c.tw=n.tw}c.off=n.off;if(c.off&&ON[m]===c){ON[m]=MOODS[m].find(x=>!x.off);if(now===c)now=ON[m]}
+   if(m===mood){due=due||shown;names()}}
+  if(due&&mode==='active')screen();
+  if(d.live.lofi)LOFI.yt=d.live.lofi;
+ }));
+ if(got[0].status==='rejected'&&!(ALL&&ALL[mood])&&!STORIES.length){stale=true;deal();spare();$('#old').hidden=false}
+ if(got.every(g=>g.status==='rejected'))spare();
 }
 
 /* ---- phones, tablets and very small windows get a short note first. Nothing else loads until they choose to go on, or the window grows ---- */
@@ -141,7 +167,7 @@ function start(){
  move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Fun','Weather'],pick:i=>feel(FEEL[i])});
  move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active'],pick:i=>set(MODES[i])});
  move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode==='drift')set('active')}});
- move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sun',col:72,stops:['Mute all','Very low','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
+ move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sound',col:72,stops:['Mute all','Very low','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
  marks();
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);

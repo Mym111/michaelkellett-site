@@ -46,7 +46,7 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 .slider input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;appearance:none;-webkit-appearance:none}
 .slider input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--col);height:50px}.slider input::-moz-range-thumb{width:var(--col);height:50px;border:0}
 .slider:hover{border-color:var(--cream)}.slider:has(:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
-.sun .sun,.sun .moon{transition:opacity .35s}.sun .moon,.sun[data-at="0"] .sun{opacity:0}.sun[data-at="0"] .moon{opacity:1}
+.bar{fill:#5f7ea8;transition:fill .35s}.bar.lit{fill:var(--orange)}
 .quiet .ctl{opacity:0}.quiet .ctl *{pointer-events:none}.quiet{cursor:none}
 </style>
 <canvas id="scene" role="img" aria-label="A lake and mountains under a slowly changing sky"></canvas>
@@ -63,11 +63,12 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 #lofibox:not([hidden])~#watch{right:398px}   /* never under Lofi Girl */
 .drift #watch{opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .9s,transform .9s,visibility 0s .9s}
 #screen{align-self:flex-start;flex:none;width:min(100% - 250px,(100vh - 144px - var(--ground,262px))*16/9);aspect-ratio:16/9;min-height:200px;position:relative;overflow:hidden;border-radius:3px;background:#0a1628;box-shadow:0 12px 44px #050a17a6;pointer-events:auto}
-#screen>svg,#screen>img,#screen>iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+#screen>svg,#screen>img,#screen iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+#twitch{position:absolute;inset:0;display:grid;place-items:center}
 #screen .cap{position:absolute;inset:auto 0 0;padding:70px 22px 20px;background:linear-gradient(transparent,#070f1fe6 60%);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
 #screen h2{font-size:clamp(23px,2.6vw,34px)}#screen .cap a,#screen .cap button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:3px;background:var(--orange);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
-#chans{display:flex;flex-direction:column;align-items:flex-start;gap:2px;pointer-events:auto;align-self:flex-start;background:#0a1628b8;border-radius:3px;padding:8px 14px 8px 10px}
-#chans button{min-height:44px;padding:0 4px;border:0;background:none!important;color:var(--cream);font-size:17px;text-align:left;text-shadow:0 1px 10px var(--night);display:flex;align-items:center;gap:10px}
+#chans{display:flex;flex-direction:column;align-items:flex-start;gap:2px;pointer-events:auto;align-self:flex-start;max-height:100%;overflow:auto;background:#0a1628b8;border-radius:3px;padding:8px 14px 8px 10px}
+#chans button{flex:none;min-height:44px;padding:0 4px;border:0;background:none!important;color:var(--cream);font-size:17px;text-align:left;text-shadow:0 1px 10px var(--night);display:flex;align-items:center;gap:10px}
 #chans button::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--orange)}#chans [aria-pressed=true]::before{background:var(--orange)}#chans button:hover{text-decoration:underline;text-underline-offset:5px}
 #chans a{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 0 4px;font-size:15px;color:var(--orange);text-shadow:0 1px 10px var(--night);flex:none}
 </style>
@@ -90,6 +91,6 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 <main id="news" aria-label="Headlines"></main>
 <a id="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
 <style>#credit{padding:2px 7px;border-radius:3px;background:#0a1628cc;position:fixed;z-index:3;right:14px;bottom:7px;font-size:13px;color:#c3cad6;transition:opacity .8s}.quiet #credit{opacity:0}</style>
-<script src="/assets/lookout/feed.js?v=e6f18ac0"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/sliders.js?v=7d056916"></script><script src="/assets/lookout/app.js?v=619f69fc"></script><script src="/assets/lookout/scene.js?v=b5df9e4e"></script><script>Lookout.start()</script>
+<script src="/assets/lookout/feed.js?v=222f9468"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/sliders.js?v=10115383"></script><script src="/assets/lookout/app.js?v=a02cbc25"></script><script src="/assets/lookout/scene.js?v=b5df9e4e"></script><script>Lookout.start()</script>
 </body>
 </html>

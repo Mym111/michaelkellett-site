@@ -8,6 +8,8 @@ window.MOODS={
   {key:'aje',t:'Al Jazeera English',say:'World news, live from Doha.',yt:'gCNeDWCI0vo',art:'live'}],
  fun:[
   {key:'ross',t:'Bob Ross',say:'The Joy of Painting, around the clock.',yt:'RGDwTMn019w',art:'live'},
+  {key:'gaming',t:'Gaming',say:'Whoever is on: speedruns, tournaments, or Twitch playing Pokémon.',tw:'twitchplayspokemon',art:'live'},
+  {key:'chess',t:'Chess',say:'Whoever is on, from Chess.com to the Saint Louis Chess Club.',yt:'sTWnsFMcQyc',art:'live'},
   {key:'mst',t:'MST3K',say:'Bad movies, good company.',yt:'PkI53hoyrkk',art:'live'},
   {key:'cats',t:'Kitten Academy',say:'Live kittens.',yt:'lSGLULlTZHk',art:'live'},
   {key:'bay',t:'Monterey Bay Aquarium',say:'Whichever of the aquarium’s cams is on.',yt:'QWGYS9IOqYc',art:'live'}],

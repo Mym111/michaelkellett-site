@@ -1,4 +1,0 @@
-// Temporary, fixed list only. To be deleted.
-const UAS=['Mozilla/5.0 (compatible; Lookout/1.0; +https://michaelkellett.com)','Feedly/1.0'];
-export async function onRequestGet(){const out=[];for(const u of ['https://n4g.com/rss/news?channel=&sort=latest','https://n4g.com/rss/news?channel=all&sort=hot','https://n4g.com/rss','https://n4g.com/','https://n4g.com/channel/all/home/all/above50/medium'])for(const a of UAS)try{const r=await fetch(u,{headers:{'user-agent':a},signal:AbortSignal.timeout(9000)}),t=await r.text();out.push([u,a.slice(0,8),r.status,r.url,r.headers.get('content-type'),t.length,t.slice(0,300),(t.match(/<item/gi)||[]).length,(t.match(/href="\/news\/\d+[^"]*"/g)||[]).slice(0,4)])}catch(e){out.push([u,String(e)])}
-return new Response(JSON.stringify(out,null,1),{headers:{'content-type':'application/json','cache-control':'no-store'}})}
