@@ -63,7 +63,7 @@ const PAINT=[[250,248,244],[226,160,128],[52,72,108]].map((c,k)=>[0,1,2].map(v=>
 const STEP=92;
 /* The ridge: every story has a mountain of its own, SW wide, with two summits. The line cuts down deep between them.
    Six points to a mountain: the cut, a shoulder, a summit, a saddle, a summit, a shoulder. */
-let hold=false,slide=0,aim=0;
+let hold=false,paused=false,slide=0,aim=0;
 const mod=(a,n)=>((a%n)+n)%n,AT=[0,.045,.27,.5,.74,.955,1];
 const ridgeX=f=>{const m=Math.floor(f/6),k=f-m*6,j=Math.floor(k);return (m+lerp(AT[j],AT[j+1],k-j))*SW};
 const ridgeY=i=>{const j=mod(i,6),h=hash(i+7);return j===0?H-34:H*(j===1||j===5?LOW-.005*h:j===3?LOW-.045-.03*h:LOW-.09-.1*h)};
@@ -251,7 +251,7 @@ window.Scene={
  still,size,
  dream(v){dream=v},
  weather(c,speed,from){const test=q.get('weather');kind=WORD[test]?test:KIND(c);heavy=[65,67,75,82,86,99].includes(c)?1:0;wind=clamp((speed||0)/50,.08,.7)*(Math.sin((from||0)*rad)>0?-1:1)},
- KIND,WORD,hold(v){hold=v},
+ KIND,WORD,STILL:still,hold(v){hold=v},pause(v){paused=v},   /* paused: everything stands still, but the arrows still work */
  push(px){aim+=px;slide+=px},          /* follow a finger or a wheel */
  step(n){const o=travel*13*u+aim;aim+=(Math.round(o/SW+n)*SW)-o},   /* glide to the next story */
  show(x){aim+=x},
@@ -259,7 +259,7 @@ window.Scene={
  pace(n){step=n}
 };
 let last=0;
-function loop(now){requestAnimationFrame(loop);if(document.hidden||now-last<14)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(cv.width)frame(dt)}
+function loop(now){requestAnimationFrame(loop);if(document.hidden||now-last<14)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(cv.width)frame(paused&&Math.abs(aim-slide)<.5?0:dt)}
 new ResizeObserver(size).observe(cv);size();
 document.addEventListener('visibilitychange',()=>DriftMusic.sleep(document.hidden));
 requestAnimationFrame(loop);

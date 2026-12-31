@@ -17,13 +17,14 @@ function place(at,top){
  const seen=new Set();
  for(const [m,x,w] of at){if(x+w<-20)continue;seen.add(m);let a=cards.get(m);
   if(!a){const i=((m%STORIES.length)+STORIES.length)%STORIES.length,s=STORIES[i];a=document.createElement('article');a.s=s;
-   a.innerHTML=`<div>${s.yt?`<button class="pic" data-play aria-label="Play video: ${esc(s.t)}">${picture(s)}<i></i></button>`:`<span class="pic">${picture(s)}</span>`}<h2>${esc(s.t)}</h2><p>${esc(s.say)}</p><nav><a href="${esc(s.u)}" target="_blank" rel="noopener" draggable="false">Read at ${esc(s.src)}</a>${s.at?`<span>${ago(s.at)}</span>`:''}${voice?`<button data-say>${saying===s?'Stop':'Listen'}</button>`:''}</nav></div>`;
-   cards.set(m,a);$('#news').append(a)}
+   a.innerHTML=`<div>${s.yt?`<button class="pic" data-play aria-label="Play video: ${esc(s.t)}">${picture(s)}<i></i></button>`:`<span class="pic">${picture(s)}</span>`}<h2>${esc(s.t)}</h2><p>${esc(s.say)}</p><nav role="presentation"><a href="${esc(s.u)}" target="_blank" rel="noopener" draggable="false">Read at ${esc(s.src)}</a>${s.at?`<span>${ago(s.at)}</span>`:''}${voice?`<button data-say>${saying===s?'Stop':'Listen'}</button>`:''}</nav></div>`;
+   const after=[...cards].filter(([n])=>n>m).sort((p,q)=>p[0]-q[0])[0];cards.set(m,a);$('#news').insertBefore(a,after?after[1]:null)}   /* same order for Tab and screen readers as on screen */
   a.style.width=w+'px';a.style.transform=`translateX(${x.toFixed(1)}px)`;a.x=x}
  for(const [m,a] of cards)if(!seen.has(m)&&!a.contains(document.activeElement)){a.remove();cards.delete(m)}
 }
 
-/* ---- sound. One thing plays at a time: the last one you picked. The volume covers all of it, and Mute always wins ---- */
+/* ---- sound. One thing is heard at a time: Live video, Music or Lofi Girl. Changing channel only changes the picture while music plays.
+   Lofi Girl's player stays open, silent, while you listen to the video. The volume covers all of it, and Mute always wins ---- */
 const VOL={mute:0,low:.05,normal:1},YT='https://www.youtube-nocookie.com';
 let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
 const talk=()=>saying?.2:1;
@@ -34,38 +35,40 @@ function sound(){
  DriftMusic.volume(VOL[vol]);
  for(const f of document.querySelectorAll('iframe[data-p]')){f.told=performance.now();const v=f.dataset.p===src?VOL[vol]*talk():0;
   if(v){tell(f,'setVolume',Math.max(1,Math.round(v*100)));tell(f,'unMute')}else tell(f,'mute')}
- $('#music').setAttribute('aria-pressed',src==='music');$('#lofi').setAttribute('aria-pressed',src==='lofi');
+ $('#music').setAttribute('aria-pressed',src==='music');$('#lofi').setAttribute('aria-pressed',src==='lofi');$('#hear').setAttribute('aria-pressed',src==='video');
  document.querySelectorAll('#vol button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vol===vol));
 }
 function volume(v){vol=v;if(v!=='mute')loud=v;if(saying)hush();sound();try{localStorage.setItem('lookout-vol',v)}catch(e){}}
 function use(what){ /* hand the sound over */
  if(src==='music'&&what!=='music')DriftMusic.stop(.6);
- if(what!=='lofi'){$('#lofibox').innerHTML='';$('#lofibox').hidden=true}
+ if(what!=='lofi'&&what!=='video'){$('#lofibox').innerHTML='';$('#lofibox').hidden=true}
  src=what;if(what==='music')DriftMusic.start();
- if(what==='lofi'){$('#lofibox').hidden=false;$('#lofibox').innerHTML=open?player({t:'Lofi Girl',yt:LOFI.yt},'lofi',true):picture({art:'live'})}
+ if(what==='lofi'&&$('#lofibox').hidden){$('#lofibox').hidden=false;$('#lofibox').innerHTML=open?player({t:'Lofi Girl',yt:LOFI.yt},'lofi',true):picture({art:'live'})}
  sound();if(what&&vol==='mute')nudge();
 }
-function nudge(){const b=$('#vol [data-vol=mute]');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
+const unhear=()=>use($('#lofibox').hidden?'':'lofi');       /* the video goes silent, and Lofi Girl comes back if she was on */
+function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Choose Very low or Normal to hear it.',60);const b=$('#vol [data-vol=mute]');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
 /* YouTube's players: greet each one until it answers, then set its volume. If you unmute in the player itself, that counts as picking it */
 setInterval(()=>{for(const f of document.querySelectorAll('iframe[data-p]'))if(!f.ready)say(f,{event:'listening',id:1,channel:'widget'})},400);
 addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.querySelectorAll('iframe[data-p]')].find(f=>f.contentWindow===e.source);if(!f)return;
  let d;try{d=JSON.parse(e.data)}catch(x){return}
  if(d.event==='onReady'||(!f.ready&&d.event==='initialDelivery')){f.ready=true;sound()}
  const m=d.info&&d.info.muted;if(m===true)f.wasMuted=true;
- if(m===false&&f.wasMuted&&performance.now()-f.told>1500&&(f.dataset.p!==src||vol==='mute')){f.wasMuted=false;if(vol==='mute')volume(loud);f.dataset.p==='video'?use('video'):sound()}
+ if(m===false&&f.wasMuted&&performance.now()-f.told>1500&&(f.dataset.p!==src||vol==='mute')){f.wasMuted=false;if(vol==='mute')volume(loud);use(f.dataset.p)}
 });
 
 /* ---- the video frame ---- */
 let now=CHANNELS[0];
 function screen(){
- const s=now,el=$('#screen'),url=`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
+ const at=document.activeElement?.dataset?.c,s=now,el=$('#screen'),url=`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
  $('#chans').innerHTML=CHANNELS.map((c,i)=>`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on YouTube</a>`:'');
+ if(at)$(`[data-c="${at}"]`).focus({preventScroll:true});
  if(mode!=='active'){el.innerHTML='';return}
  /* a channel starts by itself with the sound off; anything you pressed plays with sound */
  el.innerHTML=open?player(s,'video',src==='video')
   :`${picture(s)}<div class="cap"><div><h2>${esc(s.t)}</h2><p>${esc(s.live?s.say:'From '+s.from)}</p></div><a href="${url}" target="_blank" rel="noopener">${s.live?'Watch live':'Play'} on YouTube</a></div>`;
 }
-function watch(s){hush();const same=s===now&&$('#screen iframe');now=s;use('video');if(mode!=='active')set('active');else if(!same)screen()}
+function watch(s,hear){hush();const same=s===now&&$('#screen iframe');now=s;if(hear||!src)use('video');if(mode!=='active')set('active');else if(!same)screen()}
 
 /* ---- reading aloud ---- */
 const voice=window.speechSynthesis;let saying=null;
@@ -100,7 +103,7 @@ async function weather(){
 /* ---- modes ---- */
 let mode='',quietAt=0;
 const wake=()=>{B.classList.remove('quiet');quietAt=performance.now()+4000};
-function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();if(m==='drift'&&src==='video')use('');screen();Scene.dream(m==='drift');
+function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();$('#hear').hidden=m==='drift';if(m==='drift'&&src==='video')unhear();screen();Scene.dream(m==='drift');
  $('#goDrift').setAttribute('aria-pressed',m==='drift');$('#goActive').setAttribute('aria-pressed',m==='active');
  try{localStorage.setItem('lookout-mode',m)}catch(e){}}
 
@@ -113,13 +116,22 @@ async function refresh(){
  }catch(e){if(!STORIES.length){STORIES=FEED;stale=true;$('#old').hidden=false}}
 }
 
+/* ---- phones, tablets and very small windows get a short note first. Nothing else loads until they choose to go on, or the window grows ---- */
+const SMALL=matchMedia('(hover:none) and (pointer:coarse),(max-width:899px),(max-height:519px)');
+function begin(){
+ if(!SMALL.matches)return start();
+ B.className='gate';$('#gate').hidden=false;
+ const go=()=>{SMALL.removeEventListener('change',grew);$('#gate').hidden=true;B.className='';start()},grew=()=>{if(!SMALL.matches)go()};
+ SMALL.addEventListener('change',grew);$('#anyway').onclick=()=>{go();$('#goActive').focus({preventScroll:true})};
+}
 function start(){
  try{const v=localStorage.getItem('lookout-vol');if(v in VOL){vol=v;if(v!=='mute')loud=v}}catch(e){}
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
  let m='active';try{m=localStorage.getItem('lookout-mode')==='drift'?'drift':'active'}catch(e){}set(m);
  $('#goDrift').onclick=()=>set('drift');$('#goActive').onclick=()=>set('active');
- $('#music').onclick=()=>use(src==='music'?'':'music');$('#lofi').onclick=()=>use(src==='lofi'?'':'lofi');$('#vol').onclick=e=>{const v=e.target.dataset.vol;if(v)volume(v)};
+ $('#hear').onclick=()=>src==='video'?unhear():use('video');$('#music').onclick=()=>use(src==='music'?'':'music');$('#lofi').onclick=()=>use(src==='lofi'?'':'lofi');$('#vol').onclick=e=>{const v=e.target.dataset.vol;if(v)volume(v)};
+ $('#pause').hidden=Scene.STILL;$('#pause').onclick=e=>{const b=e.currentTarget,p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);Scene.pause(p)};
  $('#prev').onclick=()=>Scene.step(-1);$('#next').onclick=()=>Scene.step(1);
  $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(CHANNELS[i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
  const news=$('#news');let down=null,dragged=false;
@@ -128,7 +140,7 @@ function start(){
  news.addEventListener('pointermove',e=>{if(!down)return;const d=down.x-e.clientX;if(!dragged&&Math.abs(d)<7)return;if(!dragged){dragged=true;news.setPointerCapture(down.id)}Scene.push(d);down.x=e.clientX});
  for(const t of ['pointerup','pointercancel'])news.addEventListener(t,()=>down=null);
  news.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation();dragged=false;return}
-  const p=e.target.closest('[data-play]'),s=e.target.closest('[data-say]');const story=e.target.closest('article')?.s;if(p)watch(story);else if(s)speak(story)},true);
+  const p=e.target.closest('[data-play]'),s=e.target.closest('[data-say]');const story=e.target.closest('article')?.s;if(p)watch(story,true);else if(s)speak(story)},true);
  news.addEventListener('wheel',e=>{e.preventDefault();Scene.push(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)},{passive:false});
  news.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;Scene.hold(true);news.scrollLeft=0;const a=e.target.closest('article'),w=a.offsetWidth;if(a.x<0||a.x+w>innerWidth)Scene.show(a.x-Math.max(0,(innerWidth-w)/2))});
  news.addEventListener('focusout',()=>Scene.hold(false));
@@ -136,5 +148,5 @@ function start(){
  addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='m'||e.key==='M'){volume(vol==='mute'?loud:'mute');return}if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
  setInterval(()=>{if(mode==='drift'&&performance.now()>quietAt&&!document.activeElement.matches(':focus-visible'))B.classList.add('quiet')},500);
 }
-return {start,place};
+return {start:begin,place};
 })();
