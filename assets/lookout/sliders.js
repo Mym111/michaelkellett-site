@@ -18,7 +18,7 @@ const THEMES={
   return {y:i=>y(c*(i+.5)),back:line(d)+Array.from({length:n},(_,i)=>dot(c*(i+.5),y(c*(i+.5)))).join(''),
    thumb:`<path d="M-2 0V-3M2 0V-3" stroke="${CREAM}" stroke-width="1.300"/><path d="M-13-1L-5-9C-3-13 1-14.500 4-14.200A4 4 0 0 1 8.600-11L12-9.800 8.500-8.500C8-4.500 4-2.200 0-2.200-4-2.200-6-3.500-7-4.500z" fill="${CREAM}"/><circle cx="5" cy="-11" r="1" fill="#0a1628"/>`}},
  /* a sound wave, silent on the left and loud on the right. It lights up as far as you've turned it */
- sound(c,n){const W=c*n;let bars='';for(let x=4;x<W-2;x+=5){const k=Math.floor(x/c),p=x/W,swing=.45+.55*Math.abs(Math.sin(x*.21)*Math.cos(x*.083+1)),h=k?(k===1?7:23)*swing*(k===1?.8+p*.5:1)+2:2.400;
+ sound(c,n){const W=c*n;let bars='';for(let x=4;x<W-2;x+=5){const k=Math.floor(x/c),p=x/W,swing=.45+.55*Math.abs(Math.sin(x*.21)*Math.cos(x*.083+1)),h=[0,6,14,23][k]*swing+2.400;
    bars+=`<rect class="bar" data-k="${k}" x="${(x-1.3).toFixed(1)}" y="${(15.500-h/2).toFixed(1)}" width="2.600" height="${h.toFixed(1)}" rx="1.300"/>`}
   return {y:()=>15.500,back:bars,thumb:`<path d="M0-13.500V13.500" stroke="#0a1628" stroke-width="7"/><path d="M0-13V13" stroke="${CREAM}" stroke-width="2.600" stroke-linecap="round"/><circle r="4.600" fill="${CREAM}"/>`}}
 };
