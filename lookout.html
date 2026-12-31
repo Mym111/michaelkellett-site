@@ -21,7 +21,7 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body class="active">
+<body class="opening">
 <style>
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
 .top{position:fixed;inset:0 0 auto;z-index:5;padding:10px 20px 26px;display:flex;gap:16px 34px;align-items:center;background:linear-gradient(#0a1628e0,#0a1628b8 62%,#0a162800);pointer-events:none}.top>*{pointer-events:auto}
@@ -61,7 +61,7 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 <style>
 #watch{position:fixed;z-index:3;left:20px;right:20px;top:122px;bottom:calc(var(--ground,262px) + 22px);display:flex;gap:22px;transition:opacity .9s,transform .9s;pointer-events:none}
 #lofibox:not([hidden])~#watch{right:398px}   /* never under Lofi Girl */
-.drift #watch{opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .9s,transform .9s,visibility 0s .9s}
+.opening #watch,.drift #watch{opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .9s,transform .9s,visibility 0s .9s}
 #screen{align-self:flex-start;flex:none;width:min(100% - 250px,(100vh - 144px - var(--ground,262px))*16/9);aspect-ratio:16/9;min-height:200px;position:relative;overflow:hidden;border-radius:3px;background:#0a1628;box-shadow:0 12px 44px #050a17a6;pointer-events:auto}
 #screen>svg,#screen>img,#screen iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 #twitch{position:absolute;inset:0;display:grid;place-items:center}
@@ -94,19 +94,19 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 </style>
 <main id="news" aria-label="Headlines"></main>
 <style>
-#fore{position:fixed;inset:0;z-index:3;pointer-events:none}#fore .fh{position:absolute;left:20px;top:122px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;pointer-events:auto;max-width:calc(100% - 40px)}
+#fore{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}.forecast #fore{opacity:1;visibility:visible;transition:opacity .9s .6s}#fore .fh{position:absolute;left:20px;top:122px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;pointer-events:auto;max-width:calc(100% - 40px)}
 #fore h2{font-size:24px}#fore .fh>h2,#fnote:not(:empty),#falert a{background:#0a1628d9;border-radius:3px;padding:9px 13px}#falert{display:flex;gap:8px;flex-wrap:wrap}#falert a{background:var(--orange);color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 #lofibox:not([hidden])~#fore .fh{max-width:calc(100% - 420px)}
-#days{list-style:none;margin:0;padding:0;animation:arrive 1s}@keyframes arrive{0%,45%{opacity:0}}#days li{position:absolute;top:0;bottom:0}
+#days{list-style:none;margin:0;padding:0}#span{transition:opacity .8s}.quiet #span{opacity:0}#days li{position:absolute;top:0;bottom:0}
 #days .day{position:absolute;inset:auto 6px 0;text-align:center;line-height:1.35;color:#e4e6ea;font-size:15px}#days .day b{font:400 21px/1.2 "Young Serif",Georgia,serif;color:var(--cream)}#days .day span{color:#c3cad6;font-size:14px;white-space:nowrap}#days .wet{color:#a9d0f7}#days .more{color:#c3cad6}
 #days .hi{position:absolute;left:50%;transform:translate(-50%,26px);white-space:nowrap}#days .hi b{font:400 28px/1 "Young Serif",Georgia,serif}
 #days .lo{position:absolute;left:100%;transform:translate(-50%,11px);font-size:16px;font-weight:600;color:#a9d0f7;white-space:nowrap;z-index:1}
 #days .day{height:148px}[data-size=wide] #days .day{font-size:17px;height:198px}[data-size=slim] #days .hi b{font-size:23px}[data-size=slim] #days .day{font-size:14px;inset-inline:2px}[data-size=slim] #days .day b{font-size:18px}
-.forecast #news{display:none}.forecast #watch{opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .9s,transform .9s,visibility 0s .9s}.seg button:disabled{opacity:.35;cursor:default}
+#news{transition:opacity .9s .5s}.forecast #news{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}.forecast #watch{opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .9s,transform .9s,visibility 0s .9s}.seg button:disabled{opacity:.35;cursor:default}
 </style>
-<section id="fore" aria-label="Stratford forecast" hidden><div class="fh"><h2>Stratford forecast</h2><div id="span"></div><div id="falert"></div><p id="fnote" role="status"></p></div><ol id="days"></ol></section>
+<section id="fore" aria-label="Stratford forecast"><div class="fh"><h2>Stratford forecast</h2><div id="span"></div><div id="falert"></div><p id="fnote" role="status"></p></div><ol id="days"></ol></section>
 <a id="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
 <style>#credit{padding:2px 7px;border-radius:3px;background:#0a1628cc;position:fixed;z-index:3;right:14px;bottom:7px;font-size:13px;color:#c3cad6;transition:opacity .8s}.quiet #credit{opacity:0}</style>
-<script src="/assets/lookout/feed.js?v=e5eadf4e"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/forecast.js?v=cc6eeb21"></script><script src="/assets/lookout/radar.js?v=3c7e06dd"></script><script src="/assets/lookout/sliders.js?v=c5eed59c"></script><script src="/assets/lookout/app.js?v=345092d3"></script><script src="/assets/lookout/scene.js?v=e37b133c"></script><script>Lookout.start()</script>
+<script src="/assets/lookout/feed.js?v=e5eadf4e"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/forecast.js?v=dc7b0b25"></script><script src="/assets/lookout/radar.js?v=3c7e06dd"></script><script src="/assets/lookout/sliders.js?v=c5eed59c"></script><script src="/assets/lookout/app.js?v=fe09a2ba"></script><script src="/assets/lookout/scene.js?v=82fac1d0"></script><script>Lookout.start()</script>
 </body>
 </html>

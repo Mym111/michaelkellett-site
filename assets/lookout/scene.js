@@ -84,7 +84,7 @@ function daySky(s,up,k,dark){
 const STEP=92;
 /* The ridge: every story has a mountain of its own, SW wide, with two summits. The line cuts down deep between them.
    Six points to a mountain: the cut, a shoulder, a summit, a saddle, a summit, a shoulder. */
-let given=null,skies=[],grow=0,hold=false,paused=false,slide=0,aim=0;
+let given=null,skies=[],grow=0,going=false,hold=false,paused=false,slide=0,aim=0;
 const mod=(a,n)=>((a%n)+n)%n,AT=[0,.045,.27,.5,.74,.955,1];
 const ridgeX=f=>{const m=Math.floor(f/6),k=f-m*6,j=Math.floor(k);return (m+lerp(AT[j],AT[j+1],k-j))*SW};
 const ridgeY=i=>{const j=mod(i,6),h=hash(i+7);return j===0?H-34:H*(j===1||j===5?LOW-.005*h:j===3?LOW-.045-.03*h:LOW-.09-.1*h)};
@@ -253,13 +253,18 @@ function frame(dt){
  slide+=(aim-slide)*(still?1:1-Math.exp(-dt*7));
  const sway=(n,k)=>still?0:(Math.sin(real*.8+n*1.7)*.012+wind*.05+gust*Math.sin(real*5+n)*.05+gust*.16)*k;
  if(given){                                                  /* the forecast's own ridge: see forecast.js */
-  grow=still||paused?1:Math.min(1,grow+dt/.9);const k=ease(grow),P=given.map(([x,y])=>[x,lerp(H-150,y,k)]),up=x=>{let i=1;while(i<P.length-1&&P[i][0]<x)i++;const [a,b]=[P[i-1],P[i]];return lerp(a[1],b[1],clamp((x-a[0])/(b[0]-a[0]||1)))};
+  /* it rises out of the stories' ridge, and settles back into it when you leave */
+  grow=still||paused?+!going:clamp(grow+(going?-dt:dt)/1.5);
+  const k=ease(grow),on=L=>x=>{let i=1;while(i<L.length-1&&L[i][0]<x)i++;const [a,b]=[L[i-1],L[i]];return lerp(a[1],b[1],clamp((x-a[0])/(b[0]-a[0]||1)))};
+  const S=[];if(k<1){for(let i=i0;i<i0+cnt;i++)S.push([ridgeX(i)-off,ridgeY(i),i%2===0?1-k:0]);const at=[];for(let m=m0;m*SW-off<W;m++)at.push([m,m*SW-off,SW]);Lookout.place(at,H*LOW)}
+  const from=k<1?on(S):null,to=on(given),P=k<1?[...S.filter(p=>p[0]>0&&p[0]<given[given.length-1][0]),...given.map((p,i)=>[p[0],p[1],i?k:0])].sort((a,b)=>a[0]-b[0]).map(([x,y,r])=>[x,lerp(from(x),to(x),k),r]):given.map((p,i)=>[p[0],p[1],i?1:0]),up=on(P);
   for(const s of skies)daySky(s,up,k,dark);
   g.fillStyle=css(near);g.beginPath();
-  for(let i=1;i<P.length;i++){const [a,b]=[P[i-1],P[i]],w=b[0]-a[0];for(let j=0;j<Math.floor(w/46);j++){const q=.3+.42*hash(i*31+j*7),x=a[0]+w*q;if(hash(i*17+j)<.62&&w>70){const h=(22+hash(i*13+j)*26)*Math.max(u,.6);hash(i+j+70)<.8?pine(x,up(x),h,sway(i+j,1)):broad(x,up(x),h*.95,sway(i+j,1),i)}}}
-  g.fill();g.beginPath();g.moveTo(-9,H+9);g.lineTo(-9,P[0][1]);for(const q of P)g.lineTo(...q);g.lineTo(W+9,P[P.length-1][1]);g.lineTo(W+9,H+9);g.closePath();g.fill();
-  g.beginPath();for(const q of P)g.lineTo(...q);g.lineJoin='round';if(dark>.05){g.strokeStyle=css([236,160,108],.16*dark);g.lineWidth=9*Math.max(u,.7);g.stroke()}
-  g.strokeStyle=css([226,146,92]);g.lineWidth=Math.max(2,3*u);g.stroke();for(const q of P.slice(1)){g.beginPath();g.arc(...q,Math.max(3.4,5*u),0,TAU);g.fillStyle=css(near);g.fill();g.stroke()}
+  for(let i=1;i<given.length;i++){const [a,b]=[given[i-1],given[i]],w=b[0]-a[0];for(let j=0;j<Math.floor(w/46);j++){const q=.3+.42*hash(i*31+j*7),x=a[0]+w*q;if(hash(i*17+j)<.62&&w>70){const h=(22+hash(i*13+j)*26)*Math.max(u,.6)*k;hash(i+j+70)<.8?pine(x,up(x),h,sway(i+j,1)):broad(x,up(x),h*.95,sway(i+j,1),i)}}}
+  g.fill();g.beginPath();g.moveTo(-9,H+9);g.lineTo(-9,P[0][1]);for(const q of P)g.lineTo(q[0],q[1]);g.lineTo(W+9,P[P.length-1][1]);g.lineTo(W+9,H+9);g.closePath();g.fill();
+  g.beginPath();for(const q of P)g.lineTo(q[0],q[1]);g.lineJoin='round';if(dark>.05){g.strokeStyle=css([236,160,108],.16*dark);g.lineWidth=9*Math.max(u,.7);g.stroke()}
+  g.strokeStyle=css([226,146,92]);g.lineWidth=Math.max(2,3*u);g.stroke();for(const q of P){if(q[2]<.05)continue;g.beginPath();g.arc(q[0],q[1],Math.max(3.4,5*u)*q[2],0,TAU);g.fillStyle=css(near);g.fill();g.stroke()}
+  if(going&&!grow){given=null;going=false;skies=[]}
  }else{
  g.fillStyle=css(near);g.beginPath();
  for(let i=i0*3;i<(i0+cnt)*3;i++){if(mod(i,18)>3&&mod(i,18)<14&&hash(i+4000)<.8*(noise(i*.12+7)>.42?1:.2)){const f=i/3+hash(i)*.2,x=ridgeX(f)-off,h=(34+hash(i+9)*42)*Math.max(u,.6);hash(i+70)<.8?pine(x,ridgeAt(f),h,sway(i,1)):broad(x,ridgeAt(f),h*.95,sway(i,1),i)}}
@@ -284,7 +289,7 @@ window.Scene={
  weather(c,speed,from){const test=q.get('weather');kind=WORD[test]?test:KIND(c);heavy=[65,67,75,82,86,99].includes(c)?1:0;wind=clamp((speed||0)/50,.08,.7)*(Math.sin((from||0)*rad)>0?-1:1)},
  KIND,WORD,STILL:still,hold(v){hold=v},pause(v){paused=v},PAUSED(){return paused},   /* paused: everything stands still, but the arrows still work */
  push(px){aim+=px;slide+=px},          /* follow a finger or a wheel */
- ground(p,over){if(p&&!given)grow=0;given=p;skies=over||[]},   /* points for a ridge of your own, or null for the stories' one */
+ ground(p,over){if(!p){going=!!given;return}if(!given)grow=0;going=false;given=p;skies=over||[]},   /* points for a ridge of your own, or null for the stories' one */
  step(n){const o=travel*13*u+aim;aim+=(Math.round(o/SW+n)*SW)-o},   /* glide to the next story */
  show(x){aim+=x},
  skwah(){if(!dragon)dragonWait=0},
