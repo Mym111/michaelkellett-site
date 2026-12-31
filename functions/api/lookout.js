@@ -15,7 +15,7 @@ const MOODS = {
       ['The Guardian', 'https://www.theguardian.com/international/rss', 3],
       ['Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml', 3, { cover: true }],
       ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/world/?outputType=xml', 2],
-      ['Global News', 'https://globalnews.ca/canada/feed/', 2],
+      ['Global News', 'https://globalnews.ca/world/feed/', 2],
     ],
     live: NEWS_LIVE,
   },
@@ -212,7 +212,7 @@ const covered = (list) => Promise.all(list.map(async (s) => {
 }));
 
 // The last good copy of each mood, source by source. It answers for the first few minutes, and fills in for a source that is having a bad day
-const FRESH = 300, box = (name) => new Request(`https://michaelkellett.com/api/lookout-kept/3/${name}`);
+const FRESH = 300, box = (name) => new Request(`https://michaelkellett.com/api/lookout-kept/4/${name}`);
 const kept = async (name) => { try { const r = await caches.default.match(box(name)); return r ? await r.json() : null; } catch { return null; } };
 const keep = async (name, v) => { try { await caches.default.put(box(name), new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } })); } catch { /* it only saves work */ } };
 
