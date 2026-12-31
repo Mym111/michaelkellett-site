@@ -25,7 +25,7 @@ function place(at,top){
 let now=CHANNELS[0];
 function screen(play){
  const s=now,el=$('#screen'),url=`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
- $('#chans').innerHTML=CHANNELS.map((c,i)=>`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('');
+ $('#chans').innerHTML=CHANNELS.map((c,i)=>`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on YouTube</a>`:'');
  if(mode!=='active'){el.innerHTML='';return}
  /* a channel starts by itself with the sound off; anything you pressed plays with sound */
  el.innerHTML=open?`<iframe title="${esc(s.t)}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0${play?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
