@@ -1,0 +1,193 @@
+/* Lookout. Three frames: headlines along the mountains, the drifting scene, and a live video.
+   Active shows all three; Drift leaves out the video. Stories come from /api/lookout, channels are in feed.js, drawings in art.js, the landscape in scene.js. */
+window.Lookout=(()=>{
+const $=s=>document.querySelector(s),B=document.body;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let STORIES=[],ALL=null,stale=false,mood='news',first=null;const ON={};for(const k in MOODS){ON[k]=MOODS[k][0];for(const c of MOODS[k])c.live=1}   /* ON: the channel each mood was left on */
+/* claude.ai previews block outside pictures and players. Anywhere else, both load in place. */
+const open=!/claude|anthropic/i.test(location.hostname)&&/^http/.test(location.protocol);
+const picture=s=>'wx' in s?`<b class="wx">${icon(s.wx,s.light)}</b>`:ART[s.art||'live']+(open&&(s.yt||s.img)?`<img alt="" draggable="false" referrerpolicy="no-referrer" src="${esc(s.yt?`https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg`:s.img)}" onerror="this.remove()">`:'');
+
+const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`};
+
+/* ---- headlines: each one rides inside its own mountain. scene.js says where the mountains are ---- */
+const cards=new Map();
+function place(at,top){
+ if(!STORIES.length)return;const g=innerHeight-top;if(!(Math.abs(g-place.g)<.5)){place.g=g;document.documentElement.style.setProperty('--ground',g.toFixed(0)+'px')}
+ if(first===null)first=(at.find(([m,x,w])=>x>=-w*.2)||at[0])[0];                /* the first story starts at the left edge */
+ const seen=new Set();
+ for(const [m,x,w] of at){if(x+w<-20)continue;seen.add(m);let a=cards.get(m);
+  if(!a){const n=STORIES.length,i=(((m-first)%n)+n)%n,s=STORIES[i];a=document.createElement('article');a.s=s;
+   a.innerHTML=`<div>${s.yt?`<button class="pic" data-play aria-label="Play video: ${esc(s.t)}">${picture(s)}<i></i></button>`:`<span class="pic">${picture(s)}</span>`}<h2>${esc(s.t)}</h2><p>${esc(s.say)}</p><nav role="presentation">${s.yt?'<button data-play>Play here</button>':''}<a href="${esc(s.u)}" target="_blank" rel="noopener" draggable="false">${s.yt?`${esc(s.src)} on YouTube`:`Read at ${esc(s.src)}`}</a>${s.at?`<span>${ago(s.at)}</span>`:''}${voice?`<button data-say>${saying===s?'Stop':'Listen'}</button>`:''}</nav></div>`;
+   const after=[...cards].filter(([n])=>n>m).sort((p,q)=>p[0]-q[0])[0];cards.set(m,a);$('#news').insertBefore(a,after?after[1]:null)}   /* same order for Tab and screen readers as on screen */
+  a.style.width=w+'px';a.style.transform=`translateX(${x.toFixed(1)}px)`;a.x=x}
+ for(const [m,a] of cards)if(!seen.has(m)&&!a.contains(document.activeElement)){a.remove();cards.delete(m)}
+}
+
+/* ---- sound. One thing is heard at a time: Live video, Music or Lofi Girl. Changing channel only changes the picture while music plays.
+   Lofi Girl's player stays open, silent, while you listen to the video. The volume covers all of it, and Mute always wins ---- */
+const VOL={mute:0,low:.05,normal:1},YT='https://www.youtube-nocookie.com';
+const VOLS=['mute','low','normal'],HEAR=['','video','music','lofi'],FEEL=['news','fun','weather'],MODES=['drift','active'],move={};   /* move: puts each slider where it belongs, see sliders.js */
+let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
+const talk=()=>saying?.2:1;
+const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}" src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const say=(f,m)=>{try{f.contentWindow.postMessage(JSON.stringify(m),YT)}catch(e){}};
+const tell=(f,func,...args)=>say(f,{event:'command',func,args,id:1,channel:'widget'});
+function sound(){
+ DriftMusic.volume(VOL[vol]);
+ for(const f of document.querySelectorAll('iframe[data-p]')){f.told=performance.now();const v=f.dataset.p===src?VOL[vol]*talk():0;
+  if(v){tell(f,'setVolume',Math.max(1,Math.round(v*100)));tell(f,'unMute')}else tell(f,'mute')}
+ if(tw&&tw.ready){const v=src==='video'?VOL[vol]*talk():0;tw.told=performance.now();try{tw.setMuted(!v);if(v)tw.setVolume(v)}catch(e){}}
+ move.hear(HEAR.indexOf(src));move.vol(VOLS.indexOf(vol));
+}
+function volume(v){vol=v;if(v!=='mute')loud=v;if(saying)hush();sound();try{localStorage.setItem('lookout-vol',v)}catch(e){}}
+function use(what){ /* hand the sound over */
+ if(src==='music'&&what!=='music')DriftMusic.stop(.6);
+ if(what!=='lofi'&&what!=='video'){$('#lofibox').innerHTML='';$('#lofibox').hidden=true}
+ src=what;if(what==='music')DriftMusic.start();
+ if(what==='lofi'&&$('#lofibox').hidden){$('#lofibox').hidden=false;$('#lofibox').innerHTML=open?player({t:'Lofi Girl',yt:LOFI.yt},'lofi',true):picture({art:'live'})}
+ sound();if(what&&vol==='mute')nudge();
+}
+const unhear=()=>use($('#lofibox').hidden?'':'lofi');       /* the video goes silent, and Lofi Girl comes back if she was on */
+function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Choose Very low or Normal to hear it.',60);const b=$('#vol');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
+/* Twitch's player comes from Twitch's own script, fetched the first time it's needed */
+let tw=null,twitchScript=null;
+function twitch(s){
+ const box=$('#screen'),here=document.createElement('div');here.id='twitch';box.replaceChildren(here);
+ twitchScript=twitchScript||new Promise((ok,no)=>{const j=document.createElement('script');j.src='https://player.twitch.tv/js/embed/v1.js';j.onload=ok;j.onerror=()=>{twitchScript=null;j.remove();no()};document.head.append(j)});
+ twitchScript.then(()=>{if(!here.isConnected)return;const p=tw=new Twitch.Player('twitch',{channel:s.tw,width:'100%',height:'100%',parent:[location.hostname],muted:true,autoplay:true});
+  p.addEventListener(Twitch.Player.READY,()=>{if(tw!==p)return;p.ready=true;const f=here.querySelector('iframe');if(f)f.title=`${s.t} on Twitch`;sound();try{p.play()}catch(e){}})},()=>{if(here.isConnected)here.textContent='Twitch can’t be reached right now.'});
+}
+setInterval(()=>{if(!tw||!tw.ready||performance.now()-tw.told<1500)return;let on=false;try{on=!tw.getMuted()}catch(e){}   /* unmuting in Twitch's player counts as picking it, too */
+ if(on&&(src!=='video'||vol==='mute')){if(vol==='mute')volume(loud);use('video')}},700);
+/* YouTube's players: greet each one until it answers, then set its volume. If you unmute in the player itself, that counts as picking it */
+setInterval(()=>{for(const f of document.querySelectorAll('iframe[data-p]'))if(!f.ready)say(f,{event:'listening',id:1,channel:'widget'})},400);
+addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.querySelectorAll('iframe[data-p]')].find(f=>f.contentWindow===e.source);if(!f)return;
+ let d;try{d=JSON.parse(e.data)}catch(x){return}
+ if(d.event==='onReady'||(!f.ready&&d.event==='initialDelivery')){f.ready=true;sound()}
+ const m=d.info&&d.info.muted;if(m===true)f.wasMuted=true;
+ if(m===false&&f.wasMuted&&performance.now()-f.told>1500&&(f.dataset.p!==src||vol==='mute')){f.wasMuted=false;if(vol==='mute')volume(loud);use(f.dataset.p)}
+});
+
+/* ---- the video frame ---- */
+let now=ON.news;
+const link=s=>s.tw?`https://www.twitch.tv/${encodeURIComponent(s.tw)}`:`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
+function names(){
+ const at=document.activeElement?.dataset?.c,s=now,url=link(s);
+ $('#chans').innerHTML=MOODS[mood].map((c,i)=>c.off?'':`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on ${s.tw?'Twitch':'YouTube'}</a>`:'');
+ if(at)$(`[data-c="${at}"]`)?.focus({preventScroll:true});
+}
+function screen(){
+ const s=now,el=$('#screen'),url=link(s);tw=null;
+ names();
+ if(mode!=='active'){el.innerHTML='';return}
+ if(open&&s.tw){twitch(s);return}
+ /* a channel starts by itself with the sound off; anything you pressed plays with sound */
+ el.innerHTML=open?player(s,'video',src==='video')
+  :`${picture(s)}<div class="cap"><div><h2>${esc(s.t)}</h2><p>${esc(s.live?s.say:'From '+s.from)}</p></div><a href="${url}" target="_blank" rel="noopener">${s.live?'Watch live':'Play'} on YouTube</a></div>`;
+}
+function watch(s,hear){hush();const same=s===now&&$('#screen iframe,#twitch');now=s;if(s.live)ON[mood]=s;if(hear||!src)use('video');if(mode!=='active')set('active');else if(!same)screen()}
+
+/* ---- reading aloud ---- */
+const voice=window.speechSynthesis;let saying=null;
+function label(){document.querySelectorAll('[data-say]').forEach(b=>b.textContent=b.closest('article').s===saying?'Stop':'Listen')}
+function quietly(yes){DriftMusic.duck(yes);sound();label()}
+function hush(){if(voice)voice.cancel();if(!saying)return;saying=null;quietly(false)}
+function speak(s){if(saying===s)return hush();if(vol==='mute')return nudge();voice.cancel();saying=s;const u=new SpeechSynthesisUtterance(`${s.t}. ${s.say}`);u.rate=.96;u.volume=vol==='low'?.12:1;
+ const v=voice.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=v.find(v=>/natural|neural|google/i.test(v.name))||v.find(v=>v.lang==='en-CA')||v[0]||null;
+ u.onend=u.onerror=()=>{if(saying===s){saying=null;quietly(false)}};voice.speak(u);quietly(true)}
+
+/* ---- the clock and the day's forecast ---- */
+const ZONE='America/Toronto',clock=new Intl.DateTimeFormat('en-CA',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:ZONE}),day=new Intl.DateTimeFormat('en-CA',{weekday:'long',month:'long',day:'numeric',timeZone:ZONE});
+function tick(){const d=new Date(),t=clock.format(d).replace(/\s*([ap])\.?m\.?/i,(m,a)=>` ${a.toUpperCase()}M`);if($('#time').textContent!==t){$('#time').textContent=t;$('#date').textContent=day.format(d)}}
+const deg=n=>`${Math.round(n)||0}°`.replace('-','−');
+function icon(code,light){const k=Scene.KIND(code),c='#f6efe4',
+ sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3c987"/>`,moon='<path d="M27 8a11 11 0 1 0 9 17A10 10 0 0 1 27 8z" fill="#f6e2c0"/>',cloud=(y,f)=>`<path d="M12 ${y+20}a7 7 0 0 1 1-14 10 10 0 0 1 19-1 7.500 7.500 0 0 1 2 15z" fill="${f}"/>`,
+ fall=(d,s=c)=>`<path d="${d}" stroke="${s}" stroke-width="2.600" stroke-linecap="round" fill="none"/>`;
+ const b={clear:light?sun(22,22,11):moon,cloud:(light?sun(28,15,9):`<g transform="translate(6 -4) scale(.8)">${moon}</g>`)+cloud(15,c),overcast:cloud(5,'#aebcd0')+cloud(14,c),fog:cloud(3,'#c9d3e0')+fall('M9 30h26M13 36h20'),
+  drizzle:cloud(4,c)+fall('M16 31v3M23 33v3M30 31v3','#9cc4f0'),rain:cloud(4,c)+fall('M16 30l-2 7M23 30l-2 7M30 30l-2 7','#9cc4f0'),snow:cloud(4,c)+fall('M15 32v.1M22 36v.1M29 32v.1M16 39v.1M29 39v.1','#fff').replace('2.600','4.200'),storm:cloud(4,'#aebcd0')+'<path d="M24 26l-7 9h5l-2 7 8-10h-5z" fill="#f3c987"/>'}[k];
+ return `<svg viewBox="0 0 44 44" aria-hidden="true">${b}</svg>`}
+async function weather(){
+ if(!open)return;
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.37&longitude=-80.98&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FToronto&forecast_days=2',{signal:AbortSignal.timeout(10000)});
+  if(!r.ok)throw 0;const w=await r.json(),c=w.current,h=w.hourly,d=w.daily;Scene.weather(c.weather_code,c.wind_speed_10m,c.wind_direction_10m);
+  const next=h.time.map((t,i)=>({t,i,n:+t.slice(11,13)})).filter(x=>x.t>c.time&&x.n%3===0&&(x.n>=6||x.n===0)).slice(0,3),hour=n=>n===0?'12 AM':n===12?'Noon':n<12?n+' AM':n-12+' PM';
+  const p=d.precipitation_probability_max[0],feels=Math.round(c.apparent_temperature)!==Math.round(c.temperature_2m)?`, feels like ${deg(c.apparent_temperature)}`:'';
+  $('#sky').innerHTML=`${icon(c.weather_code,c.is_day)}<b>${deg(c.temperature_2m)}</b><div><p>${Scene.WORD[Scene.KIND(c.weather_code)]}${feels}</p><p>High ${deg(d.temperature_2m_max[0])}, low ${deg(d.temperature_2m_min[0])}${p==null?'':`, ${p}% chance of rain or snow`}</p></div>`;
+  $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();credit('Weather data by Open-Meteo.com','https://open-meteo.com/');
+ }catch(e){if(!weather.at||Date.now()-weather.at>72e5){weather.at=0;$('#later').textContent='';spare()}}   /* better none than old */
+}
+
+/* When Open-Meteo can't be reached, Environment Canada's reading stands in */
+let reading=null;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
+function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
+ const d=(ALL.weather||[]).find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
+ $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
+
+/* ---- moods: News, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */
+function deal(fresh){STORIES=ALL&&ALL[mood]||FEED;stale=STORIES===FEED;$('#old').hidden=!stale;if(fresh){for(const a of cards.values())a.remove();cards.clear();first=null}}
+function feel(m){if(m===mood||!MOODS[m])return;mood=m;hush();now=ON[m];marks();if(ALL||stale)deal(true);screen();try{localStorage.setItem('lookout-mood',m)}catch(e){}}
+const marks=()=>move.mood(FEEL.indexOf(mood));
+
+/* ---- modes ---- */
+let mode='',quietAt=0;
+const wake=()=>{B.classList.remove('quiet');quietAt=performance.now()+4000};
+function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();if(m==='drift'&&src==='video')unhear();screen();Scene.dream(m==='drift');
+ move.mode(MODES.indexOf(m));
+ try{localStorage.setItem('lookout-mode',m)}catch(e){}}
+
+/* ---- fresh stories: now, and every ten minutes. Mountains already in view keep the story they have ---- */
+async function refresh(){
+ if(!open){stale=true;deal();return}
+ const got=await Promise.allSettled([mood,...FEEL.filter(m=>m!==mood)].map(async m=>{
+  const r=await fetch(`/api/lookout?mood=${m}`,{signal:AbortSignal.timeout(20000)}),d=await r.json();if(!d.stories.length)throw 0;
+  const first=stale||!ALL||!ALL[m];ALL={...ALL,[m]:d.stories};let due=false;if('now' in d){reading=d.now;spare()}
+  if(m===mood){stale=false;$('#old').hidden=true;deal(first)}
+  for(const c of MOODS[m]){const v=d.live[c.key];if(!v)continue;const shown=c===now,n=typeof v==='string'?{yt:v}:v,same=!!c.off===!!n.off&&(n.off||(c.yt===n.yt&&c.tw===n.tw));if(same)continue;
+   if(!n.off){c.yt=n.yt;c.tw=n.tw}c.off=n.off;if(c.off&&ON[m]===c){ON[m]=MOODS[m].find(x=>!x.off);if(now===c)now=ON[m]}
+   if(m===mood){due=due||shown;names()}}
+  if(due&&mode==='active')screen();
+  if(d.live.lofi)LOFI.yt=d.live.lofi;
+ }));
+ if(got[0].status==='rejected'&&!(ALL&&ALL[mood])&&!STORIES.length){stale=true;deal();spare();$('#old').hidden=false}
+ if(got.every(g=>g.status==='rejected'))spare();
+}
+
+/* ---- phones, tablets and very small windows get a short note first. Nothing else loads until they choose to go on, or the window grows ---- */
+const SMALL=matchMedia('(hover:none) and (pointer:coarse),(max-width:899px),(max-height:519px)');
+function begin(){
+ if(!SMALL.matches)return start();
+ B.className='gate';$('#gate').hidden=false;
+ const go=()=>{SMALL.removeEventListener('change',grew);$('#gate').hidden=true;B.className='';start()},grew=()=>{if(!SMALL.matches)go()};
+ SMALL.addEventListener('change',grew);$('#anyway').onclick=()=>{go();$('#mode input').focus({preventScroll:true})};
+}
+function start(){
+ try{const v=localStorage.getItem('lookout-vol');if(v in VOL){vol=v;if(v!=='mute')loud=v}}catch(e){}
+ try{const m=localStorage.getItem('lookout-mood');if(MOODS[m]){mood=m;now=ON[m]}}catch(e){}
+ move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Fun','Weather'],pick:i=>feel(FEEL[i])});
+ move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active'],pick:i=>set(MODES[i])});
+ move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode==='drift')set('active')}});
+ move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sound',col:72,stops:['Mute all','Very low','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
+ marks();
+ tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
+ refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
+ let m='active';try{m=localStorage.getItem('lookout-mode')==='drift'?'drift':'active'}catch(e){}set(m);
+ $('#pause').hidden=Scene.STILL;$('#pause').onclick=e=>{const b=e.currentTarget,p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);Scene.pause(p)};
+ $('#prev').onclick=()=>Scene.step(-1);$('#next').onclick=()=>Scene.step(1);
+ $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(MOODS[mood][i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
+ const news=$('#news');let down=null,dragged=false;
+ news.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')Scene.hold(true)});news.addEventListener('pointerleave',()=>Scene.hold(false));
+ news.addEventListener('pointerdown',e=>{down={x:e.clientX,id:e.pointerId};dragged=false});
+ news.addEventListener('pointermove',e=>{if(!down)return;const d=down.x-e.clientX;if(!dragged&&Math.abs(d)<7)return;if(!dragged){dragged=true;news.setPointerCapture(down.id)}Scene.push(d);down.x=e.clientX});
+ for(const t of ['pointerup','pointercancel'])news.addEventListener(t,()=>down=null);
+ news.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation();dragged=false;return}
+  const p=e.target.closest('[data-play]'),s=e.target.closest('[data-say]');const story=e.target.closest('article')?.s;if(p)watch(story,true);else if(s)speak(story)},true);
+ news.addEventListener('wheel',e=>{e.preventDefault();Scene.push(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)},{passive:false});
+ news.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;Scene.hold(true);news.scrollLeft=0;const a=e.target.closest('article'),w=a.offsetWidth;if(a.x<0||a.x+w>innerWidth)Scene.show(a.x-Math.max(0,(innerWidth-w)/2))});
+ news.addEventListener('focusout',()=>Scene.hold(false));
+ addEventListener('pointermove',e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)wake()});addEventListener('pointerdown',wake);
+ addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='m'||e.key==='M'){volume(vol==='mute'?loud:'mute');return}if(e.target.type==='range')return;if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
+ setInterval(()=>{if(mode==='drift'&&performance.now()>quietAt&&!document.activeElement.matches(':focus-visible'))B.classList.add('quiet')},500);
+}
+return {start:begin,place};
+})();
