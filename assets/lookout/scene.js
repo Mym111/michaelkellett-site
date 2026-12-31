@@ -1,7 +1,7 @@
 /* A copy of Drift with its controls taken off.
    Drift: a slow day over the Ascending Ridge, on a loop. Opened by the tiny link under the painting on the home page.
-   The day starts at the real time where the visitor is and follows the real sun and moon; at normal speed it lasts ten minutes.
-   For checking: ?weather=snow (clear, cloud, overcast, fog, drizzle, rain, snow, storm), ?at=22.5 (hour to start), ?dragon (comes soon). */
+   In Active the sky is the real one over Stratford, Ontario, right now. In Drift a whole day passes in ten minutes.
+   For checking: ?weather=snow (clear, cloud, overcast, fog, drizzle, rain, snow, storm), ?dragon (comes soon). */
 (()=>{
 const $=s=>document.querySelector(s),cv=$('#scene'),g=cv.getContext('2d'),q=new URLSearchParams(location.search);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;     /* then nothing travels: only the light changes */
@@ -14,25 +14,9 @@ const hash=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)}
 const noise=x=>{const i=Math.floor(x),f=x-i;return lerp(hash(i),hash(i+1),ease(f))};
 
 /* ---------- where, when, weather ---------- */
-let LAT=43.37,LON=-80.98,TZ='America/Toronto',CITY='Stratford',kind='clear',heavy=0,wind=.15,known=false;
+const LAT=43.37,LON=-80.98;let kind='clear',heavy=0,wind=.15;
 const KIND=c=>c>=95?'storm':c>=85?'snow':c>=80?'rain':c>=71?'snow':c>=61?'rain':c>=51?'drizzle':c>=45?'fog':c>=3?'overcast':c>=2?'cloud':'clear';
 const WORD={clear:'Clear',cloud:'Partly cloudy',overcast:'Cloudy',fog:'Foggy',drizzle:'Drizzly',rain:'Raining',snow:'Snowing',storm:'Thunderstorms'};
-const wait=(url,ms)=>{const ac=new AbortController();setTimeout(()=>ac.abort(),ms);return fetch(url,{signal:ac.signal}).then(r=>{if(!r.ok)throw 0;return r.json()})};
-async function locate(){
- try{const w=await wait('/api/where',3000);
-  if(typeof w.lat==='number'&&typeof w.lon==='number'){LAT=w.lat;LON=w.lon;CITY=w.city||'';
-   TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ;
-   try{if(w.tz){new Intl.DateTimeFormat('en',{timeZone:w.tz});TZ=w.tz}}catch(e){}}
- }catch(e){}
-}
-async function forecast(){
- const test=q.get('weather');if(test&&WORD[test]){kind=test;known=true;return}
- try{const c=(await wait(`https://api.open-meteo.com/v1/forecast?latitude=${LAT.toFixed(2)}&longitude=${LON.toFixed(2)}&current=weather_code,wind_speed_10m,wind_direction_10m&timezone=auto`,8000)).current;
-  if(typeof c.weather_code!=='number')return;
-  kind=KIND(c.weather_code);heavy=[65,67,75,82,86,99].includes(c.weather_code)?1:0;known=true;
-  wind=clamp((c.wind_speed_10m||0)/50,.08,.7)*(Math.sin((c.wind_direction_10m||0)*rad)>0?-1:1);
- }catch(e){}
-}
 function sun(t){ /* the same sum as the painting: height and direction of the sun, in degrees */
  const d=(t-Date.UTC(2000,0,1,12))/864e5,a=rad*(357.529+.98560028*d),L=rad*(280.459+.98564736*d+1.915*Math.sin(a)+.02*Math.sin(2*a)),e=rad*(23.439-3.6e-7*d);
  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L));
@@ -105,9 +89,9 @@ function broad(x,y,h,lean,n){ /* a rounder tree, for company */
 }
 
 /* ---------- state ---------- */
-let T=0,real=0,t0=Date.now(),step=1,speed=1,travel=0,figure=null,figWait=9,figBag=[],shoot=null,shootWait=20,birds=null,birdWait=14,flash=0,flashWait=12,gust=0;
+let T=0,real=0,dream=false,shift=0,step=1,speed=1,travel=0,figure=null,figWait=9,figBag=[],shoot=null,shootWait=20,birds=null,birdWait=14,flash=0,flashWait=12,gust=0;
 let dragon=null,dragonWait=q.has('dragon')?6:rnd(200,320),embers=[],firelight=0;
-const simTime=()=>t0+T/DAY*864e5;
+const simTime=()=>Date.now()+shift;
 
 function figures(dt,dark,mx){
  if(!figure){if(dark>.8&&!dragon&&(figWait-=dt)<0){
@@ -199,7 +183,8 @@ function drawEmbers(dt,dark){
 
 /* ---------- one frame ---------- */
 function frame(dt){
- real+=dt;speed+=(PACES[step][1]-speed)*(1-Math.exp(-dt*1.5));const d=dt*speed;T+=d;if(!still&&!hold)travel+=d;
+ real+=dt;speed+=(PACES[step][1]-speed)*(1-Math.exp(-dt*1.5));const d=dt*speed;T+=d;
+ if(dream)shift+=d/DAY*864e5;else if(shift){shift%=864e5;const to=shift>432e5?864e5:0;shift+=(to-shift)*(1-Math.exp(-dt*1.6));if(Math.abs(to-shift)<2e4)shift=0}if(!still&&!hold)travel+=d;
  gust*=Math.exp(-dt*.7);
  const t=simTime(),{alt,az}=sun(t),L=light(alt),shade=L[5],dark=L[6];
  /* the weather eases off after dark, so the stars get their turn */
@@ -261,18 +246,12 @@ function frame(dt){
  s=g.createLinearGradient(0,H*.8,0,H);s.addColorStop(0,'rgba(5,10,23,0)');s.addColorStop(1,'rgba(5,10,23,.35)');g.fillStyle=s;g.fillRect(0,H*.8,W,H*.2);
 
  DriftMusic.set(alt<-7?'night':alt<9?(az<180?'dawn':'dusk'):'day',PACES[step][1]);
- label(t,alt,az);
 }
-let said='';
-function label(t,alt,az){
- const tt=Math.floor(t/6e5)*6e5,hr=new Date(tt).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',timeZone:TZ});
- const ph=alt<-12?'Night':alt<-.8?(az<180?'Before dawn':'Twilight'):alt<8?(az<180?'Sunrise':'Golden hour'):'Daylight';
- const x=`${ph}, ${hr}${known?` · ${WORD[kind]}${CITY?' in '+CITY:''}`:''}`;if(x!==said)$('#when').textContent=said=x;
-}
-
-
 window.Scene={
- still,size,hold(v){hold=v},
+ still,size,
+ dream(v){dream=v},
+ weather(c,speed,from){const test=q.get('weather');kind=WORD[test]?test:KIND(c);heavy=[65,67,75,82,86,99].includes(c)?1:0;wind=clamp((speed||0)/50,.08,.7)*(Math.sin((from||0)*rad)>0?-1:1)},
+ KIND,WORD,hold(v){hold=v},
  push(px){aim+=px;slide+=px},          /* follow a finger or a wheel */
  step(n){const o=travel*13*u+aim;aim+=(Math.round(o/SW+n)*SW)-o},   /* glide to the next story */
  show(x){aim+=x},
@@ -281,7 +260,7 @@ window.Scene={
 };
 let last=0;
 function loop(now){requestAnimationFrame(loop);if(document.hidden||now-last<14)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(cv.width)frame(dt)}
-known=false;new ResizeObserver(size).observe(cv);size();
+new ResizeObserver(size).observe(cv);size();
 document.addEventListener('visibilitychange',()=>DriftMusic.sleep(document.hidden));
 requestAnimationFrame(loop);
 })();

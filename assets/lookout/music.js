@@ -8,7 +8,7 @@ const MOODS={
  dawn: {cut:2100,chords:[[36,55,59,62,64],[43,55,59,62,69],[45,55,60,64,67],[38,55,57,62,69]],tune:[67,71,74,76,79,83,86]},
  day:  {cut:1800,chords:[[43,54,59,62,66],[36,55,59,64,67],[40,55,59,62,67],[38,54,57,64,69]],tune:[67,69,71,74,76,79,83]},
  dusk: {cut:1250,chords:[[45,55,59,60,64],[40,55,59,62,67],[36,55,59,62,64],[35,54,57,62,69]],tune:[64,67,69,71,74,76]}};
-let ac=null,level=.9,out,bus,echo,filter,hush,timer=0,on=false,next=0,bar=0,mood='day',pace=1,weather='';
+let ac=null,level=.9,master=1,out,bus,echo,filter,hush,timer=0,on=false,next=0,bar=0,mood='day',pace=1,weather='';
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 function build(){
@@ -55,10 +55,12 @@ function tick(){if(next<ac.currentTime)next=ac.currentTime+.1;while(next<ac.curr
 function fade(to,secs){out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(to,ac.currentTime,secs/3)}
 return {
  get on(){return on},
- start(){if(!ac)build();on=true;ac.resume();fade(level,2);clearInterval(timer);tick();timer=setInterval(tick,300)},
+ start(){if(!ac)build();on=true;ac.resume();fade(level*master,2);clearInterval(timer);tick();timer=setInterval(tick,300)},
  stop(secs=1){if(!ac||!on)return;on=false;clearInterval(timer);fade(0,secs);setTimeout(()=>{if(!on)ac.suspend()},secs*1500)},
  /* step back while someone is talking */
- duck(yes){level=yes?.2:.9;if(ac&&on)fade(level,1.2)},
+ duck(yes){level=yes?.2:.9;if(ac&&on)fade(level*master,1.2)},
+ /* 0 to 1. Turning down is quick, for when the phone rings */
+ volume(v){const down=v<master;master=v;if(ac&&on)fade(level*master,down?.12:.8)},
  sleep(asleep){if(ac&&on)asleep?ac.suspend():ac.resume()},
  set(m,p){mood=m;pace=p},
  weather(k){weather=k;setHush()},

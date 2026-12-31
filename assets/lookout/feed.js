@@ -7,6 +7,8 @@ window.CHANNELS=[
  {t:'Canada right now',say:'Radar, alerts, wildfires, quakes and aurora on one live map.',yt:'pgSloR2fjsw',art:'live'},
  {key:'aje',t:'Al Jazeera English',say:'World news, live from Doha.',yt:'gCNeDWCI0vo',art:'live'}
 ];
+/* The main “beats to relax/study to” stream. /api/lookout finds its current id */
+window.LOFI={yt:'rFZHOHl-L8A'};
 window.FEED=[
  {t:'The Rose Parade is postponed for weather, a first',say:'A major storm has pushed Pasadena’s parade off New Year’s Day. Organizers hope to hold it Saturday, January 2.',yt:'JVDWbzjiXRA',from:'FOX 11 Los Angeles',art:'storm',u:'https://www.nbcnews.com/news/us-news/rose-parade-postponed-giant-storm-drenches-california-rcna617128',src:'NBC News'},
  {t:'Tampa Bay suspends Nikita Kucherov',say:'The Lightning have sent their star winger away without pay until they can trade him. The team says his recent behaviour fell short of its standards.',art:'hockey',u:'https://www.tsn.ca/nhl/article/lightning-suspend-kucherov-indefinitely-will-look-for-trade/',src:'TSN'},

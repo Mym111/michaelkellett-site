@@ -23,31 +23,84 @@ function place(at,top){
  for(const [m,a] of cards)if(!seen.has(m)&&!a.contains(document.activeElement)){a.remove();cards.delete(m)}
 }
 
+/* ---- sound. One thing plays at a time: the last one you picked. The volume covers all of it, and Mute always wins ---- */
+const VOL={mute:0,low:.05,normal:1},YT='https://www.youtube-nocookie.com';
+let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
+const talk=()=>saying?.2:1;
+const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}" src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const say=(f,m)=>{try{f.contentWindow.postMessage(JSON.stringify(m),YT)}catch(e){}};
+const tell=(f,func,...args)=>say(f,{event:'command',func,args,id:1,channel:'widget'});
+function sound(){
+ DriftMusic.volume(VOL[vol]);
+ for(const f of document.querySelectorAll('iframe[data-p]')){f.told=performance.now();const v=f.dataset.p===src?VOL[vol]*talk():0;
+  if(v){tell(f,'setVolume',Math.max(1,Math.round(v*100)));tell(f,'unMute')}else tell(f,'mute')}
+ $('#music').setAttribute('aria-pressed',src==='music');$('#lofi').setAttribute('aria-pressed',src==='lofi');
+ document.querySelectorAll('#vol button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vol===vol));
+}
+function volume(v){vol=v;if(v!=='mute')loud=v;if(saying)hush();sound();try{localStorage.setItem('lookout-vol',v)}catch(e){}}
+function use(what){ /* hand the sound over */
+ if(src==='music'&&what!=='music')DriftMusic.stop(.6);
+ if(what!=='lofi'){$('#lofibox').innerHTML='';$('#lofibox').hidden=true}
+ src=what;if(what==='music')DriftMusic.start();
+ if(what==='lofi'){$('#lofibox').hidden=false;$('#lofibox').innerHTML=open?player({t:'Lofi Girl',yt:LOFI.yt},'lofi',true):picture({art:'live'})}
+ sound();if(what&&vol==='mute')nudge();
+}
+function nudge(){const b=$('#vol [data-vol=mute]');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
+/* YouTube's players: greet each one until it answers, then set its volume. If you unmute in the player itself, that counts as picking it */
+setInterval(()=>{for(const f of document.querySelectorAll('iframe[data-p]'))if(!f.ready)say(f,{event:'listening',id:1,channel:'widget'})},400);
+addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.querySelectorAll('iframe[data-p]')].find(f=>f.contentWindow===e.source);if(!f)return;
+ let d;try{d=JSON.parse(e.data)}catch(x){return}
+ if(d.event==='onReady'||(!f.ready&&d.event==='initialDelivery')){f.ready=true;sound()}
+ const m=d.info&&d.info.muted;if(m===true)f.wasMuted=true;
+ if(m===false&&f.wasMuted&&performance.now()-f.told>1500&&(f.dataset.p!==src||vol==='mute')){f.wasMuted=false;if(vol==='mute')volume(loud);f.dataset.p==='video'?use('video'):sound()}
+});
+
 /* ---- the video frame ---- */
 let now=CHANNELS[0];
-function screen(play){
+function screen(){
  const s=now,el=$('#screen'),url=`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
  $('#chans').innerHTML=CHANNELS.map((c,i)=>`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on YouTube</a>`:'');
  if(mode!=='active'){el.innerHTML='';return}
  /* a channel starts by itself with the sound off; anything you pressed plays with sound */
- el.innerHTML=open?`<iframe title="${esc(s.t)}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0${play?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+ el.innerHTML=open?player(s,'video',src==='video')
   :`${picture(s)}<div class="cap"><div><h2>${esc(s.t)}</h2><p>${esc(s.live?s.say:'From '+s.from)}</p></div><a href="${url}" target="_blank" rel="noopener">${s.live?'Watch live':'Play'} on YouTube</a></div>`;
 }
-function watch(s){now=s;hush();if(DriftMusic.on)music();if(mode!=='active')set('active',true);else screen(true)}
+function watch(s){hush();const same=s===now&&$('#screen iframe');now=s;use('video');if(mode!=='active')set('active');else if(!same)screen()}
 
-/* ---- sound ---- */
+/* ---- reading aloud ---- */
 const voice=window.speechSynthesis;let saying=null;
 function label(){document.querySelectorAll('[data-say]').forEach(b=>b.textContent=b.closest('article').s===saying?'Stop':'Listen')}
-function hush(){saying=null;if(voice)voice.cancel();DriftMusic.duck(false);label()}
-function speak(s){if(saying===s)return hush();voice.cancel();saying=s;const u=new SpeechSynthesisUtterance(`${s.t}. ${s.say}`);u.rate=.96;
+function quietly(yes){DriftMusic.duck(yes);sound();label()}
+function hush(){if(voice)voice.cancel();if(!saying)return;saying=null;quietly(false)}
+function speak(s){if(saying===s)return hush();if(vol==='mute')return nudge();voice.cancel();saying=s;const u=new SpeechSynthesisUtterance(`${s.t}. ${s.say}`);u.rate=.96;u.volume=vol==='low'?.12:1;
  const v=voice.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=v.find(v=>/natural|neural|google/i.test(v.name))||v.find(v=>v.lang==='en-CA')||v[0]||null;
- u.onend=u.onerror=()=>{if(saying===s){saying=null;DriftMusic.duck(false);label()}};DriftMusic.duck(true);voice.speak(u);label()}
-function music(){DriftMusic.on?DriftMusic.stop():DriftMusic.start();$('#music').setAttribute('aria-pressed',DriftMusic.on)}
+ u.onend=u.onerror=()=>{if(saying===s){saying=null;quietly(false)}};voice.speak(u);quietly(true)}
+
+/* ---- the clock and the day's forecast ---- */
+const ZONE='America/Toronto',clock=new Intl.DateTimeFormat('en-CA',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:ZONE}),day=new Intl.DateTimeFormat('en-CA',{weekday:'long',month:'long',day:'numeric',timeZone:ZONE});
+function tick(){const d=new Date(),t=clock.format(d).replace(/\s*([ap])\.?m\.?/i,(m,a)=>` ${a.toUpperCase()}M`);if($('#time').textContent!==t){$('#time').textContent=t;$('#date').textContent=day.format(d)}}
+const deg=n=>`${Math.round(n)||0}°`.replace('-','−');
+function icon(code,light){const k=Scene.KIND(code),c='#f6efe4',
+ sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3c987"/>`,moon='<path d="M27 8a11 11 0 1 0 9 17A10 10 0 0 1 27 8z" fill="#f6e2c0"/>',cloud=(y,f)=>`<path d="M12 ${y+20}a7 7 0 0 1 1-14 10 10 0 0 1 19-1 7.500 7.500 0 0 1 2 15z" fill="${f}"/>`,
+ fall=(d,s=c)=>`<path d="${d}" stroke="${s}" stroke-width="2.600" stroke-linecap="round" fill="none"/>`;
+ const b={clear:light?sun(22,22,11):moon,cloud:(light?sun(28,15,9):`<g transform="translate(6 -4) scale(.8)">${moon}</g>`)+cloud(15,c),overcast:cloud(5,'#aebcd0')+cloud(14,c),fog:cloud(3,'#c9d3e0')+fall('M9 30h26M13 36h20'),
+  drizzle:cloud(4,c)+fall('M16 31v3M23 33v3M30 31v3','#9cc4f0'),rain:cloud(4,c)+fall('M16 30l-2 7M23 30l-2 7M30 30l-2 7','#9cc4f0'),snow:cloud(4,c)+fall('M15 32v.1M22 36v.1M29 32v.1M16 39v.1M29 39v.1','#fff').replace('2.600','4.200'),storm:cloud(4,'#aebcd0')+'<path d="M24 26l-7 9h5l-2 7 8-10h-5z" fill="#f3c987"/>'}[k];
+ return `<svg viewBox="0 0 44 44" aria-hidden="true">${b}</svg>`}
+async function weather(){
+ if(!open)return;
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.37&longitude=-80.98&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FToronto&forecast_days=2',{signal:AbortSignal.timeout(10000)});
+  if(!r.ok)throw 0;const w=await r.json(),c=w.current,h=w.hourly,d=w.daily;Scene.weather(c.weather_code,c.wind_speed_10m,c.wind_direction_10m);
+  const next=h.time.map((t,i)=>({t,i,n:+t.slice(11,13)})).filter(x=>x.t>c.time&&x.n%3===0&&(x.n>=6||x.n===0)).slice(0,3),hour=n=>n===0?'12 AM':n===12?'Noon':n<12?n+' AM':n-12+' PM';
+  const p=d.precipitation_probability_max[0],feels=Math.round(c.apparent_temperature)!==Math.round(c.temperature_2m)?`, feels like ${deg(c.apparent_temperature)}`:'';
+  $('#sky').innerHTML=`${icon(c.weather_code,c.is_day)}<b>${deg(c.temperature_2m)}</b><div><p>${Scene.WORD[Scene.KIND(c.weather_code)]}${feels}</p><p>High ${deg(d.temperature_2m_max[0])}, low ${deg(d.temperature_2m_min[0])}${p==null?'':`, ${p}% chance of rain or snow`}</p></div>`;
+  $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();
+ }catch(e){if(weather.at&&Date.now()-weather.at>72e5){$('#sky').textContent='';$('#later').textContent=''}}   /* better none than old */
+}
 
 /* ---- modes ---- */
 let mode='',quietAt=0;
 const wake=()=>{B.classList.remove('quiet');quietAt=performance.now()+4000};
-function set(m,play){if(m===mode)return;mode=m;B.className=m;hush();wake();screen(play);
+function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();if(m==='drift'&&src==='video')use('');screen();Scene.dream(m==='drift');
  $('#goDrift').setAttribute('aria-pressed',m==='drift');$('#goActive').setAttribute('aria-pressed',m==='active');
  try{localStorage.setItem('lookout-mode',m)}catch(e){}}
 
@@ -56,14 +109,17 @@ async function refresh(){
  if(!open){STORIES=FEED;return}
  try{const r=await fetch('/api/lookout',{signal:AbortSignal.timeout(15000)}),d=await r.json();if(!d.stories.length)throw 0;
   if(stale){for(const a of cards.values())a.remove();cards.clear();stale=false;$('#old').hidden=true}
-  STORIES=d.stories;for(const c of CHANNELS){const id=d.live[c.key];if(id&&id!==c.yt){c.yt=id;if(c===now&&mode==='active')screen()}}
+  STORIES=d.stories;for(const c of CHANNELS){const id=d.live[c.key];if(id&&id!==c.yt){c.yt=id;if(c===now&&mode==='active')screen()}}if(d.live.lofi)LOFI.yt=d.live.lofi;
  }catch(e){if(!STORIES.length){STORIES=FEED;stale=true;$('#old').hidden=false}}
 }
 
 function start(){
+ try{const v=localStorage.getItem('lookout-vol');if(v in VOL){vol=v;if(v!=='mute')loud=v}}catch(e){}
+ tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
  let m='active';try{m=localStorage.getItem('lookout-mode')==='drift'?'drift':'active'}catch(e){}set(m);
- $('#goDrift').onclick=()=>set('drift');$('#goActive').onclick=()=>set('active');$('#music').onclick=music;
+ $('#goDrift').onclick=()=>set('drift');$('#goActive').onclick=()=>set('active');
+ $('#music').onclick=()=>use(src==='music'?'':'music');$('#lofi').onclick=()=>use(src==='lofi'?'':'lofi');$('#vol').onclick=e=>{const v=e.target.dataset.vol;if(v)volume(v)};
  $('#prev').onclick=()=>Scene.step(-1);$('#next').onclick=()=>Scene.step(1);
  $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(CHANNELS[i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
  const news=$('#news');let down=null,dragged=false;
@@ -77,7 +133,7 @@ function start(){
  news.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;Scene.hold(true);news.scrollLeft=0;const a=e.target.closest('article'),w=a.offsetWidth;if(a.x<0||a.x+w>innerWidth)Scene.show(a.x-Math.max(0,(innerWidth-w)/2))});
  news.addEventListener('focusout',()=>Scene.hold(false));
  addEventListener('pointermove',e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)wake()});addEventListener('pointerdown',wake);
- addEventListener('keydown',e=>{wake();if(e.target.closest('#chans')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
+ addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='m'||e.key==='M'){volume(vol==='mute'?loud:'mute');return}if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
  setInterval(()=>{if(mode==='drift'&&performance.now()>quietAt&&!document.activeElement.matches(':focus-visible'))B.classList.add('quiet')},500);
 }
 return {start,place};
