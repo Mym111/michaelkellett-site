@@ -1,5 +1,5 @@
 /* Lookout. Three frames: headlines along the mountains, the drifting scene, and a live video.
-   Active shows all three; Drift leaves out the video; Forecast (forecast.js) turns the mountains into the days ahead. Stories come from /api/lookout, channels are in feed.js, drawings in art.js, the landscape in scene.js. */
+   Active shows all three; Drift leaves out the video; Forecast (forecast.js) turns the mountains into the days ahead; Wander takes turns between Drift and Forecast. Stories come from /api/lookout, channels are in feed.js, drawings in art.js, the landscape in scene.js. */
 window.Lookout=(()=>{
 const $=s=>document.querySelector(s),B=document.body;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,7 +27,7 @@ function place(at,top){
 /* ---- sound. One thing is heard at a time: Live video, Music or Lofi Girl. Changing channel only changes the picture while music plays.
    Lofi Girl's player stays open, silent, while you listen to the video. The volume covers all of it, and Mute always wins ---- */
 const VOL={mute:0,low:.05,medium:.3,normal:1},YT='https://www.youtube-nocookie.com';
-const VOLS=['mute','low','medium','normal'],HEAR=['','video','music','lofi'],FEEL=['news','local','fun'],MODES=['drift','active','forecast'],move={};   /* move: puts each slider where it belongs, see sliders.js */
+const VOLS=['mute','low','medium','normal'],HEAR=['','video','music','lofi'],FEEL=['news','local','fun'],MODES=['drift','wander','active','forecast'],move={};   /* move: puts each slider where it belongs, see sliders.js */
 let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
 const talk=()=>saying?.2:1;
 const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}" src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -111,20 +111,21 @@ function icon(code,light){const k=Scene.KIND(code),c='#f6efe4',
   drizzle:cloud(4,c)+fall('M16 31v3M23 33v3M30 31v3','#9cc4f0'),rain:cloud(4,c)+fall('M16 30l-2 7M23 30l-2 7M30 30l-2 7','#9cc4f0'),snow:cloud(4,c)+fall('M15 32v.1M22 36v.1M29 32v.1M16 39v.1M29 39v.1','#fff').replace('2.600','4.200'),storm:cloud(4,'#aebcd0')+'<path d="M24 26l-7 9h5l-2 7 8-10h-5z" fill="#f3c987"/>'}[k];
  return `<svg viewBox="0 0 44 44" aria-hidden="true">${b}</svg>`}
 async function weather(){
- if(!open)return;
+ if(!open){Forecast.gaveUp();return}
  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.37&longitude=-80.98&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_probability_max,rain_sum,snowfall_sum,wind_speed_10m_max,sunrise,sunset&timezone=America%2FToronto&forecast_days=11',{signal:AbortSignal.timeout(10000)});
   if(!r.ok)throw 0;const w=await r.json(),c=w.current,h=w.hourly,d=w.daily;Scene.weather(c.weather_code,c.wind_speed_10m,c.wind_direction_10m);
   const next=h.time.map((t,i)=>({t,i,n:+t.slice(11,13)})).filter(x=>x.t>c.time&&x.n%3===0&&(x.n>=6||x.n===0)).slice(0,3),hour=n=>n===0?'12 AM':n===12?'Noon':n<12?n+' AM':n-12+' PM';
   const list=Forecast.openMeteo(w);Forecast.take(list,'meteo');
   const p=d.precipitation_probability_max[0],feels=Math.round(c.apparent_temperature)!==Math.round(c.temperature_2m)?`, feels like ${deg(c.apparent_temperature)}`:'';
   $('#sky').innerHTML=`${icon(c.weather_code,c.is_day)}<b>${deg(c.temperature_2m)}</b><div><p>${Scene.WORD[Scene.KIND(c.weather_code)]}${feels}</p><p>High ${deg(d.temperature_2m_max[0])}, low ${deg(list[0].lo??d.temperature_2m_min[0])}${p==null?'':`, ${p}% chance of rain or snow`}</p></div>`;
-  $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();credit('Weather data by Open-Meteo.com','https://open-meteo.com/');
- }catch(e){if(!weather.at||Date.now()-weather.at>72e5){weather.at=0;$('#later').textContent='';Forecast.lost();if(ahead)Forecast.take(Forecast.canada(ahead),'canada');Forecast.redraw();spare()}}   /* better none than old */
+  $('#later').innerHTML=next.map(x=>`<li><span>${hour(x.n)}</span>${icon(h.weather_code[x.i],h.is_day[x.i])}<span>${deg(h.temperature_2m[x.i])}</span></li>`).join('');weather.at=Date.now();weather.tried=true;credit('Weather data by Open-Meteo.com','https://open-meteo.com/');
+ }catch(e){weather.tried=weather.failed=true;if(!weather.at||Date.now()-weather.at>72e5){weather.at=0;$('#later').textContent='';Forecast.lost();if(ahead)Forecast.take(Forecast.canada(ahead),'canada');Forecast.redraw();spare()}if(asked)Forecast.gaveUp()}   /* better none than old */
 }
 
 /* When Open-Meteo can't be reached, Environment Canada's reading stands in */
-let reading=null,ahead=null;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
-function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
+let reading=null,ahead=null,asked=false;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
+function spare(){if(weather.at||!weather.tried)return;if(!reading){if(!asked)return;   /* still on its way */
+ $('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
  const d=(ALL.local||[]).find(s=>'wx' in s&&!s.alert),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
  $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
 
@@ -134,11 +135,18 @@ function feel(m){if(m===mood||!MOODS[m])return;mood=m;hush();now=ON[m];marks();i
 const marks=()=>move.mood(FEEL.indexOf(mood));
 
 /* ---- modes ---- */
-let mode='',quietAt=0;
+let mode='',quietAt=0,roam=false,turnAt=0;                  /* mode: what is showing. roam: Wander is on, and changes it */
 const wake=()=>{B.classList.remove('quiet');quietAt=performance.now()+4000};
-function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();if(m!=='active'&&src==='video')unhear();screen();Forecast.open(m==='forecast');for(const id of ['#prev','#next'])$(id).disabled=m==='forecast';Scene.dream(m==='drift');
- move.mode(MODES.indexOf(m));
- try{localStorage.setItem('lookout-mode',m)}catch(e){}}
+function set(m){
+ const w=m==='wander';if(w===roam&&(w||m===mode))return;roam=w;view(w?(mode==='forecast'?mode:'drift'):m);
+ move.mode(MODES.indexOf(m));try{localStorage.setItem('lookout-mode',m)}catch(e){}}
+function view(m,alone){                                      /* alone: Wander moved on by itself, so the controls stay hidden */
+ if(roam)turnAt=performance.now()+(m==='forecast'?5e4:12e4);Scene.dream(m==='drift'||roam);if(!alone)wake();
+ if(m===mode)return;mode=m;const q=alone&&B.classList.contains('quiet');B.className=m+(q?' quiet':'');hush();Scene.hold(false);if(m!=='active'&&src==='video')unhear();screen();Forecast.open(m==='forecast');for(const id of ['#prev','#next'])$(id).disabled=m==='forecast'}
+/* Wander: two minutes of headlines, fifty seconds of forecast. It waits while you're moving the mouse, reading with the keyboard, listening to a story, or paused */
+function wander(){const t=performance.now();
+ if(!roam||t<turnAt||t<quietAt+11000||document.hidden||Scene.PAUSED()||saying||document.activeElement.closest('#news,#fore,.seg')?.querySelector(':focus-visible'))return;
+ if(mode==='forecast')view('drift',true);else if(Forecast.ready())view('forecast',true)}
 
 /* ---- fresh stories: now, and every ten minutes. Mountains already in view keep the story they have ---- */
 async function refresh(){
@@ -146,7 +154,7 @@ async function refresh(){
  const got=await Promise.allSettled([mood,...FEEL.filter(m=>m!==mood)].map(async m=>{
   const r=await fetch(`/api/lookout?mood=${m}`,{signal:AbortSignal.timeout(20000)}),d=await r.json();if(!d.stories.length)throw 0;
   const first=stale||!ALL||!ALL[m];ALL={...ALL,[m]:d.stories};let due=false;if('now' in d){reading=d.now;spare()}
-  if(m==='local'){Forecast.warn(d.stories.filter(s=>s.alert));if(d.days){ahead=d.days;Forecast.take(Forecast.canada(ahead),'canada')}}
+  if(m==='local'){Forecast.warn(d.stories.filter(s=>s.alert));if(d.days){ahead=d.days;if(weather.tried)Forecast.take(Forecast.canada(ahead),'canada')}}
   if(m===mood){stale=false;$('#old').hidden=true;deal(first)}
   for(const c of MOODS[m]){const v=d.live[c.key];if(!v)continue;const shown=c===now,n=typeof v==='string'?{yt:v}:v,same=!!c.off===!!n.off&&(n.off||(c.yt===n.yt&&c.tw===n.tw));if(same)continue;
    if(!n.off){c.yt=n.yt;c.tw=n.tw}c.off=n.off;if(c.off&&ON[m]===c){ON[m]=MOODS[m].find(x=>!x.off);if(now===c)now=ON[m]}
@@ -155,7 +163,7 @@ async function refresh(){
   if(d.live.lofi)LOFI.yt=d.live.lofi;
  }));
  if(got[0].status==='rejected'&&!(ALL&&ALL[mood])&&!STORIES.length){stale=true;deal();spare();$('#old').hidden=false}
- if(got.every(g=>g.status==='rejected'))spare();
+ asked=true;if(!reading)spare();if(weather.failed)Forecast.gaveUp();
 }
 
 /* ---- phones, tablets and very small windows get a short note first. Nothing else loads until they choose to go on, or the window grows ---- */
@@ -163,18 +171,19 @@ const SMALL=matchMedia('(hover:none) and (pointer:coarse),(max-width:899px),(max
 function begin(){
  if(!SMALL.matches)return start();
  B.className='gate';$('#gate').hidden=false;
- const go=()=>{SMALL.removeEventListener('change',grew);$('#gate').hidden=true;B.className='';start()},grew=()=>{if(!SMALL.matches)go()};
+ const go=()=>{SMALL.removeEventListener('change',grew);$('#gate').hidden=true;B.className='opening';start()},grew=()=>{if(!SMALL.matches)go()};
  SMALL.addEventListener('change',grew);$('#anyway').onclick=()=>{go();$('#mode input').focus({preventScroll:true})};
 }
 function start(){
  try{const v=localStorage.getItem('lookout-vol');if(v in VOL){vol=v;if(v!=='mute')loud=v}}catch(e){}
  try{const m=localStorage.getItem('lookout-mood');if(MOODS[m]){mood=m;now=ON[m]}}catch(e){}
- move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Local','Fun'],pick:i=>{feel(FEEL[i]);if(mode==='forecast')set('active')}});
- move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active','Forecast'],pick:i=>set(MODES[i])});
+ move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:62,stops:['News','Local','Fun'],pick:i=>{feel(FEEL[i]);if(mode==='forecast')roam?view('drift'):set('active')}});
+ move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:58,stops:['Drift','Wander','Active','Forecast'],pick:i=>set(MODES[i])});
  move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode!=='active')set('active')}});
  move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sound',col:62,stops:['Mute all','Very low','Medium','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
  marks();Forecast.start({deg});
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
+ setTimeout(()=>{if(weather.tried)return;weather.tried=true;spare();if(ahead)Forecast.take(Forecast.canada(ahead),'canada')},3000);   /* Open-Meteo is slow today: show Environment Canada's meanwhile */
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
  /* keep the screen on while Lookout is showing; ask again if the browser lets go */
  let lock=null;const awake=async()=>{if(!navigator.wakeLock||document.hidden||lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
@@ -195,7 +204,7 @@ function start(){
  news.addEventListener('focusout',()=>Scene.hold(false));
  addEventListener('pointermove',e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)wake()});addEventListener('pointerdown',wake);
  addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='m'||e.key==='M'){volume(vol==='mute'?loud:'mute');return}if(e.target.type==='range')return;if(mode==='forecast'&&/^Arrow/.test(e.key))return;if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
- setInterval(()=>{if(mode==='drift'&&performance.now()>quietAt&&!document.activeElement.matches(':focus-visible'))B.classList.add('quiet')},500);
+ setInterval(()=>{wander();if((mode==='drift'||roam)&&performance.now()>quietAt&&!document.activeElement.matches(':focus-visible'))B.classList.add('quiet')},500);
 }
 return {start:begin,place};
 })();
