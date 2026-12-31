@@ -3,18 +3,19 @@
 // Nothing about the visitor is used, stored or logged. Add ?check to see how each source is doing.
 const SOURCES = [
   // name, feed address, how many stories to take
-  ['CBC News', 'https://www.cbc.ca/webfeed/rss/rss-topstories', 4],
+  // CBC's feed turns this server away (Dec 2026), so CTV stands in for it
+  ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/?outputType=xml', 3],
   ['Global News', 'https://globalnews.ca/feed/', 3],
   ['BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml', 3],
   ['The Guardian', 'https://www.theguardian.com/international/rss', 2],
   ['Polygon', 'https://www.polygon.com/feed/', 2],
   ['Eurogamer', 'https://www.eurogamer.net/feed', 1],
   ['Colossal', 'https://www.thisiscolossal.com/feed/', 1],
-  ['Hyperallergic', 'https://hyperallergic.com/feed/', 1],
+  ['Hyperallergic', 'https://hyperallergic.com/rss/', 1],
   ['NASA', 'https://www.nasa.gov/feed/', 1],
   ['Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index', 1],
 ];
-const CHANNELS = { cbc: '@CBCNewsToronto', aje: '@aljazeeraenglish', twn: '@TheWeatherNetwork' };
+const CHANNELS = { cbc: '@CBCNewsToronto', aje: '@aljazeeraenglish', twn: '@weathernetwork' };
 const KEEP = 600; // seconds
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; Lookout/1.0; +https://michaelkellett.com)', accept: 'application/rss+xml, application/xml, text/xml, text/html;q=0.8, */*;q=0.5' };
 
@@ -31,12 +32,14 @@ const raw = (item, tag) => {
 const plain = (s) => decode(decode(s).replace(/<(script|style|figure)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 const https = (u) => { try { const x = new URL(decode(u)); if (x.protocol === 'http:') x.protocol = 'https:'; return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
 
+const SKIP = /walkthrough|\b(all|every) .+ locations?\b|\bhow to (get|find|beat|unlock)\b|connections (hints|answers)|wordle|strands hints/i; // game guides and puzzle answers
 function short(text) { // up to two sentences, and never a wall of text
-  const s = text.replace(/\s*(The post .* appeared first on .*|Continue reading\.*|Read more\.*|\[…\]|\[\.\.\.\])\s*$/i, '').trim();
+  const s = text.replace(/\s*Do stories and artists like this matter to you\?.*$/i, '').replace(/\s*\*{2,}\s*$/, '').replace(/\s*(The post .* appeared first on .*|Continue reading\.*|Read more\.*|\[…\]|\[\.\.\.\])\s*$/i, '').trim();
   if (s.length <= 190) return s;
   const end = Math.max(...['. ', '? ', '! '].map((p) => s.lastIndexOf(p, 190)));
   return end > 60 ? s.slice(0, end + 1) : s.slice(0, s.lastIndexOf(' ', 180)).replace(/[,;:–—-]$/, '') + '…';
 }
+const smaller = (u) => u.replace(/(ichef\.bbci\.co\.uk\/ace\/standard\/)240\//, '$1480/').replace(/(nasa\.gov\/.*[?&]w=)\d+/, '$1480').replace(/(polygonimages\.com\/[^?]+)$/, '$1?fit=crop&w=480&h=360');
 function picture(item) {
   const found = [];
   for (const [tag] of item.matchAll(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*>/gi)) {
@@ -56,7 +59,7 @@ function parse(xml, src, take) {
     const u = https(raw(item, 'link') || item.match(/<link\b[^>]*\bhref=["']([^"']+)/i)?.[1] || '');
     const at = Date.parse(raw(item, 'pubDate') || raw(item, 'published') || raw(item, 'updated') || raw(item, 'dc:date')) || 0;
     const img = picture(item);
-    if (t && u && img && say.length > 30 && t.length < 130) out.push({ t, say, u, src, img, at });
+    if (t && u && img && !SKIP.test(t) && say.length > 30 && t.length < 130) out.push({ t, say, u, src, img: smaller(img), at });
     if (out.length >= take) break;
   }
   return out;
