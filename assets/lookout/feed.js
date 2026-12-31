@@ -17,6 +17,7 @@ window.MOODS={
   {key:'twn',t:'The Weather Network',say:'Canadian forecasts and weather news, around the clock.',yt:'8QqfFfN6-tg',art:'live'},
   {t:'Canada right now',say:'Radar, alerts, wildfires, quakes and aurora on one live map.',yt:'pgSloR2fjsw',art:'live'}]
 };
+MOODS.local=MOODS.news.map(c=>({...c}));      /* Local has the same channels as News */
 /* The main “beats to relax/study to” stream. /api/lookout finds its current id */
 window.LOFI={yt:'rFZHOHl-L8A'};
 window.FEED=[
