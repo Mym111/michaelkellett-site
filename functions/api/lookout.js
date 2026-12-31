@@ -152,7 +152,8 @@ function forecast(xml) {
   return { now, stories: [...alerts, ...days] };
 }
 const get = async (url) => {
-  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(6000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': KEEP, '300-599': 0 } } });
+  let r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(6000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': KEEP, '300-599': 0 } } });
+  if (r.status === 429) r = await plainly(url, { cache: 'no-store' }); // busy: Google says this now and then, and a second try often works
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.text();
 };
@@ -200,7 +201,8 @@ const FRESH = 300, box = (name) => new Request(`https://michaelkellett.com/api/l
 const kept = async (name) => { try { const r = await caches.default.match(box(name)); return r ? await r.json() : null; } catch { return null; } };
 const keep = async (name, v) => { try { await caches.default.put(box(name), new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } })); } catch { /* it only saves work */ } };
 
-export async function onRequestGet({ request, waitUntil }) {
+export async function onRequestGet(context) {
+  const { request } = context;
   const ask = new URL(request.url).searchParams, check = ask.has('check'), name = Object.hasOwn(MOODS, ask.get('mood')) ? ask.get('mood') : 'news', mood = MOODS[name], report = [];
   const old = await kept(name), send = (body, ok) => new Response(JSON.stringify(body, null, check ? 1 : 0), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': check || !ok ? 'no-store' : `public, max-age=${FRESH}` } });
   if (old && !check && Date.now() - old.body.at < FRESH * 1000) return send(old.body, true);
@@ -218,6 +220,6 @@ export async function onRequestGet({ request, waitUntil }) {
   const live = Object.fromEntries(lives.filter(([, v]) => v));
   if (lofi) live.lofi = lofi;
   const body = { at: Date.now(), stories, live, now: sky?.now };
-  if (stories.length) { const saving = keep(name, { body, good }); if (waitUntil) waitUntil(saving); else await saving; }
+  if (stories.length) { const saving = keep(name, { body, good }); if (context.waitUntil) context.waitUntil(saving); else await saving; }
   return send(check ? { mood: name, moods: Object.keys(MOODS), check: report, first: stories.slice(0, 8).map((s) => `${s.src}: ${s.t}`) } : body, stories.length);
 }

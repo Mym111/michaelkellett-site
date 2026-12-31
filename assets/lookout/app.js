@@ -56,7 +56,7 @@ function twitch(s){
  const box=$('#screen'),here=document.createElement('div');here.id='twitch';box.replaceChildren(here);
  twitchScript=twitchScript||new Promise((ok,no)=>{const j=document.createElement('script');j.src='https://player.twitch.tv/js/embed/v1.js';j.onload=ok;j.onerror=()=>{twitchScript=null;j.remove();no()};document.head.append(j)});
  twitchScript.then(()=>{if(!here.isConnected)return;const p=tw=new Twitch.Player('twitch',{channel:s.tw,width:'100%',height:'100%',parent:[location.hostname],muted:true,autoplay:true});
-  p.addEventListener(Twitch.Player.READY,()=>{if(tw!==p)return;p.ready=true;const f=here.querySelector('iframe');if(f)f.title=`${s.t} on Twitch`;sound()})},()=>{if(here.isConnected)here.textContent='Twitch can’t be reached right now.'});
+  p.addEventListener(Twitch.Player.READY,()=>{if(tw!==p)return;p.ready=true;const f=here.querySelector('iframe');if(f)f.title=`${s.t} on Twitch`;sound();try{p.play()}catch(e){}})},()=>{if(here.isConnected)here.textContent='Twitch can’t be reached right now.'});
 }
 setInterval(()=>{if(!tw||!tw.ready||performance.now()-tw.told<1500)return;let on=false;try{on=!tw.getMuted()}catch(e){}   /* unmuting in Twitch's player counts as picking it, too */
  if(on&&(src!=='video'||vol==='mute')){if(vol==='mute')volume(loud);use('video')}},700);
