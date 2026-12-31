@@ -27,6 +27,7 @@ function place(at,top){
 /* ---- sound. One thing is heard at a time: Live video, Music or Lofi Girl. Changing channel only changes the picture while music plays.
    Lofi Girl's player stays open, silent, while you listen to the video. The volume covers all of it, and Mute always wins ---- */
 const VOL={mute:0,low:.05,normal:1},YT='https://www.youtube-nocookie.com';
+const VOLS=['mute','low','normal'],HEAR=['','video','music','lofi'],FEEL=['news','fun','weather'],MODES=['drift','active'],move={};   /* move: puts each slider where it belongs, see sliders.js */
 let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
 const talk=()=>saying?.2:1;
 const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}" src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -36,8 +37,7 @@ function sound(){
  DriftMusic.volume(VOL[vol]);
  for(const f of document.querySelectorAll('iframe[data-p]')){f.told=performance.now();const v=f.dataset.p===src?VOL[vol]*talk():0;
   if(v){tell(f,'setVolume',Math.max(1,Math.round(v*100)));tell(f,'unMute')}else tell(f,'mute')}
- $('#music').setAttribute('aria-pressed',src==='music');$('#lofi').setAttribute('aria-pressed',src==='lofi');$('#hear').setAttribute('aria-pressed',src==='video');
- document.querySelectorAll('#vol button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vol===vol));
+ move.hear(HEAR.indexOf(src));move.vol(VOLS.indexOf(vol));
 }
 function volume(v){vol=v;if(v!=='mute')loud=v;if(saying)hush();sound();try{localStorage.setItem('lookout-vol',v)}catch(e){}}
 function use(what){ /* hand the sound over */
@@ -48,7 +48,7 @@ function use(what){ /* hand the sound over */
  sound();if(what&&vol==='mute')nudge();
 }
 const unhear=()=>use($('#lofibox').hidden?'':'lofi');       /* the video goes silent, and Lofi Girl comes back if she was on */
-function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Choose Very low or Normal to hear it.',60);const b=$('#vol [data-vol=mute]');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
+function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Choose Very low or Normal to hear it.',60);const b=$('#vol');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
 /* YouTube's players: greet each one until it answers, then set its volume. If you unmute in the player itself, that counts as picking it */
 setInterval(()=>{for(const f of document.querySelectorAll('iframe[data-p]'))if(!f.ready)say(f,{event:'listening',id:1,channel:'widget'})},400);
 addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.querySelectorAll('iframe[data-p]')].find(f=>f.contentWindow===e.source);if(!f)return;
@@ -110,13 +110,13 @@ function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').inne
 /* ---- moods: News, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */
 function deal(fresh){STORIES=ALL&&ALL[mood]&&ALL[mood].length?ALL[mood]:stale||!ALL?FEED:ALL.news;if(fresh){for(const a of cards.values())a.remove();cards.clear();first=null}}
 function feel(m){if(m===mood||!MOODS[m])return;mood=m;hush();now=ON[m];marks();if(ALL||stale)deal(true);screen();try{localStorage.setItem('lookout-mood',m)}catch(e){}}
-const marks=()=>document.querySelectorAll('#mood button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mood===mood));
+const marks=()=>move.mood(FEEL.indexOf(mood));
 
 /* ---- modes ---- */
 let mode='',quietAt=0;
 const wake=()=>{B.classList.remove('quiet');quietAt=performance.now()+4000};
-function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();$('#hear').hidden=m==='drift';if(m==='drift'&&src==='video')unhear();screen();Scene.dream(m==='drift');
- $('#goDrift').setAttribute('aria-pressed',m==='drift');$('#goActive').setAttribute('aria-pressed',m==='active');
+function set(m){if(m===mode)return;mode=m;B.className=m;hush();wake();if(m==='drift'&&src==='video')unhear();screen();Scene.dream(m==='drift');
+ move.mode(MODES.indexOf(m));
  try{localStorage.setItem('lookout-mode',m)}catch(e){}}
 
 /* ---- fresh stories: now, and every ten minutes. Mountains already in view keep the story they have ---- */
@@ -133,16 +133,19 @@ function begin(){
  if(!SMALL.matches)return start();
  B.className='gate';$('#gate').hidden=false;
  const go=()=>{SMALL.removeEventListener('change',grew);$('#gate').hidden=true;B.className='';start()},grew=()=>{if(!SMALL.matches)go()};
- SMALL.addEventListener('change',grew);$('#anyway').onclick=()=>{go();$('#goActive').focus({preventScroll:true})};
+ SMALL.addEventListener('change',grew);$('#anyway').onclick=()=>{go();$('#mode input').focus({preventScroll:true})};
 }
 function start(){
  try{const v=localStorage.getItem('lookout-vol');if(v in VOL){vol=v;if(v!=='mute')loud=v}}catch(e){}
- try{const m=localStorage.getItem('lookout-mood');if(MOODS[m]){mood=m;now=ON[m]}}catch(e){}marks();$('#mood').onclick=e=>{const m=e.target.dataset.mood;if(m)feel(m)};
+ try{const m=localStorage.getItem('lookout-mood');if(MOODS[m]){mood=m;now=ON[m]}}catch(e){}
+ move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Fun','Weather'],pick:i=>feel(FEEL[i])});
+ move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active'],pick:i=>set(MODES[i])});
+ move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode==='drift')set('active')}});
+ move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sun',col:72,stops:['Mute all','Very low','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
+ marks();
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
  let m='active';try{m=localStorage.getItem('lookout-mode')==='drift'?'drift':'active'}catch(e){}set(m);
- $('#goDrift').onclick=()=>set('drift');$('#goActive').onclick=()=>set('active');
- $('#hear').onclick=()=>src==='video'?unhear():use('video');$('#music').onclick=()=>use(src==='music'?'':'music');$('#lofi').onclick=()=>use(src==='lofi'?'':'lofi');$('#vol').onclick=e=>{const v=e.target.dataset.vol;if(v)volume(v)};
  $('#pause').hidden=Scene.STILL;$('#pause').onclick=e=>{const b=e.currentTarget,p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);Scene.pause(p)};
  $('#prev').onclick=()=>Scene.step(-1);$('#next').onclick=()=>Scene.step(1);
  $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(MOODS[mood][i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
@@ -157,7 +160,7 @@ function start(){
  news.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;Scene.hold(true);news.scrollLeft=0;const a=e.target.closest('article'),w=a.offsetWidth;if(a.x<0||a.x+w>innerWidth)Scene.show(a.x-Math.max(0,(innerWidth-w)/2))});
  news.addEventListener('focusout',()=>Scene.hold(false));
  addEventListener('pointermove',e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)wake()});addEventListener('pointerdown',wake);
- addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='m'||e.key==='M'){volume(vol==='mute'?loud:'mute');return}if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
+ addEventListener('keydown',e=>{wake();if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='m'||e.key==='M'){volume(vol==='mute'?loud:'mute');return}if(e.target.type==='range')return;if(e.key==='ArrowRight')Scene.step(1);else if(e.key==='ArrowLeft')Scene.step(-1);else if(e.key==='Escape')set('drift')});
  setInterval(()=>{if(mode==='drift'&&performance.now()>quietAt&&!document.activeElement.matches(':focus-visible'))B.classList.add('quiet')},500);
 }
 return {start:begin,place};
