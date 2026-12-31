@@ -121,7 +121,7 @@ async function weather(){
 /* When Open-Meteo can't be reached, Environment Canada's reading stands in */
 let reading=null;const credit=(t,u)=>{$('#credit').textContent=t;$('#credit').href=u};
 function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
- const d=(ALL.weather||[]).find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
+ const d=(ALL.weather||ALL.news||[]).find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);credit('Weather from Environment Canada','https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98');
  $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
 
 /* ---- moods: News, Fun or Weather. Each has its own stories and its own channels. Volume and music carry over ---- */

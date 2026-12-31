@@ -132,6 +132,7 @@ function trending(xml) {
   for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
     const q = plain(raw(item, 'title')), n = raw(item, 'ht:news_item');
     const t = plain(raw(n, 'ht:news_item_title')), u = https(raw(n, 'ht:news_item_url')), img = https(raw(n, 'ht:news_item_picture') || raw(item, 'ht:picture')), src = plain(raw(n, 'ht:news_item_source'));
+    if (/\b(voici|les|des|une|pour|dans|cette|avec|sur)\b/i.test(t)) continue; // the list is for all of Canada; the page is in English
     if (/[a-z]/i.test(q) && t && u && img && src && t.length < 130) out.push({ t, say: `Trending in Canada: people are searching for “${q}”.`, u, src, img, at: 0 });
     if (out.length >= 5) break;
   }
