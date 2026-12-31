@@ -112,7 +112,7 @@ function icon(code,light){const k=Scene.KIND(code),c='#f6efe4',
  return `<svg viewBox="0 0 44 44" aria-hidden="true">${b}</svg>`}
 async function weather(){
  if(!open){Forecast.gaveUp();return}
- try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.37&longitude=-80.98&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_probability_max,rain_sum,snowfall_sum,wind_speed_10m_max,sunrise,sunset&timezone=America%2FToronto&forecast_days=11',{signal:AbortSignal.timeout(10000)});
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=43.37&longitude=-80.98&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,weather_code,is_day,precipitation_probability,rain,showers,snowfall,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_probability_max,rain_sum,showers_sum,snowfall_sum,wind_speed_10m_max,sunrise,sunset&timezone=America%2FToronto&forecast_days=11',{signal:AbortSignal.timeout(10000)});
   if(!r.ok)throw 0;const w=await r.json(),c=w.current,h=w.hourly,d=w.daily;Scene.weather(c.weather_code,c.wind_speed_10m,c.wind_direction_10m);
   const next=h.time.map((t,i)=>({t,i,n:+t.slice(11,13)})).filter(x=>x.t>c.time&&x.n%3===0&&(x.n>=6||x.n===0)).slice(0,3),hour=n=>n===0?'12 AM':n===12?'Noon':n<12?n+' AM':n-12+' PM';
   const list=Forecast.openMeteo(w);Forecast.take(list,'meteo');
