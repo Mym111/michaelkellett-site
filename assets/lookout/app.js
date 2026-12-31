@@ -26,8 +26,8 @@ function place(at,top){
 
 /* ---- sound. One thing is heard at a time: Live video, Music or Lofi Girl. Changing channel only changes the picture while music plays.
    Lofi Girl's player stays open, silent, while you listen to the video. The volume covers all of it, and Mute always wins ---- */
-const VOL={mute:0,low:.05,normal:1},YT='https://www.youtube-nocookie.com';
-const VOLS=['mute','low','normal'],HEAR=['','video','music','lofi'],FEEL=['news','fun','weather'],MODES=['drift','active'],move={};   /* move: puts each slider where it belongs, see sliders.js */
+const VOL={mute:0,low:.05,medium:.3,normal:1},YT='https://www.youtube-nocookie.com';
+const VOLS=['mute','low','medium','normal'],HEAR=['','video','music','lofi'],FEEL=['news','fun','weather'],MODES=['drift','active'],move={};   /* move: puts each slider where it belongs, see sliders.js */
 let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
 const talk=()=>saying?.2:1;
 const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}" src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
@@ -49,7 +49,7 @@ function use(what){ /* hand the sound over */
  sound();if(what&&vol==='mute')nudge();
 }
 const unhear=()=>use($('#lofibox').hidden?'':'lofi');       /* the video goes silent, and Lofi Girl comes back if she was on */
-function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Choose Very low or Normal to hear it.',60);const b=$('#vol');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
+function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Turn the volume up to hear it.',60);const b=$('#vol');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
 /* Twitch's player comes from Twitch's own script, fetched the first time it's needed */
 let tw=null,twitchScript=null;
 function twitch(s){
@@ -93,7 +93,7 @@ const voice=window.speechSynthesis;let saying=null;
 function label(){document.querySelectorAll('[data-say]').forEach(b=>b.textContent=b.closest('article').s===saying?'Stop':'Listen')}
 function quietly(yes){DriftMusic.duck(yes);sound();label()}
 function hush(){if(voice)voice.cancel();if(!saying)return;saying=null;quietly(false)}
-function speak(s){if(saying===s)return hush();if(vol==='mute')return nudge();voice.cancel();saying=s;const u=new SpeechSynthesisUtterance(`${s.t}. ${s.say}`);u.rate=.96;u.volume=vol==='low'?.12:1;
+function speak(s){if(saying===s)return hush();if(vol==='mute')return nudge();voice.cancel();saying=s;const u=new SpeechSynthesisUtterance(`${s.t}. ${s.say}`);u.rate=.96;u.volume={low:.12,medium:.5}[vol]||1;
  const v=voice.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=v.find(v=>/natural|neural|google/i.test(v.name))||v.find(v=>v.lang==='en-CA')||v[0]||null;
  u.onend=u.onerror=()=>{if(saying===s){saying=null;quietly(false)}};voice.speak(u);quietly(true)}
 
@@ -167,7 +167,7 @@ function start(){
  move.mood=Slider($('#mood'),{name:'Mood',theme:'peaks',col:70,stops:['News','Fun','Weather'],pick:i=>feel(FEEL[i])});
  move.mode=Slider($('#mode'),{name:'Mode',theme:'water',col:62,stops:['Drift','Active'],pick:i=>set(MODES[i])});
  move.hear=Slider($('#hear'),{name:'What you hear',theme:'wire',col:74,stops:['Nothing','Live video','Music','Lofi Girl'],pick:i=>{use(HEAR[i]);if(HEAR[i]==='video'&&mode==='drift')set('active')}});
- move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sound',col:72,stops:['Mute all','Very low','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
+ move.vol=Slider($('#vol'),{name:'Volume for everything',theme:'sound',col:62,stops:['Mute all','Very low','Medium','Normal'],tip:'M mutes and unmutes',pick:i=>volume(VOLS[i])});
  marks();
  tick();setInterval(tick,1000);weather();setInterval(weather,9e5);sound();
  refresh();setInterval(()=>{if(!document.hidden)refresh()},6e5);
