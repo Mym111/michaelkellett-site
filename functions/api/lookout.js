@@ -5,13 +5,17 @@ const yt = (id) => `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`;
 // One entry for each mood. To add a mood: an entry here, and one with the same name in assets/lookout/feed.js.
 //   feeds: name, address, how many stories to take, and if needed { days: how old a story may be, cover: true if the pictures are only on the articles }
 //   live:  a YouTube handle ('@name'), or a list to try in order, where a name without @ is a Twitch channel. The first one that is live wins
-//   extra: 'trending' or 'forecast', which need reading in their own way
+//   extra: 'trending' (what Canada is searching for), 'forecast' (the week in Stratford) or 'today' (just today and any warnings), which need reading in their own way
 const MOODS = {
   news: {
-    extra: 'trending',
+    extra: ['today', 'trending'],
     feeds: [
+      // Local first: Stratford, then the region around it. (The Beacon Herald has no feed, and Global's Kitchener one isn't local)
+      ['Stratford Today', 'https://www.stratfordtoday.ca/rss/local-news', 4],
+      ['CTV Kitchener', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/kitchener/?outputType=xml', 3],
+      ['Blackburn News', 'https://blackburnnews.com/midwestern-ontario/feed/', 2],
       // CBC's feed turns this server away (Dec 2026), so CTV stands in for it
-      ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/?outputType=xml', 4],
+      ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/?outputType=xml', 3],
       ['Global News', 'https://globalnews.ca/feed/', 3],
       ['BBC News', 'https://feeds.bbci.co.uk/news/world/rss.xml', 3],
       ['The Guardian', 'https://www.theguardian.com/international/rss', 3],
@@ -21,8 +25,11 @@ const MOODS = {
   fun: {
     feeds: [
       ['N4G', 'https://n4g.com/feed', 4, { cover: true }],
+      // Box office: Deadline, The Numbers and Variety
+      ['Deadline', 'https://deadline.com/v/box-office/feed/', 3],
       ['EN World', 'https://www.enworld.org/ewr-porta/index.rss', 3],
       ['Rotten Tomatoes Trailers', yt('UCi8e0iOVk1fEOogdfu4YgfA'), 2],
+      ['The Numbers', 'https://www.the-numbers.com/news/rss.php', 2],
       ['Polygon', 'https://www.polygon.com/feed/', 2],
       ['Dropout', yt('UCPDXXXJj9nax0fr0Wfc048g'), 2],
       ['Geek Native', 'https://www.geeknative.com/feed/', 2],
@@ -32,9 +39,8 @@ const MOODS = {
       ['Rascal', 'https://www.rascal.news/rss/', 1],
       ['IGN', yt('UCKy1dAqELo0zrOtPkf0eTMw'), 2],
       ['Wargamer', 'https://www.wargamer.com/mainrss.xml', 2],
-      ['Variety', 'https://variety.com/feed/', 1],
+      ['Variety', 'https://variety.com/v/film/box-office/feed/', 1],
       ['Hyperallergic', 'https://hyperallergic.com/rss/', 1],
-      ['AV Club', 'https://www.avclub.com/rss', 1],
       ['Kurzgesagt', yt('UCsXVk37bltHxD1rDPwtNM8Q'), 1],
       ['NPR Music', yt('UC4eYXhJI4-7wSWc8UNRwD4A'), 1],
       ['Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index', 1],
@@ -46,7 +52,7 @@ const MOODS = {
     },
   },
   weather: {
-    extra: 'forecast',
+    extra: ['forecast'],
     feeds: [
       ['CTV News', 'https://www.ctvnews.ca/arc/outboundfeeds/rss/category/climate-and-environment/?outputType=xml', 4],
       ['The Guardian', 'https://www.theguardian.com/environment/rss', 3],
@@ -116,7 +122,7 @@ function parse(xml, src, take, { days = 7, cover } = {}) {
     if (at && Date.now() - at > (video ? 21 : days) * 864e5) continue; // a week old is not news
     if (!t || !u || SKIP.test(t) || t.length >= 130) continue;
     if (video) { if (!/\/shorts\//.test(u) && !/#short/i.test(item) && /^[\w-]{11}$/.test(video)) out.push({ t, say: say || `New from ${src}.`, u, src, yt: video, from: src, at: when }); }
-    else if ((img || cover) && (say.length > 30 || (!say && src === 'AV Club')) && !/\/the-curator\//.test(u)) out.push({ t, say, u, src, img: smaller(img), at: when });
+    else if ((img || cover) && (say.length > 30) && !/\/the-curator\//.test(u)) out.push({ t, say, u, src, img: smaller(img), at: when });
     if (out.length >= take) break;
   }
   return out;
@@ -126,6 +132,7 @@ function trending(xml) {
   for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
     const q = plain(raw(item, 'title')), n = raw(item, 'ht:news_item');
     const t = plain(raw(n, 'ht:news_item_title')), u = https(raw(n, 'ht:news_item_url')), img = https(raw(n, 'ht:news_item_picture') || raw(item, 'ht:picture')), src = plain(raw(n, 'ht:news_item_source'));
+    if (/\b(voici|les|des|une|pour|dans|cette|avec|sur)\b/i.test(t)) continue; // the list is for all of Canada; the page is in English
     if (/[a-z]/i.test(q) && t && u && img && src && t.length < 130) out.push({ t, say: `Trending in Canada: people are searching for “${q}”.`, u, src, img, at: 0 });
     if (out.length >= 5) break;
   }
@@ -210,13 +217,15 @@ export async function onRequestGet(context) {
   const attempt = async (what, f, none) => { try { const v = await f(); good[what] = v; report.push([what, Array.isArray(v) ? v.length : v.stories ? v.stories.length : v]); return v; } catch (e) { const was = old?.good?.[what]; if (was) good[what] = was; report.push([what, String(e) + (was ? ', so the last good copy is used' : '')]); return was || none; } };
   const [lists, trends, sky, lives, lofi] = await Promise.all([
     Promise.all(mood.feeds.map(([src, url, take, more]) => attempt(src, async () => { const list = parse(await get(url), src, take, more); return more?.cover ? covered(list) : list; }, []))),
-    mood.extra === 'trending' ? attempt('Trending', async () => trending(await get(TRENDS)), []) : [],
-    mood.extra === 'forecast' ? attempt('Forecast', async () => forecast(await get(FORECAST)), { now: null, stories: [] }) : null,
+    mood.extra?.includes('trending') ? attempt('Trending', async () => trending(await get(TRENDS)), []) : [],
+    mood.extra?.some((x) => x === 'forecast' || x === 'today') ? attempt('Forecast', async () => forecast(await get(FORECAST)), { now: null, stories: [] }) : null,
     Promise.all(Object.entries(mood.live).map(async ([k, who]) => [k, await attempt(k, () => liveNow(who), '')])),
     attempt('lofi', lofiGirl, ''),
   ]);
-  const news = turns([...(trends.length ? [trends] : []), ...lists]);
-  const stories = sky ? between(sky.stories.map(({ day, ...s }) => s), news) : news;
+  const news = turns([...lists.slice(0, 1), ...(trends.length ? [trends] : []), ...lists.slice(1)]);
+  const days = sky ? sky.stories.map(({ day, ...s }) => ({ ...s, first: !!day })) : [], today = days.findIndex((s) => s.first);
+  for (const s of days) delete s.first;
+  const stories = mood.extra?.includes('today') ? [...days.slice(0, today + 1), ...news] : between(days, news);
   const live = Object.fromEntries(lives.filter(([, v]) => v));
   if (lofi) live.lofi = lofi;
   const body = { at: Date.now(), stories, live, now: sky?.now };
