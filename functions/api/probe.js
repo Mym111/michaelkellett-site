@@ -1,0 +1,10 @@
+// Temporary, fixed lists only. To be deleted.
+const G='https://geo.weather.gc.ca/geomet';
+export async function onRequestGet({request}){const w=new URL(request.url).searchParams.get('w');
+ const map=(l,t,s='')=>`${G}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${l}&STYLES=${s}&CRS=EPSG:3857&BBOX=-9303652,5206000,-8725652,5531000&WIDTH=960&HEIGHT=540&FORMAT=image/png&TRANSPARENT=TRUE${t?'&TIME='+t:''}`;
+ if(w==='img'){const r=await fetch(map(new URL(request.url).searchParams.get('l')==='s'?'RADAR_1KM_RSNO':'RADAR_1KM_RRAI'));return new Response(r.body,{headers:{'content-type':r.headers.get('content-type')}})}
+ if(w==='wide'){const r=await fetch(`${G}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=RADAR_1KM_RRAI&STYLES=&CRS=EPSG:3857&BBOX=-14500000,4800000,-6500000,9300000&WIDTH=960&HEIGHT=540&FORMAT=image/png&TRANSPARENT=FALSE`);return new Response(r.body,{headers:{'content-type':'image/png'}})}
+ if(w==='leg'){const r=await fetch(`${G}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetLegendGraphic&SLD_VERSION=1.1.0&LAYER=${new URL(request.url).searchParams.get('l')==='s'?'RADAR_1KM_RSNO':'RADAR_1KM_RRAI'}&FORMAT=image/png`);return new Response(r.body,{headers:{'content-type':'image/png'}})}
+ const out=[];for(const l of ['RADAR_1KM_RRAI','RADAR_1KM_RSNO','Radar_1km_SfcPrecipType','RADAR_1KM_RDPR'])try{const t0=Date.now(),r=await fetch(`${G}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&LAYER=${l}`,{headers:{origin:'https://michaelkellett.com'}}),t=await r.text();out.push([l,r.status,Date.now()-t0,t.length,r.headers.get('access-control-allow-origin'),(t.match(/<Dimension[\s\S]*?<\/Dimension>/g)||[]).map(x=>x.slice(0,200)),(t.match(/<Style>\s*<Name>([^<]*)/g)||[]).slice(0,8),(t.match(/<Title>[^<]*/g)||[]).slice(-3)])}catch(e){out.push([l,String(e)])}
+ const r=await fetch(map('RADAR_1KM_RRAI'),{headers:{origin:'https://michaelkellett.com'}});out.push(['img',r.status,[...r.headers].filter(h=>/type|allow|cache|length/.test(h[0])),(await r.arrayBuffer()).byteLength,new Date().toISOString()]);
+ return new Response(JSON.stringify(out,null,1),{headers:{'content-type':'application/json','cache-control':'no-store'}})}
