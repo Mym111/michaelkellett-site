@@ -25,14 +25,14 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 <style>
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
 .top{position:fixed;inset:0 0 auto;z-index:5;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;transition:opacity .8s}
-.top div:first-child{margin-right:auto;text-shadow:0 1px 10px var(--night)}#when{font-size:15px;margin-top:3px}
+.top div:first-child{margin-right:auto;text-shadow:0 1px 10px var(--night)}#when{font-size:15px;margin-top:3px}#old{font-size:15px}
 .seg,.btn{border:1.5px solid var(--line);border-radius:3px;background:#0a1628d9;min-height:44px}
 .seg{display:flex}.seg button{border:0;background:none;padding:0 18px;min-height:41px}.seg button.ic{padding:0;width:44px;font-size:22px}.btn{padding:0 16px}
 [aria-pressed=true]{background:var(--orange)!important;color:var(--ink)}
 .quiet .top{opacity:0;pointer-events:none}.quiet .top *{pointer-events:none}.quiet{cursor:none}
 </style>
 <canvas id="scene" role="img" aria-label="A lake and mountains under a slowly changing sky"></canvas>
-<header class="top"><div><h1>Lookout</h1><p id="when">&nbsp;</p></div>
+<header class="top"><div><h1>Lookout</h1><p id="when">&nbsp;</p><p id="old" hidden>New headlines can’t be reached. These are from December 30.</p></div>
  <div class="seg" role="group" aria-label="Headlines"><button class="ic" id="prev" aria-label="Previous story">‹</button><button class="ic" id="next" aria-label="Next story">›</button></div>
  <button class="btn" id="music" aria-pressed="false">Music</button>
  <div class="seg" role="group" aria-label="Mode"><button id="goDrift">Drift</button><button id="goActive">Active</button></div></header>
@@ -61,12 +61,12 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 #news .pic>svg,#news .pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #news .pic i{position:absolute;left:8px;bottom:8px;width:32px;height:32px;border-radius:3px;background:#0a1628e6}#news .pic i::before{content:"";position:absolute;left:11px;top:9px;border-left:12px solid var(--orange);border-block:7px solid transparent}
 #news h2{font-size:21px;margin-bottom:6px}#news p{color:#e4e6ea}
-#news nav{display:flex;gap:0 20px;flex-wrap:wrap}#news nav>*{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--orange);font:600 15px "Hanken Grotesk",sans-serif;text-decoration:none}#news nav>*:hover{text-decoration:underline;text-underline-offset:4px}
+#news nav{display:flex;gap:0 20px;flex-wrap:wrap}#news nav>*{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--orange);font:600 15px "Hanken Grotesk",sans-serif;text-decoration:none}#news nav>span{color:#c3cad6;font-weight:400}#news nav>a:hover,#news nav>button:hover{text-decoration:underline;text-underline-offset:4px}
 .quiet #news nav{opacity:0}#news nav{transition:opacity .8s}
 @media(min-width:681px){#news h2,#news p{overflow:hidden}#news nav{margin-left:156px}}
 @media(max-width:680px){#news .pic{width:92px;height:78px;margin-right:13px}#news h2{font-size:19px}#news p{font-size:15px}}
 </style>
 <main id="news" aria-label="Headlines"></main>
-<script src="/assets/lookout/feed.js?v=ae2b3871"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=80128a1f"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/app.js?v=66285f41"></script><script src="/assets/lookout/scene.js?v=1dae531b"></script><script>Lookout.start()</script>
+<script src="/assets/lookout/feed.js?v=00496951"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=80128a1f"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/app.js?v=89aed82b"></script><script src="/assets/lookout/scene.js?v=1dae531b"></script><script>Lookout.start()</script>
 </body>
 </html>

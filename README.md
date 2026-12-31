@@ -19,7 +19,7 @@ The header tabs are written into each page: parts of the home page first (Demo, 
 
 ## Lookout
 
-`lookout.html` (/lookout) is a trial: headlines that travel along the mountains, a live news channel, and the Drift landscape behind them. Active shows all three; Drift mode leaves out the video. It is marked noindex and left out of the sitemap on purpose. The code is in `assets/lookout/`: `feed.js` (the stories and channels, a snapshot for now), `art.js` (drawings for when a picture can't load), `app.js` (the three frames), and `scene.js` and `music.js` (changed copies of the Drift ones). It borrows `dragon.js` and `figures.js` from `assets/drift/`. YouTube gives a channel a new video id when it restarts a stream, so a channel that stops playing needs its new id in `feed.js`.
+`lookout.html` (/lookout) is a trial: headlines that travel along the mountains, a live news channel, and the Drift landscape behind them. Active shows all three; Drift mode leaves out the video. It is marked noindex and left out of the sitemap on purpose. Stories come from `functions/api/lookout.js`, which reads public news feeds (the list is at the top of that file), keeps each headline with the feed's own short description, picture and link, and finds the channels' current stream ids. Open `/api/lookout?check` to see how each source is doing. The code is in `assets/lookout/`: `feed.js` (the channels, and back-up stories for when the feeds can't be reached), `art.js` (drawings for when a picture can't load), `app.js` (the three frames), and `scene.js` and `music.js` (changed copies of the Drift ones). It borrows `dragon.js` and `figures.js` from `assets/drift/`. “Canada right now” has a fixed stream id in `feed.js`, so it needs a new one if that stream restarts.
 
 ## Story
 
