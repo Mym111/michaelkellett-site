@@ -34,12 +34,12 @@ const https = (u) => { try { const x = new URL(decode(u)); if (x.protocol === 'h
 
 const SKIP = /walkthrough|\b(all|every) .+ locations?\b|\bhow to (get|find|beat|unlock)\b|connections (hints|answers)|wordle|strands hints/i; // game guides and puzzle answers
 function short(text) { // up to two sentences, and never a wall of text
-  const s = text.replace(/\s*Do stories and artists like this matter to you\?.*$/i, '').replace(/\s*\*{2,}\s*$/, '').replace(/\s*(The post .* appeared first on .*|Continue reading\.*|Read more\.*|\[…\]|\[\.\.\.\])\s*$/i, '').trim();
-  if (s.length <= 190) return s;
-  const end = Math.max(...['. ', '? ', '! '].map((p) => s.lastIndexOf(p, 190)));
-  return end > 60 ? s.slice(0, end + 1) : s.slice(0, s.lastIndexOf(' ', 180)).replace(/[,;:–—-]$/, '') + '…';
+  const s = text.replace(/\s*Do stories and artists like this matter to you\?.*$/i, '').replace(/\s*(The post .* appeared first on .*|Continue reading\.*|Read more\.*|\[…\]|\[\.\.\.\])\s*$/i, '').replace(/[\s*]+$/, '');
+  if (s.length <= 165) return s;
+  const end = Math.max(...['. ', '? ', '! '].map((p) => s.lastIndexOf(p, 164)));
+  return end > 60 ? s.slice(0, end + 1) : s.slice(0, s.lastIndexOf(' ', 158)).replace(/[,;:–—-]$/, '') + '…';
 }
-const smaller = (u) => u.replace(/(ichef\.bbci\.co\.uk\/ace\/standard\/)240\//, '$1480/').replace(/(nasa\.gov\/.*[?&]w=)\d+/, '$1480').replace(/(polygonimages\.com\/[^?]+)$/, '$1?fit=crop&w=480&h=360');
+const smaller = (u) => u.replace(/(ctvnews\.ca\/resizer\/.*[?&]width=)\d+&height=\d+/, '$1480&height=360').replace(/(nasa\.gov\/.*[?&]w=)\d+/, '$1480').replace(/(polygonimages\.com\/[^?]+)$/, '$1?fit=crop&w=480&h=360');
 function picture(item) {
   const found = [];
   for (const [tag] of item.matchAll(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*>/gi)) {
@@ -58,8 +58,9 @@ function parse(xml, src, take) {
     const say = short(plain(raw(item, 'description') || raw(item, 'summary') || raw(item, 'content:encoded') || raw(item, 'content')));
     const u = https(raw(item, 'link') || item.match(/<link\b[^>]*\bhref=["']([^"']+)/i)?.[1] || '');
     const at = Date.parse(raw(item, 'pubDate') || raw(item, 'published') || raw(item, 'updated') || raw(item, 'dc:date')) || 0;
+    const when = at > Date.now() ? 0 : at; // some feeds (CTV) stamp stories in the future; better no time than a wrong one
     const img = picture(item);
-    if (t && u && img && !SKIP.test(t) && say.length > 30 && t.length < 130) out.push({ t, say, u, src, img: smaller(img), at });
+    if (t && u && img && !SKIP.test(t) && say.length > 30 && t.length < 130) out.push({ t, say, u, src, img: smaller(img), at: when });
     if (out.length >= take) break;
   }
   return out;
