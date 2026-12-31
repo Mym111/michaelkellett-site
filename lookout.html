@@ -65,6 +65,10 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 #screen{align-self:flex-start;flex:none;width:min(100% - 250px,(100vh - 144px - var(--ground,262px))*16/9);aspect-ratio:16/9;min-height:200px;position:relative;overflow:hidden;border-radius:3px;background:#0a1628;box-shadow:0 12px 44px #050a17a6;pointer-events:auto}
 #screen>svg,#screen>img,#screen iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 #twitch{position:absolute;inset:0;display:grid;place-items:center}
+.radar,.radar canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.radar>:not(canvas){position:absolute;background:#0a1628e0;border-radius:3px;padding:5px 11px}
+.rt{left:12px;top:12px;display:flex;gap:10px;align-items:baseline}.rt b{font:400 20px/1.2 "Young Serif",Georgia,serif}.rt span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rs{left:12px;bottom:12px;max-width:calc(100% - 200px)}.rk{right:12px;top:12px;display:flex;align-items:center;gap:8px;font-size:13px}.rk i{width:86px;height:9px;border-radius:2px;background:linear-gradient(90deg,#99ccff,#0099ff 16%,#00ff66 26%,#009900 42%,#ffff00 56%,#ff9900 72%,#ff0000 86%,#ff0099)}
+.radar .rc{right:12px;bottom:12px;font-size:12px;color:#c3cad6;max-width:170px;line-height:1.3}
 #screen .cap{position:absolute;inset:auto 0 0;padding:70px 22px 20px;background:linear-gradient(transparent,#070f1fe6 60%);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
 #screen h2{font-size:clamp(23px,2.6vw,34px)}#screen .cap a,#screen .cap button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:3px;background:var(--orange);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 #chans{display:flex;flex-direction:column;align-items:flex-start;gap:2px;pointer-events:auto;align-self:flex-start;max-height:100%;overflow:auto;background:#0a1628b8;border-radius:3px;padding:8px 14px 8px 10px}
@@ -91,6 +95,6 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 <main id="news" aria-label="Headlines"></main>
 <a id="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
 <style>#credit{padding:2px 7px;border-radius:3px;background:#0a1628cc;position:fixed;z-index:3;right:14px;bottom:7px;font-size:13px;color:#c3cad6;transition:opacity .8s}.quiet #credit{opacity:0}</style>
-<script src="/assets/lookout/feed.js?v=da7a51ce"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/sliders.js?v=9209f0a3"></script><script src="/assets/lookout/app.js?v=0bf4a7af"></script><script src="/assets/lookout/scene.js?v=b5df9e4e"></script><script>Lookout.start()</script>
+<script src="/assets/lookout/feed.js?v=645ef3f2"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/radar.js?v=a2323071"></script><script src="/assets/lookout/sliders.js?v=9209f0a3"></script><script src="/assets/lookout/app.js?v=8097eef9"></script><script src="/assets/lookout/scene.js?v=2345e7dc"></script><script>Lookout.start()</script>
 </body>
 </html>

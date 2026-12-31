@@ -251,7 +251,7 @@ window.Scene={
  still,size,
  dream(v){dream=v},
  weather(c,speed,from){const test=q.get('weather');kind=WORD[test]?test:KIND(c);heavy=[65,67,75,82,86,99].includes(c)?1:0;wind=clamp((speed||0)/50,.08,.7)*(Math.sin((from||0)*rad)>0?-1:1)},
- KIND,WORD,STILL:still,hold(v){hold=v},pause(v){paused=v},   /* paused: everything stands still, but the arrows still work */
+ KIND,WORD,STILL:still,hold(v){hold=v},pause(v){paused=v},PAUSED(){return paused},   /* paused: everything stands still, but the arrows still work */
  push(px){aim+=px;slide+=px},          /* follow a finger or a wheel */
  step(n){const o=travel*13*u+aim;aim+=(Math.round(o/SW+n)*SW)-o},   /* glide to the next story */
  show(x){aim+=x},

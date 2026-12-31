@@ -71,22 +71,25 @@ addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.quer
 
 /* ---- the video frame ---- */
 let now=ON.news;
-const link=s=>s.tw?`https://www.twitch.tv/${encodeURIComponent(s.tw)}`:`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
+const link=s=>s.radar?'https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98':s.tw?`https://www.twitch.tv/${encodeURIComponent(s.tw)}`:`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
 function names(){
  const at=document.activeElement?.dataset?.c,s=now,url=link(s);
- $('#chans').innerHTML=MOODS[mood].map((c,i)=>c.off?'':`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">Won’t play? Open on ${s.tw?'Twitch':'YouTube'}</a>`:'');
+ $('#chans').innerHTML=MOODS[mood].map((c,i)=>c.off?'':`<button data-c="${i}" aria-pressed="${c===s}">${esc(c.t)}</button>`).join('')+(open?`<a href="${url}" target="_blank" rel="noopener">${s.radar?'Forecast at Environment Canada':`Won’t play? Open on ${s.tw?'Twitch':'YouTube'}`}</a>`:'');
  if(at)$(`[data-c="${at}"]`)?.focus({preventScroll:true});
 }
+let radarOff=null;
 function screen(){
+ if(radarOff){radarOff();radarOff=null}
  const s=now,el=$('#screen'),url=link(s);tw=null;
  names();
  if(mode!=='active'){el.innerHTML='';return}
+ if(open&&s.radar){el.innerHTML='';radarOff=Radar.start(el,{cold:reading?reading.temp<=1.5:[10,11,0,1,2].includes(new Date().getMonth())});if(src==='video')unhear();return}   /* the radar has no sound */
  if(open&&s.tw){twitch(s);return}
  /* a channel starts by itself with the sound off; anything you pressed plays with sound */
  el.innerHTML=open?player(s,'video',src==='video')
   :`${picture(s)}<div class="cap"><div><h2>${esc(s.t)}</h2><p>${esc(s.live?s.say:'From '+s.from)}</p></div><a href="${url}" target="_blank" rel="noopener">${s.live?'Watch live':'Play'} on YouTube</a></div>`;
 }
-function watch(s,hear){hush();const same=s===now&&$('#screen iframe,#twitch');now=s;if(s.live)ON[mood]=s;if(hear||!src)use('video');if(mode!=='active')set('active');else if(!same)screen()}
+function watch(s,hear){hush();const same=s===now&&$('#screen iframe,#twitch,#screen .radar');now=s;if(s.live)ON[mood]=s;if(!s.radar&&(hear||!src))use('video');if(mode!=='active')set('active');else if(!same)screen()}
 
 /* ---- reading aloud ---- */
 const voice=window.speechSynthesis;let saying=null;
