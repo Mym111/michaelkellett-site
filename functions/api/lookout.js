@@ -32,7 +32,7 @@ const TRENDS = 'https://trends.google.com/trending/rss?geo=CA'; // what people i
 const FORECAST = 'https://weather.gc.ca/rss/weather/43.37_-80.98_e.xml'; // Environment Canada, Stratford
 const CHANNELS = { cbc: '@CBCNewsToronto', cbcn: '@CBCNews', aje: '@aljazeeraenglish', twn: '@weathernetwork', ross: '@bobross_thejoyofpainting', mst: '@MST3K', cats: '@kittenacademy', bay: '@MontereyBayAquarium' };
 const KEEP = 600; // seconds
-const UA = { 'user-agent': 'Mozilla/5.0 (compatible; Lookout/1.0; +https://michaelkellett.com)', accept: 'application/rss+xml, application/xml, text/xml, text/html;q=0.8, */*;q=0.5' };
+const UA = { 'user-agent': 'Mozilla/5.0 (compatible; Lookout/1.0; +https://michaelkellett.com)', accept: 'application/rss+xml, application/xml, text/xml, text/html;q=0.8, */*;q=0.5', 'accept-language': 'en-CA,en;q=0.9' };
 
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…', eacute: 'é', egrave: 'è', ccedil: 'ç' };
 const MARKS = { acute: '\u0301', grave: '\u0300', circ: '\u0302', uml: '\u0308', tilde: '\u0303', cedil: '\u0327', ring: '\u030a', caron: '\u030c' };
@@ -58,7 +58,7 @@ function short(text) { // up to two sentences, and never a wall of text
   const end = Math.max(...['. ', '? ', '! '].map((p) => s.lastIndexOf(p, 164)));
   return end > 60 ? s.slice(0, end + 1) : s.slice(0, s.lastIndexOf(' ', 158)).replace(/[,;:–—-]$/, '') + '…';
 }
-const smaller = (u) => u.replace(/(ctvnews\.ca\/resizer\/.*[?&]width=)\d+&height=\d+/, '$1480&height=360').replace(/(nasa\.gov\/.*[?&]w=)\d+/, '$1480').replace(/(polygonimages\.com\/[^?]+)$/, '$1?fit=crop&w=480&h=360');
+const smaller = (u) => u.replace(/(ctvnews\.ca\/resizer\/.*[?&]width=)\d+&height=\d+/, '$1480&height=360').replace(/(nasa\.gov\/.*[?&]w=)\d+/, '$1480').replace(/(variety\.com\/[^?]+)$/, '$1?w=480').replace(/(polygonimages\.com\/[^?]+)$/, '$1?fit=crop&w=480&h=360');
 function picture(item) {
   const found = [];
   for (const [tag] of item.matchAll(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*>/gi)) {
@@ -76,15 +76,17 @@ function parse(xml, src, take) {
   for (const [item] of xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)) {
     const video = raw(item, 'yt:videoId');
     const t = plain(raw(item, 'title'));
-    const say = short(video ? blurb(plain(raw(item, 'media:description'))) : plain(raw(item, 'description') || raw(item, 'summary') || raw(item, 'content:encoded') || raw(item, 'content')));
+    let say = short(video ? blurb(plain(raw(item, 'media:description'))) : plain(raw(item, 'description') || raw(item, 'summary') || raw(item, 'content:encoded') || raw(item, 'content')));
+    if (say.startsWith(t) || (video && /sponsor|^sources|^\W*$/i.test(say))) say = '';
+    say = say.replace(/^.{0,40}\| \w+ \d+, \d{4} /, '');                      // NPR's byline and date
     const u = https(raw(item, 'link') || item.match(/<link\b[^>]*\bhref=["']([^"']+)/i)?.[1] || '');
     const at = Date.parse(raw(item, 'pubDate') || raw(item, 'published') || raw(item, 'updated') || raw(item, 'dc:date')) || 0;
     const when = at > Date.now() ? 0 : at; // some feeds (CTV) stamp stories in the future; better no time than a wrong one
     const img = video ? '' : picture(item);
     if (at && Date.now() - at > (video ? 21 : 7) * 864e5) continue; // a week old is not news
     if (!t || !u || SKIP.test(t) || t.length >= 130) continue;
-    if (video) { if (!/\/shorts\//.test(u) && !/#short/i.test(item) && /^[\w-]{11}$/.test(video)) out.push({ t, say, u, src, yt: video, from: src, at: when }); }
-    else if (img && say.length > 30) out.push({ t, say, u, src, img: smaller(img), at: when });
+    if (video) { if (!/\/shorts\//.test(u) && !/#short/i.test(item) && /^[\w-]{11}$/.test(video)) out.push({ t, say: say || `New from ${src}.`, u, src, yt: video, from: src, at: when }); }
+    else if (img && (say.length > 30 || (!say && src === 'AV Club')) && !/\/the-curator\//.test(u)) out.push({ t, say, u, src, img: smaller(img), at: when });
     if (out.length >= take) break;
   }
   return out;
@@ -94,14 +96,14 @@ function trending(xml) {
   for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
     const q = plain(raw(item, 'title')), n = raw(item, 'ht:news_item');
     const t = plain(raw(n, 'ht:news_item_title')), u = https(raw(n, 'ht:news_item_url')), img = https(raw(n, 'ht:news_item_picture') || raw(item, 'ht:picture')), src = plain(raw(n, 'ht:news_item_source'));
-    if (q && t && u && img && src && t.length < 130) out.push({ t, say: `Trending in Canada: people are searching for “${q}”.`, u, src, img, at: 0 });
+    if (/[a-z]/i.test(q) && t && u && img && src && t.length < 130) out.push({ t, say: `Trending in Canada: people are searching for “${q}”.`, u, src, img, at: 0 });
     if (out.length >= 5) break;
   }
   return out;
 }
 // Environment Canada writes one entry for each day and each night. A day and its night share a mountain
 const code = (s) => /thunder/i.test(s) ? 95 : /snow|flurr|blizzard|ice pellets/i.test(s) ? 73 : /rain|shower/i.test(s) ? 63 : /drizzle/i.test(s) ? 53 : /\bfog|mist|haze|smoke/i.test(s) ? 45 : /mix of sun|partly|cloudy periods|sunny periods|few clouds|clearing|increasing cloud/i.test(s) ? 2 : /cloud|overcast/i.test(s) ? 3 : 0;
-const figures = (s) => s.replace(/\bminus (\d+)/gi, '−$1').replace(/\bplus (\d+)/gi, '$1').replace(/\b(High|Low|Temperature \w+ to) zero\b/gi, '$1 0').replace(/ percent/g, '%');
+const figures = (s) => s.replace(/\bminus (\d+)/gi, '−$1').replace(/\bplus (\d+)/gi, '$1').replace(/\b(High|Low|Temperature \w+ to) zero\b/gi, '$1 0').replace(/ percent/g, '%').replace(/\b(High|Low|Wind chill|Humidex) (−?\d+)/g, '$1 $2°');
 function forecast(xml) {
   const days = [], alerts = [];let now = null;
   for (const [item] of xml.matchAll(/<entry>[\s\S]*?<\/entry>/gi)) {
@@ -115,7 +117,7 @@ function forecast(xml) {
     const m = title.match(/^([A-Za-z ]+):\s*(.*)$/);if (!m || !text) continue;
     const night = /night/i.test(m[1]), last = days[days.length - 1];
     if (night && last && last.light && m[1].startsWith(last.day)) last.say += ` Overnight: ${figures(m[2]).replace(/\s*POP.*$/, '').replace(/^[A-Z]/, (c) => c.toLowerCase())}`;
-    else days.push({ day: m[1], t: `${m[1]}: ${figures(m[2]).replace(/\s*POP (\d+%).*$/, '')}`.replace(/\.$/, ''), say: text, u, src, wx: code(m[2]), light: night ? 0 : 1, at: 0 });
+    else days.push({ day: m[1], t: `${m[1]}: ${(figures(m[2]).match(/(High|Low) −?\d+°/i)?.[0] || figures(m[2]).split('.')[0]).replace(/^[A-Z]/, (c) => c.toLowerCase())}`, say: text, u, src, wx: code(m[2]), light: night ? 0 : 1, at: 0 });
   }
   return { now, stories: [...alerts, ...days] };
 }

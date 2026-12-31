@@ -14,7 +14,7 @@ const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?`${
 const cards=new Map();
 function place(at,top){
  if(!STORIES.length)return;const g=innerHeight-top;if(!(Math.abs(g-place.g)<.5)){place.g=g;document.documentElement.style.setProperty('--ground',g.toFixed(0)+'px')}
- if(first===null)first=(at.find(([m,x])=>x>=-20)||at[0])[0];                /* the first story starts at the left edge */
+ if(first===null)first=(at.find(([m,x,w])=>x>=-w*.2)||at[0])[0];                /* the first story starts at the left edge */
  const seen=new Set();
  for(const [m,x,w] of at){if(x+w<-20)continue;seen.add(m);let a=cards.get(m);
   if(!a){const n=STORIES.length,i=(((m-first)%n)+n)%n,s=STORIES[i];a=document.createElement('article');a.s=s;
@@ -103,7 +103,7 @@ async function weather(){
 
 /* When Open-Meteo can't be reached, Environment Canada's reading stands in */
 let reading=null;
-function spare(){if(weather.at||!ALL)return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
+function spare(){if(weather.at||!(ALL||stale))return;if(!reading){$('#sky').innerHTML='<p>Forecast can’t be reached right now</p>';return}
  const d=ALL.weather.find(s=>'wx' in s&&s.wx!==95&&!/^(\w+ )?(warning|watch)/i.test(s.t)),h=new Date().getHours();Scene.weather(reading.code,8,250);
  $('#sky').innerHTML=`${icon(reading.code,h>7&&h<18)}<b>${deg(reading.temp)}</b><div><p>${esc(reading.say||'Right now')}</p><p>${d?esc(d.t):''}</p></div>`}
 
@@ -124,7 +124,7 @@ async function refresh(){
  if(!open){stale=true;deal();return}
  try{const r=await fetch('/api/lookout',{signal:AbortSignal.timeout(15000)}),d=await r.json();if(!d.stories.news.length)throw 0;
   const was=stale;ALL=d.stories;reading=d.now;stale=false;$('#old').hidden=true;deal(was);spare();for(const c of Object.values(MOODS).flat()){const id=d.live[c.key];if(id&&id!==c.yt){c.yt=id;if(c===now&&mode==='active')screen()}}if(d.live.lofi)LOFI.yt=d.live.lofi;
- }catch(e){if(!ALL){stale=true;deal();$('#old').hidden=false}}
+ }catch(e){if(!ALL){stale=true;deal();spare();$('#old').hidden=false}}
 }
 
 /* ---- phones, tablets and very small windows get a short note first. Nothing else loads until they choose to go on, or the window grows ---- */
