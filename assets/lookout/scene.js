@@ -59,11 +59,32 @@ const PAINT=[[250,248,244],[226,160,128],[52,72,108]].map((c,k)=>[0,1,2].map(v=>
   const s=m.createRadialGradient(x,y,0,x,y,r);s.addColorStop(0,css(c,.17));s.addColorStop(1,css(c,0));m.fillStyle=s;m.fillRect(0,0,360,130)}
  return o}));
 
+/* ---------- a day's own weather, over its peak in the forecast ----------
+   s: {x,y (middle of the cloud), w, kind, force 0 to 1, rain, snow (true or false), wind, n}. The likelier and heavier, the bigger and darker
+   the cloud and the more that falls. Drawn before the ridge, so it lands on the mountain. A clear day has none. */
+function daySky(s,up,k,dark){
+ const t=still?0:real,bob=still?0:Math.sin(real*.5+s.n*2)*2.5,x=s.x+(still?0:Math.sin(real*.23+s.n*1.7)*4),y=s.y+bob,w=s.w,h=w*.36,lean=clamp((s.wind||0)/60)*.45;
+ const wet=s.rain||s.snow,storm=s.kind==='storm',body=mix(mix([246,239,228],[112,128,156],storm?1:s.kind==='cloud'?0:.22+.6*s.force),[30,46,78],dark*.38);
+ g.save();g.globalAlpha=k;
+ if(s.kind==='fog'){g.lineCap='round';g.lineWidth=5;for(let i=0;i<4;i++){const q=w*(.36+.14*hash(i+s.n*5)),dx=still?0:Math.sin(real*.35+i*1.9+s.n)*9;g.strokeStyle=css(body,.72-.1*i);g.beginPath();g.moveTo(s.x-q+dx,s.y-14+i*12);g.lineTo(s.x+q+dx,s.y-14+i*12);g.stroke()}g.restore();return}
+ if(wet){
+  const count=Math.round(5+s.force*30),from=y+h*.2;
+  for(let i=0;i<count;i++){const snow=s.snow&&(!s.rain||i%2===0),r=hash(i*7+s.n*131),r2=hash(i*13+s.n*57+3),x0=x+(r-.5)*w*.86,end=up(x0)+4,far=Math.max(20,end-from),speed=snow?(26+r2*16)*(.8+s.force*.4):(150+r2*70)*(s.kind==='drizzle'?.6:1),
+    f=((t*speed+r2*977)%far)/far,yy=from+f*far,xx=x0+lean*f*far+(snow?Math.sin(t*1.3+i*2.1)*4:0),a=Math.min(1,f*6,(1-f)*8);
+   if(snow){g.fillStyle=css([255,255,255],.95*a);g.beginPath();g.arc(xx,yy,1.5+r2*1.3+s.force*.5,0,TAU);g.fill()}
+   else{const l=s.kind==='drizzle'?4:8+s.force*7;g.strokeStyle=css([196,224,255],(.6+.35*s.force)*a);g.lineWidth=1.4+s.force*.7;g.lineCap='round';g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-lean*l,yy-l);g.stroke()}}
+ }
+ /* thunder: a soft bolt every several seconds, never a strobe */
+ if(storm){const c=(t+s.n*2.3)%7,b=still?.9:c<.12?c/.12:c<1?1-(c-.12)/.88:0;if(b>.01){const by=y+h*.25;g.strokeStyle=css([255,224,150],b);g.lineWidth=2.6;g.lineJoin='round';g.beginPath();g.moveTo(x+w*.05,by);g.lineTo(x-w*.05,by+13);g.lineTo(x+w*.04,by+15);g.lineTo(x-w*.05,by+31);g.stroke()}}
+ const puffs=[[-.31,.1,.19],[-.12,-.09,.25],[.13,-.03,.22],[.32,.11,.17]],shape=(dx,dy,z)=>{g.beginPath();for(const [a,b,r] of puffs){g.moveTo(x+dx+(a+r)*w*z,y+dy+b*w*z);g.arc(x+dx+a*w*z,y+dy+b*w*z,r*w*z,0,TAU)}g.roundRect(x+dx-w*.46*z,y+dy+w*.06*z,w*.92*z,w*.22*z,w*.11*z);g.fill()};
+ if(s.kind!=='cloud'){g.fillStyle=css(mix(body,[70,88,122],.42));shape(w*.13,-h*.22,.72)}      /* a second, darker cloud behind for a grey day */
+ g.fillStyle=css(body);shape(0,0,1);g.restore()}
+
 /* ---------- the land ---------- */
 const STEP=92;
 /* The ridge: every story has a mountain of its own, SW wide, with two summits. The line cuts down deep between them.
    Six points to a mountain: the cut, a shoulder, a summit, a saddle, a summit, a shoulder. */
-let given=null,grow=0,hold=false,paused=false,slide=0,aim=0;
+let given=null,skies=[],grow=0,hold=false,paused=false,slide=0,aim=0;
 const mod=(a,n)=>((a%n)+n)%n,AT=[0,.045,.27,.5,.74,.955,1];
 const ridgeX=f=>{const m=Math.floor(f/6),k=f-m*6,j=Math.floor(k);return (m+lerp(AT[j],AT[j+1],k-j))*SW};
 const ridgeY=i=>{const j=mod(i,6),h=hash(i+7);return j===0?H-34:H*(j===1||j===5?LOW-.005*h:j===3?LOW-.045-.03*h:LOW-.09-.1*h)};
@@ -233,6 +254,7 @@ function frame(dt){
  const sway=(n,k)=>still?0:(Math.sin(real*.8+n*1.7)*.012+wind*.05+gust*Math.sin(real*5+n)*.05+gust*.16)*k;
  if(given){                                                  /* the forecast's own ridge: see forecast.js */
   grow=still||paused?1:Math.min(1,grow+dt/.9);const k=ease(grow),P=given.map(([x,y])=>[x,lerp(H-150,y,k)]),up=x=>{let i=1;while(i<P.length-1&&P[i][0]<x)i++;const [a,b]=[P[i-1],P[i]];return lerp(a[1],b[1],clamp((x-a[0])/(b[0]-a[0]||1)))};
+  for(const s of skies)daySky(s,up,k,dark);
   g.fillStyle=css(near);g.beginPath();
   for(let i=1;i<P.length;i++){const [a,b]=[P[i-1],P[i]],w=b[0]-a[0];for(let j=0;j<Math.floor(w/46);j++){const q=.3+.42*hash(i*31+j*7),x=a[0]+w*q;if(hash(i*17+j)<.62&&w>70){const h=(22+hash(i*13+j)*26)*Math.max(u,.6);hash(i+j+70)<.8?pine(x,up(x),h,sway(i+j,1)):broad(x,up(x),h*.95,sway(i+j,1),i)}}}
   g.fill();g.beginPath();g.moveTo(-9,H+9);g.lineTo(-9,P[0][1]);for(const q of P)g.lineTo(...q);g.lineTo(W+9,P[P.length-1][1]);g.lineTo(W+9,H+9);g.closePath();g.fill();
@@ -262,7 +284,7 @@ window.Scene={
  weather(c,speed,from){const test=q.get('weather');kind=WORD[test]?test:KIND(c);heavy=[65,67,75,82,86,99].includes(c)?1:0;wind=clamp((speed||0)/50,.08,.7)*(Math.sin((from||0)*rad)>0?-1:1)},
  KIND,WORD,STILL:still,hold(v){hold=v},pause(v){paused=v},PAUSED(){return paused},   /* paused: everything stands still, but the arrows still work */
  push(px){aim+=px;slide+=px},          /* follow a finger or a wheel */
- ground(p){if(p&&!given)grow=0;given=p},   /* points for a ridge of your own, or null for the stories' one */
+ ground(p,over){if(p&&!given)grow=0;given=p;skies=over||[]},   /* points for a ridge of your own, or null for the stories' one */
  step(n){const o=travel*13*u+aim;aim+=(Math.round(o/SW+n)*SW)-o},   /* glide to the next story */
  show(x){aim+=x},
  skwah(){if(!dragon)dragonWait=0},
