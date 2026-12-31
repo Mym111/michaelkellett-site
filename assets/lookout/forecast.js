@@ -51,7 +51,7 @@ function draw(){
  el.dataset.size=col>=300?'wide':col>=150?'mid':'slim';
  $('#days').innerHTML=show.map((d,i)=>{const t=noon(d.date),chance=d.pop?`${d.pop}% chance${col>=150?` of ${what(d)}${d.amount?', '+d.amount:''}`:''}`:'';
   return `<li style="left:${(col*i).toFixed(1)}px;width:${col.toFixed(1)}px"><div class="day"><b>${d.date===today?'Today':(col>=200?wd:short).format(t)}</b> <span>${md.format(t)}</span><p>${esc(d.word||'')}</p>${chance?`<p class="wet">${esc(chance)}</p>`:''}${col>=300?`<p class="more">${[d.feels!=null&&Math.round(d.feels)!==Math.round(d.hi)?`Feels like ${deg(d.feels)}`:'',d.wind?`Wind up to ${Math.round(d.wind)} km/h`:''].filter(Boolean).join(', ').replace(', W',', w')}</p>${d.rise?`<p class="more">Sun up ${d.rise}, down ${d.set}</p>`:''}`:''}</div>`
-   +`<div class="hi" style="top:${his[i].toFixed(0)}px"><b><span class="sr">High </span>${deg(d.hi)}</b></div>${d.lo!=null?`<div class="lo" style="top:${pts[i*2+2][1].toFixed(0)}px">${col>=90?`<span>${d.date===today?'Tonight':'Low'}</span> `:'<span class="sr">Overnight low </span>'}${deg(d.lo)}</div>`:''}</li>`}).join('')}
+   +`<div class="hi" style="top:${his[i].toFixed(0)}px"><b><span class="sr">High </span>${deg(d.hi)}</b></div>${d.lo!=null?`<div class="lo" style="top:${pts[i*2+2][1].toFixed(0)}px"><span class="sr">Overnight low </span>${deg(d.lo)}</div>`:''}</li>`}).join('')}
 
 function open(yes){on=yes;$('#fore').hidden=!yes;if(yes)draw();else Scene.ground(null)}
 function start(tools){({deg}=tools);try{const s=+localStorage.getItem('lookout-days');if(SPANS.includes(s))span=s}catch(e){}
