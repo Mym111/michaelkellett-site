@@ -32,6 +32,9 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 @media(max-width:1500px){#later{display:none}}@media(max-width:1200px){#sky{white-space:normal}}
 .nudge{animation:nudge .5s 2}@keyframes nudge{50%{background:#fff}}
 #lofibox{position:fixed;z-index:4;right:20px;top:122px;width:356px;height:200px;border-radius:3px;overflow:hidden;box-shadow:0 12px 44px #050a17a6;background:#0a1628}#lofibox>*{width:100%;height:100%;border:0;display:block}
+#lofioff{position:fixed;z-index:4;right:20px;top:330px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:3px;background:#0a1628d9;transition:opacity .8s}#lofibox[hidden]~#lofioff{display:none}#lofioff:hover{border-color:var(--cream)}.quiet #lofioff{opacity:0;pointer-events:none}
+#blocked{position:fixed;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border-radius:3px;background:#0a1628f2}
+#check{position:fixed;z-index:8;left:20px;bottom:20px;margin:0;padding:12px 16px;max-width:70vw;white-space:pre-wrap;background:#0a1628f5;border-radius:3px;font:16px/1.4 monospace;pointer-events:none}
 .ctl>div{display:flex;justify-content:flex-end;gap:10px}
 .seg,.btn{border:1.5px solid var(--line);border-radius:3px;background:#0a1628d9;min-height:44px}
 .seg{display:flex}.seg button{border:0;background:none;min-height:47px}.seg button.ic{padding:0;width:44px;font-size:22px}.btn{padding:0 16px}
@@ -54,7 +57,7 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
  <div id="sky"></div><ul id="later" aria-label="Later today"></ul>
  <div class="ctl"><div><div id="mood"></div><div id="mode"></div><div class="seg" role="group" aria-label="Headlines"><button class="ic" id="prev" aria-label="Previous story">‹</button><button class="ic" id="pause" aria-label="Pause movement" aria-pressed="false" title="Pause movement"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 0h4v16H1zM9 0h4v16H9z"/></svg></button><button class="ic" id="next" aria-label="Next story">›</button></div></div>
  <div><div id="hear"></div><div id="vol"></div></div></div></header>
-<div id="lofibox" hidden></div><p id="said" class="sr" role="status"></p>
+<div id="lofibox" hidden></div><button id="lofioff">Close Lofi Girl</button><p id="blocked" role="status" hidden>This browser turned the sound off. Press the picture, then its speaker button.</p><p id="said" class="sr" role="status"></p>
 <section id="gate" aria-label="About this page" hidden><div><h2>Lookout is made for a desktop screen</h2><p>It’s a wide view of headlines, live news and a slow landscape. On a computer, open this same page in a large window.</p><p><button id="anyway">Open it anyway</button><a href="https://michaelkellett.com/">Go to MichaelKellett.com</a></p></div></section>
 <noscript><p style="position:fixed;z-index:9;inset:40% 0 auto;text-align:center">Lookout needs JavaScript to run.</p></noscript>
 
@@ -79,8 +82,8 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 <section id="watch" aria-label="Live video"><div id="screen"></div><div id="chans" role="group" aria-label="Channels"></div></section>
 
 <style>
-#news{position:fixed;z-index:2;inset:auto 0 0;height:var(--ground,262px);overflow:hidden;touch-action:pan-y;cursor:grab}
-#news:active{cursor:grabbing}
+#news{position:fixed;z-index:2;inset:auto 0 0;height:var(--ground,262px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#scene{touch-action:pan-y}body:not(.forecast,.quiet) #scene{cursor:grab}body:not(.forecast) #scene:active,#news:active{cursor:grabbing}
 #news article{position:absolute;left:0;top:0;height:100%;padding:18px 0 0;will-change:transform}
 #news article>div{margin:0 8.5%}
 #news .pic{float:left;position:relative;width:138px;height:104px;margin:4px 18px 8px 0;border-radius:3px;overflow:hidden;padding:0;border:0;background:#15335c;display:block}
@@ -107,6 +110,6 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 <section id="fore" aria-label="Stratford forecast"><div class="fh"><h2>Stratford forecast</h2><div id="span"></div><div id="falert"></div><p id="fnote" role="status"></p></div><ol id="days"></ol></section>
 <a id="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
 <style>#credit{padding:2px 7px;border-radius:3px;background:#0a1628cc;position:fixed;z-index:3;right:14px;bottom:7px;font-size:13px;color:#c3cad6;transition:opacity .8s}.quiet #credit{opacity:0}</style>
-<script src="/assets/lookout/feed.js?v=e5eadf4e"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/forecast.js?v=cbae55db"></script><script src="/assets/lookout/radar.js?v=3c7e06dd"></script><script src="/assets/lookout/sliders.js?v=c5eed59c"></script><script src="/assets/lookout/app.js?v=3fb9d5f0"></script><script src="/assets/lookout/scene.js?v=82fac1d0"></script><script>Lookout.start()</script>
+<script src="/assets/lookout/feed.js?v=e5eadf4e"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/forecast.js?v=cbae55db"></script><script src="/assets/lookout/radar.js?v=3c7e06dd"></script><script src="/assets/lookout/sliders.js?v=2a44c9a2"></script><script src="/assets/lookout/app.js?v=8b37af42"></script><script src="/assets/lookout/scene.js?v=26b7cffb"></script><script>Lookout.start()</script>
 </body>
 </html>

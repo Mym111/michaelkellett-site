@@ -5,6 +5,7 @@
 (()=>{
 const $=s=>document.querySelector(s),cv=$('#scene'),g=cv.getContext('2d'),q=new URLSearchParams(location.search);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;     /* then nothing travels: only the light changes */
+const LITE=Lookout.lite;let restTill=0;                                  /* TVs and tablets: a smaller drawing, fewer times a second, so the video gets the chip */
 const DAY=600,PACES=[['Linger',.5,20],['Drift',1,10],['Breeze',1.7,6]];
 const TAU=Math.PI*2,rad=Math.PI/180;
 const lerp=(a,b,k)=>a+(b-a)*k,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=k=>k*k*(3-2*k),rnd=(a,b)=>a+Math.random()*(b-a);
@@ -43,9 +44,9 @@ let HORIZON=.6,LAKE=.7,LOW=.9,SW=560;   /* set in size(): the land leaves room f
 function size(){
  W=Math.max(1,cv.clientWidth);H=Math.max(1,cv.clientHeight);u=H/900;
  LOW=1-Math.min(W<680?300:262,H*.46)/H;HORIZON=LOW-.27;LAKE=LOW-.17;SW=Math.min(600,Math.max(340,W*.92));
- const d=Math.min(devicePixelRatio||1,2,Math.sqrt(3.2e6/(W*H)));cv.width=Math.round(W*d);cv.height=Math.round(H*d);
+ const d=Math.min(devicePixelRatio||1,2,Math.sqrt((LITE?.92e6:3.2e6)/(W*H)));cv.width=Math.round(W*d);cv.height=Math.round(H*d);
  g.setTransform(d,0,0,d,0,0);
- stars=[];const n=Math.round(clamp(W*H/2000,200,760));
+ stars=[];const n=Math.round(clamp(W*H/2000,200,LITE?240:760));
  for(let i=0;i<n;i++)stars.push({x:hash(i),y:hash(i+500)**1.25*HORIZON*1.05,r:.55+hash(i+900)**4*1.45,p:hash(i+1300)*TAU,c:hash(i+1700)<.18?[255,214,180]:[236,242,255]});
  milky=document.createElement('canvas');milky.width=400;milky.height=220;const m=milky.getContext('2d');
  for(let i=0;i<90;i++){const x=hash(i+30),y=.92-x*.8+(hash(i+77)-.5)*.3*(1-Math.abs(x-.5)),r=12+hash(i+99)*30,c=hash(i)<.3?'230,170,140':'150,180,235';
@@ -68,9 +69,10 @@ function daySky(s,up,k,dark){
  g.save();g.globalAlpha=k;
  if(s.kind==='fog'){g.lineCap='round';g.lineWidth=5;for(let i=0;i<4;i++){const q=w*(.36+.14*hash(i+s.n*5)),dx=still?0:Math.sin(real*.35+i*1.9+s.n)*9;g.strokeStyle=css(body,.72-.1*i);g.beginPath();g.moveTo(s.x-q+dx,s.y-14+i*12);g.lineTo(s.x+q+dx,s.y-14+i*12);g.stroke()}g.restore();return}
  if(wet){
-  const count=Math.round(5+s.force*30),from=y+h*.2;
+  const count=Math.round(5+s.force*30),from=y+h*.2,dt=still||s.at===undefined?0:Math.min(.1,real-s.at);s.at=real;
+  s.fell=s.fell||Array.from({length:count},(_,i)=>hash(i*13+s.n*57+3.5));   /* how far down each one is, 0 to 1. Added up frame by frame, because the cloud bobs and the distance changes */
   for(let i=0;i<count;i++){const snow=s.snow&&(!s.rain||i%2===0),r=hash(i*7+s.n*131),r2=hash(i*13+s.n*57+3),x0=x+(r-.5)*w*.86,end=up(x0)+4,far=Math.max(20,end-from),speed=snow?(26+r2*16)*(.8+s.force*.4):(150+r2*70)*(s.kind==='drizzle'?.6:1),
-    f=((t*speed+r2*977)%far)/far,yy=from+f*far,xx=x0+lean*f*far+(snow?Math.sin(t*1.3+i*2.1)*4:0),a=Math.min(1,f*6,(1-f)*8);
+    f=s.fell[i]=(s.fell[i]+dt*speed/far)%1,yy=from+f*far,xx=x0+lean*f*far+(snow?Math.sin(t*1.3+i*2.1)*4:0),a=Math.min(1,f*6,(1-f)*8);
    if(snow){g.fillStyle=css([255,255,255],.95*a);g.beginPath();g.arc(xx,yy,1.5+r2*1.3+s.force*.5,0,TAU);g.fill()}
    else{const l=s.kind==='drizzle'?4:8+s.force*7;g.strokeStyle=css([196,224,255],(.6+.35*s.force)*a);g.lineWidth=1.4+s.force*.7;g.lineCap='round';g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-lean*l,yy-l);g.stroke()}}
  }
@@ -284,7 +286,7 @@ function frame(dt){
  DriftMusic.set(alt<-7?'night':alt<9?(az<180?'dawn':'dusk'):'day',PACES[step][1]);
 }
 window.Scene={
- still,size,
+ still,size,rest(ms){restTill=ms?performance.now()+ms:0},   /* nearly stand still while a video loads (LITE only) */
  dream(v){dream=v},
  weather(c,speed,from){const test=q.get('weather');kind=WORD[test]?test:KIND(c);heavy=[65,67,75,82,86,99].includes(c)?1:0;wind=clamp((speed||0)/50,.08,.7)*(Math.sin((from||0)*rad)>0?-1:1)},
  KIND,WORD,STILL:still,hold(v){hold=v},pause(v){paused=v},PAUSED(){return paused},   /* paused: everything stands still, but the arrows still work */
@@ -296,7 +298,9 @@ window.Scene={
  pace(n){step=n}
 };
 let last=0;
-function loop(now){requestAnimationFrame(loop);if(document.hidden||now-last<14)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(cv.width)frame(paused&&Math.abs(aim-slide)<.5?0:dt)}
+function loop(now){requestAnimationFrame(loop);if(document.hidden)return;
+ if(now-last<(!LITE?14:given||Math.abs(aim-slide)>.5||dragon?30:now<restTill?480:paused?960:62))return;
+ const dt=Math.min(LITE?.1:.05,(now-last)/1000);last=now;if(cv.width)frame(paused&&Math.abs(aim-slide)<.5?0:dt)}
 new ResizeObserver(size).observe(cv);size();
 document.addEventListener('visibilitychange',()=>DriftMusic.sleep(document.hidden));
 requestAnimationFrame(loop);
