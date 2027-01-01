@@ -69,9 +69,10 @@ function daySky(s,up,k,dark){
  g.save();g.globalAlpha=k;
  if(s.kind==='fog'){g.lineCap='round';g.lineWidth=5;for(let i=0;i<4;i++){const q=w*(.36+.14*hash(i+s.n*5)),dx=still?0:Math.sin(real*.35+i*1.9+s.n)*9;g.strokeStyle=css(body,.72-.1*i);g.beginPath();g.moveTo(s.x-q+dx,s.y-14+i*12);g.lineTo(s.x+q+dx,s.y-14+i*12);g.stroke()}g.restore();return}
  if(wet){
-  const count=Math.round(5+s.force*30),from=y+h*.2;
+  const count=Math.round(5+s.force*30),from=y+h*.2,dt=still||s.at===undefined?0:Math.min(.1,real-s.at);s.at=real;
+  s.fell=s.fell||Array.from({length:count},(_,i)=>hash(i*13+s.n*57+3.5));   /* how far down each one is, 0 to 1. Added up frame by frame, because the cloud bobs and the distance changes */
   for(let i=0;i<count;i++){const snow=s.snow&&(!s.rain||i%2===0),r=hash(i*7+s.n*131),r2=hash(i*13+s.n*57+3),x0=x+(r-.5)*w*.86,end=up(x0)+4,far=Math.max(20,end-from),speed=snow?(26+r2*16)*(.8+s.force*.4):(150+r2*70)*(s.kind==='drizzle'?.6:1),
-    f=((t*speed+r2*977)%far)/far,yy=from+f*far,xx=x0+lean*f*far+(snow?Math.sin(t*1.3+i*2.1)*4:0),a=Math.min(1,f*6,(1-f)*8);
+    f=s.fell[i]=(s.fell[i]+dt*speed/far)%1,yy=from+f*far,xx=x0+lean*f*far+(snow?Math.sin(t*1.3+i*2.1)*4:0),a=Math.min(1,f*6,(1-f)*8);
    if(snow){g.fillStyle=css([255,255,255],.95*a);g.beginPath();g.arc(xx,yy,1.5+r2*1.3+s.force*.5,0,TAU);g.fill()}
    else{const l=s.kind==='drizzle'?4:8+s.force*7;g.strokeStyle=css([196,224,255],(.6+.35*s.force)*a);g.lineWidth=1.4+s.force*.7;g.lineCap='round';g.beginPath();g.moveTo(xx,yy);g.lineTo(xx-lean*l,yy-l);g.stroke()}}
  }
