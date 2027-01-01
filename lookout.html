@@ -82,8 +82,8 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 <section id="watch" aria-label="Live video"><div id="screen"></div><div id="chans" role="group" aria-label="Channels"></div></section>
 
 <style>
-#news{position:fixed;z-index:2;inset:auto 0 0;height:var(--ground,262px);overflow:hidden;touch-action:pan-y;cursor:grab}
-#news:active{cursor:grabbing}
+#news{position:fixed;z-index:2;inset:auto 0 0;height:var(--ground,262px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#scene{touch-action:pan-y}body:not(.forecast,.quiet) #scene{cursor:grab}body:not(.forecast) #scene:active,#news:active{cursor:grabbing}
 #news article{position:absolute;left:0;top:0;height:100%;padding:18px 0 0;will-change:transform}
 #news article>div{margin:0 8.5%}
 #news .pic{float:left;position:relative;width:138px;height:104px;margin:4px 18px 8px 0;border-radius:3px;overflow:hidden;padding:0;border:0;background:#15335c;display:block}
@@ -110,6 +110,6 @@ button{font:600 15px/1.2 "Hanken Grotesk",system-ui,sans-serif;color:inherit;cur
 <section id="fore" aria-label="Stratford forecast"><div class="fh"><h2>Stratford forecast</h2><div id="span"></div><div id="falert"></div><p id="fnote" role="status"></p></div><ol id="days"></ol></section>
 <a id="credit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
 <style>#credit{padding:2px 7px;border-radius:3px;background:#0a1628cc;position:fixed;z-index:3;right:14px;bottom:7px;font-size:13px;color:#c3cad6;transition:opacity .8s}.quiet #credit{opacity:0}</style>
-<script src="/assets/lookout/feed.js?v=e5eadf4e"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/forecast.js?v=cbae55db"></script><script src="/assets/lookout/radar.js?v=3c7e06dd"></script><script src="/assets/lookout/sliders.js?v=2a44c9a2"></script><script src="/assets/lookout/app.js?v=6b9fde77"></script><script src="/assets/lookout/scene.js?v=26b7cffb"></script><script>Lookout.start()</script>
+<script src="/assets/lookout/feed.js?v=e5eadf4e"></script><script src="/assets/drift/figures.js?v=a4d433c6"></script><script src="/assets/lookout/music.js?v=83042952"></script><script src="/assets/drift/dragon.js?v=7163885f"></script><script src="/assets/lookout/art.js?v=0dfa204b"></script><script src="/assets/lookout/forecast.js?v=cbae55db"></script><script src="/assets/lookout/radar.js?v=3c7e06dd"></script><script src="/assets/lookout/sliders.js?v=2a44c9a2"></script><script src="/assets/lookout/app.js?v=8b37af42"></script><script src="/assets/lookout/scene.js?v=26b7cffb"></script><script>Lookout.start()</script>
 </body>
 </html>
