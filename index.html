@@ -42,7 +42,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .bgfx>div{position:absolute;left:0;right:0;top:0;will-change:transform}
-.bgb{height:calc(100% + 1400px);background:radial-gradient(520px 420px at 12% 260px,light-dark(#c06c3628,#c06c3616),transparent 70%),radial-gradient(600px 480px at 88% 900px,light-dark(#1f4f8a20,#2f6aa326),transparent 70%);background-size:100% 1400px;filter:blur(8px)}
+.bgb{height:calc(100% + 1400px);background:radial-gradient(520px 420px at 12% 260px,light-dark(#c06c3628,#c06c3616),transparent 70%),radial-gradient(600px 480px at 88% 900px,light-dark(#1f4f8a20,#2f6aa326),transparent 70%);background-size:100% 1400px}
 .bgl{height:calc(100% + 1000px);background:url(assets/bg-ridges-ochre.svg) center top/1600px 1000px repeat;opacity:.4}
 @media(prefers-color-scheme:dark){.bgl{opacity:.28}}
 .lift .bento>.t{opacity:0;translate:0 18px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .2s}
@@ -115,6 +115,9 @@ header.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .dayb:hover{background:#ffffff33}
 #line.night{filter:url(#glow)}
 #stars circle{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.35}}
+/* nothing keeps moving where nobody can see it: stars by day, and pictures scrolled off screen */
+#stars[opacity="0.000"] circle{animation:none}
+.off *{animation-play-state:paused!important}
 .art .cap b{font-family:"Young Serif",serif;font-style:normal;font-weight:400;font-size:16px}
 .art .drift{position:absolute;right:4px;bottom:4px;padding:8px 6px 4px;font-size:11px;line-height:1;color:var(--mute);opacity:.65;text-decoration:none}.art .drift:hover,.art .drift:focus-visible{opacity:1;text-decoration:underline}
 .art .cap .cm{padding-right:44px}
@@ -486,7 +489,7 @@ if(!still){
  setTimeout(()=>{line.style.strokeDasharray='';line.style.transition=''},1900);
  let rs=11;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
  setInterval(()=>{ /* new data point arrives: series shifts left and re-levels so the ridge stays in frame */
-  if(document.hidden)return;
+  if(document.hidden||P.parentElement.classList.contains('off'))return;
   const from=R.slice(),last=R[R.length-1];
   let nx=Math.max(232,Math.min(352,last+(rnd()-.56)*34));
   let to=[...R.slice(1),nx];const lift=(to.reduce((a,b)=>a+b)/to.length)-300;to=to.map(y=>y-lift*.5);
@@ -626,6 +629,11 @@ $('#yr').textContent=new Date().getFullYear();
  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(go)},{passive:true});
  addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);size();
 })();
+</script>
+<script>
+/* Pause the ridge, the dragon and the candle while they are off screen */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});
+ document.querySelectorAll('.art,.dragon,.cdoor').forEach(el=>io.observe(el))}
 </script>
 <script src="assets/dragon.js?v=3ac4be2e"></script>
 <script src="assets/opening/opening.js?v=dd11fef2"></script>
