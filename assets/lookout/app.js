@@ -194,9 +194,12 @@ function start(){
  $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(MOODS[mood][i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
  const news=$('#news');let down=null,dragged=false;
  news.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')Scene.hold(true)});news.addEventListener('pointerleave',()=>Scene.hold(false));
- news.addEventListener('pointerdown',e=>{down={x:e.clientX,id:e.pointerId};dragged=false});
- news.addEventListener('pointermove',e=>{if(!down)return;const d=down.x-e.clientX;if(!dragged&&Math.abs(d)<7)return;if(!dragged){dragged=true;news.setPointerCapture(down.id)}Scene.push(d);down.x=e.clientX});
- for(const t of ['pointerup','pointercancel'])news.addEventListener(t,()=>down=null);
+ /* drag the stories, or the mountains above them, to the left or right. Without the dragstart line the browser may start dragging text instead */
+ news.addEventListener('dragstart',e=>e.preventDefault());
+ for(const el of [news,$('#scene')]){
+ el.addEventListener('pointerdown',e=>{if(e.button||mode==='forecast')return;down={x:e.clientX,id:e.pointerId};dragged=false});
+ el.addEventListener('pointermove',e=>{if(!down)return;const d=down.x-e.clientX;if(!dragged&&Math.abs(d)<7)return;if(!dragged){dragged=true;el.setPointerCapture(down.id)}Scene.push(d);down.x=e.clientX});
+ for(const t of ['pointerup','pointercancel'])el.addEventListener(t,()=>{down=null;if(el!==news)dragged=false})}
  news.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopPropagation();dragged=false;return}
   const p=e.target.closest('[data-play]'),s=e.target.closest('[data-say]');const story=e.target.closest('article')?.s;if(p)watch(story,true);else if(s)speak(story)},true);
  news.addEventListener('wheel',e=>{e.preventDefault();Scene.push(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)},{passive:false});
