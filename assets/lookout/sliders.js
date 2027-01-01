@@ -31,6 +31,9 @@ return (el,{name,theme,col,stops,pick,tip})=>{
  const move=i=>{at=i;input.value=i;draw(i)};
  input.addEventListener('input',()=>draw(+input.value));                     /* follows your hand… */
  input.addEventListener('change',()=>{const i=+input.value;if(i!==at){at=i;pick(i)}if(!input.matches(':focus-visible'))input.blur()});   /* …and takes effect when you let go */
+ /* TV remotes and some touch screens send a bare click, which a range input ignores: go to the stop that was pressed */
+ let moved=0;input.addEventListener('input',()=>moved=performance.now());
+ input.addEventListener('click',e=>{if(!e.clientX||performance.now()-moved<500)return;const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-input.getBoundingClientRect().left)/col)));if(i!==at){move(i);pick(i)}});
  move(0);return move;
 };
 })();

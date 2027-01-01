@@ -30,25 +30,35 @@ const VOL={mute:0,low:.05,medium:.3,normal:1},YT='https://www.youtube-nocookie.c
 const VOLS=['mute','low','medium','normal'],HEAR=['','video','music','lofi'],FEEL=['news','local','fun'],MODES=['drift','wander','active','forecast'],move={};   /* move: puts each slider where it belongs, see sliders.js */
 let vol='normal',loud='normal',src='';              /* src: '', 'video', 'music' or 'lofi' */
 const talk=()=>saying?.2:1;
-const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}" src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+/* TVs, tablets and phones often can't play two videos at once, so there only one player is ever open: the channel or Lofi Girl.
+   navigator.platform gives them away even when a TV browser says it's a desktop one. /lookout?tv=1 turns this on by hand, ?tv=0 off */
+const ASK=new URLSearchParams(location.search),ONE=ASK.has('tv')?ASK.get('tv')!=='0':/Linux (arm|aarch)/i.test(navigator.platform||'')||/Android|\bTV\b|SMART-TV|CrKey/i.test(navigator.userAgent);
+const lofiOn=()=>!$('#lofibox').hidden;
+/* /lookout?check lists what the players report, to read off a screen that has no developer tools */
+const note=(()=>{if(!ASK.has('check'))return()=>{};const el=document.createElement('pre'),t0=performance.now(),rows=[];el.id='check';B.append(el);
+ const put=s=>{rows.push(`${((performance.now()-t0)/1000).toFixed(1)}s ${s}`);if(rows.length>14)rows.splice(0,1);el.textContent=`One player at a time: ${ONE?'yes':'no'} · ${navigator.platform}\n${navigator.userAgent}\n${rows.join('\n')}`};put('opened');return put})();
+const player=(s,name,sound)=>`<iframe data-p="${name}" title="${esc(s.t)}"${ONE?' tabindex="-1"':''} src="${YT}/embed/${encodeURIComponent(s.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${sound&&vol==='normal'?'':'&mute=1'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 const say=(f,m)=>{try{f.contentWindow.postMessage(JSON.stringify(m),YT)}catch(e){}};
 const tell=(f,func,...args)=>say(f,{event:'command',func,args,id:1,channel:'widget'});
 function sound(){
  DriftMusic.volume(VOL[vol]);
- for(const f of document.querySelectorAll('iframe[data-p]')){f.told=performance.now();const v=f.dataset.p===src?VOL[vol]*talk():0;
+ for(const f of document.querySelectorAll('iframe[data-p]')){f.told=performance.now();const v=f.dataset.p===src&&!f.blocked?VOL[vol]*talk():0;
   if(v){tell(f,'setVolume',Math.max(1,Math.round(v*100)));tell(f,'unMute')}else tell(f,'mute')}
  if(tw&&tw.ready){const v=src==='video'?VOL[vol]*talk():0;tw.told=performance.now();try{tw.setMuted(!v);if(v)tw.setVolume(v)}catch(e){}}
  move.hear(HEAR.indexOf(src));move.vol(VOLS.indexOf(vol));
 }
 function volume(v){vol=v;if(v!=='mute')loud=v;if(saying)hush();sound();try{localStorage.setItem('lookout-vol',v)}catch(e){}}
 function use(what){ /* hand the sound over */
+ const had=lofiOn();
  if(src==='music'&&what!=='music')DriftMusic.stop(.6);
- if(what!=='lofi'&&what!=='video'){$('#lofibox').innerHTML='';$('#lofibox').hidden=true}
- src=what;if(what==='music')DriftMusic.start();
+ if(what!=='lofi'&&(ONE||what!=='video')){$('#lofibox').innerHTML='';$('#lofibox').hidden=true}
+ src=what;const again=$(`iframe[data-p="${what}"]`);if(again)again.blocked=false;   /* picked again: try its sound again */
+ if(what!=='lofi')$('#blocked').hidden=true;else if(ONE&&shown&&!shown.radar){$('#screen').innerHTML='';shown=tw=null}   /* let go of one video before starting the next */if(what==='music')DriftMusic.start();
  if(what==='lofi'&&$('#lofibox').hidden){$('#lofibox').hidden=false;$('#lofibox').innerHTML=open?player({t:'Lofi Girl',yt:LOFI.yt},'lofi',true):picture({art:'live'})}
+ if(ONE&&had!==lofiOn()&&!(shown&&shown.radar))screen();
  Forecast.redraw();sound();if(what&&vol==='mute')nudge();
 }
-const unhear=()=>use($('#lofibox').hidden?'':'lofi');       /* the video goes silent, and Lofi Girl comes back if she was on */
+const unhear=()=>use(lofiOn()?'lofi':'');       /* the video goes silent, and Lofi Girl comes back if she was on */
 function nudge(){$('#said').textContent='';setTimeout(()=>$('#said').textContent='Everything is muted. Turn the volume up to hear it.',60);const b=$('#vol');b.classList.remove('nudge');b.offsetWidth;b.classList.add('nudge')}
 /* Twitch's player comes from Twitch's own script, fetched the first time it's needed */
 let tw=null,twitchScript=null;
@@ -65,12 +75,18 @@ setInterval(()=>{for(const f of document.querySelectorAll('iframe[data-p]'))if(!
 addEventListener('message',e=>{if(e.origin!==YT)return;const f=[...document.querySelectorAll('iframe[data-p]')].find(f=>f.contentWindow===e.source);if(!f)return;
  let d;try{d=JSON.parse(e.data)}catch(x){return}
  if(d.event==='onReady'||(!f.ready&&d.event==='initialDelivery')){f.ready=true;sound()}
- const m=d.info&&d.info.muted;if(m===true)f.wasMuted=true;
+ const m=d.info&&d.info.muted,st=d.info&&d.info.playerState;if(m===true)f.wasMuted=true;
+ if(d.event==='onError')note(`${f.title}: error ${d.info}`);
+ if(st!==undefined&&st!==f.state){f.state=st;note(`${f.title}: ${({'-1':'not started',0:'ended',1:'playing',2:'paused',3:'loading',5:'ready'})[st]??st}`)}
+ if(m!==undefined&&m!==f.m){f.m=m;note(`${f.title}: sound ${m?'off':'on'}`)}
+ /* some browsers stop a video when a page turns its sound on. Carry on silently, and ask for a press on the picture itself */
+ if(st===2&&!f.blocked&&f.dataset.p===src&&vol!=='mute'&&performance.now()-f.told<3000&&document.activeElement!==f){f.blocked=true;f.wasMuted=false;note(`${f.title}: stopped by turning the sound on`);sound();tell(f,'playVideo');$('#blocked').hidden=false}
+ if(m===false&&f.blocked&&f.wasMuted){f.blocked=f.wasMuted=false;$('#blocked').hidden=true;sound()}
  if(m===false&&f.wasMuted&&performance.now()-f.told>1500&&(f.dataset.p!==src||vol==='mute')){f.wasMuted=false;if(vol==='mute')volume(loud);use(f.dataset.p)}
 });
 
 /* ---- the video frame ---- */
-let now=ON.news;
+let now=ON.news,shown=null;                                   /* shown: the channel whose player is open, if any */
 const link=s=>s.radar?'https://weather.gc.ca/en/location/index.html?coords=43.37,-80.98':s.tw?`https://www.twitch.tv/${encodeURIComponent(s.tw)}`:`https://www.youtube.com/watch?v=${encodeURIComponent(s.yt)}`;
 function names(){
  const at=document.activeElement?.dataset?.c,s=now,url=link(s);
@@ -80,16 +96,18 @@ function names(){
 let radarOff=null;
 function screen(){
  if(radarOff){radarOff();radarOff=null}
- const s=now,el=$('#screen'),url=link(s);tw=null;
+ const s=now,el=$('#screen'),url=link(s);tw=shown=null;if(src!=='lofi')$('#blocked').hidden=true;
  names();
  if(mode!=='active'){el.innerHTML='';return}
+ if(ONE&&lofiOn()&&!s.radar){el.innerHTML=`${picture({art:'live'})}<div class="cap"><div><h2>Lofi Girl is playing</h2><p>This screen plays one video at a time. Pick a channel to watch it instead.</p></div><button data-watch>Watch ${esc(s.t)}</button></div>`;return}
+ shown=s;
  if(open&&s.radar){el.innerHTML='';radarOff=Radar.start(el,{cold:reading?reading.temp<=1.5:[10,11,0,1,2].includes(new Date().getMonth())});if(src==='video')unhear();return}   /* the radar has no sound */
  if(open&&s.tw){twitch(s);return}
  /* a channel starts by itself with the sound off; anything you pressed plays with sound */
  el.innerHTML=open?player(s,'video',src==='video')
   :`${picture(s)}<div class="cap"><div><h2>${esc(s.t)}</h2><p>${esc(s.live?s.say:'From '+s.from)}</p></div><a href="${url}" target="_blank" rel="noopener">${s.live?'Watch live':'Play'} on YouTube</a></div>`;
 }
-function watch(s,hear){hush();const same=s===now&&$('#screen iframe,#twitch,#screen .radar');now=s;if(s.live)ON[mood]=s;if(!s.radar&&(hear||!src))use('video');if(mode!=='active')set('active');else if(!same)screen()}
+function watch(s,hear){hush();now=s;if(s.live)ON[mood]=s;if(!s.radar&&(hear||!src||ONE&&lofiOn()))use('video');if(mode!=='active')set('active');else if(shown!==s)screen()}
 
 /* ---- reading aloud ---- */
 const voice=window.speechSynthesis;let saying=null;
@@ -192,6 +210,8 @@ function start(){
  $('#pause').hidden=Scene.STILL;$('#pause').onclick=e=>{const b=e.currentTarget,p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);Scene.pause(p)};
  $('#prev').onclick=()=>Scene.step(-1);$('#next').onclick=()=>Scene.step(1);
  $('#chans').onclick=e=>{const b=e.target.closest('[data-c]');if(b){const i=b.dataset.c;watch(MOODS[mood][i]);$(`[data-c="${i}"]`).focus({preventScroll:true})}};
+ $('#screen').addEventListener('click',e=>{if(e.target.closest('[data-watch]')){watch(now,true);$('#chans [aria-pressed=true]')?.focus({preventScroll:true})}});
+ $('#lofioff').onclick=()=>{use('');$('#hear input').focus({preventScroll:true})};
  const news=$('#news');let down=null,dragged=false;
  news.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')Scene.hold(true)});news.addEventListener('pointerleave',()=>Scene.hold(false));
  news.addEventListener('pointerdown',e=>{down={x:e.clientX,id:e.pointerId};dragged=false});
