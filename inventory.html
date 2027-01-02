@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stock and inventory tracker · Michael Kellett</title>
-<meta name="description" content="See a store's inventory over time: what's on the shelf, what's running low and what to reorder. Try the sample store or track your own. Your data never leaves your browser.">
+<title>Free inventory tracker with a reorder list, no sign-up</title>
+<meta name="description" content="A free inventory tracker for a small store. See what&#x27;s on the shelf, what&#x27;s running low and how much to reorder. Import from Excel or CSV. Saved only in your browser.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://michaelkellett.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://michaelkellett.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Stock and inventory tracker", "item": "https://michaelkellett.com/inventory"}]}</script>
 <link rel="canonical" href="https://michaelkellett.com/inventory">
 <meta name="theme-color" content="#15335c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +13,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Kellett">
-<meta property="og:title" content="Stock and inventory tracker · Michael Kellett">
+<meta property="og:title" content="Free inventory tracker with a reorder list, no sign-up">
 <meta property="og:description" content="See a store's inventory over time: what's on the shelf, what's running low and what to reorder. Try the sample store or track your own. Your data never leaves your browser.">
 <meta property="og:url" content="https://michaelkellett.com/inventory">
 <meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
@@ -20,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Michael Kellett, business intelligence analyst: I want a report to read like a painting, beside the Ascending Ridge picture">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stock and inventory tracker · Michael Kellett">
+<meta name="twitter:title" content="Free inventory tracker with a reorder list, no sign-up">
 <meta name="twitter:description" content="See a store's inventory over time: what's on the shelf, what's running low and what to reorder. Try the sample store or track your own. Your data never leaves your browser.">
 <meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,7 +109,7 @@ dialog::backdrop{background:#0009}
 }
 @media(max-width:560px){.leg h3{width:100%}.when{grid-template-columns:minmax(0,1fr)}.kpi{padding:16px}.top .btn{flex:1 1 auto}.filters>*{max-width:none}#log td:nth-child(1){white-space:nowrap}th,td{padding-inline:6px}}
 </style>
-<link rel="stylesheet" href="/assets/tool-look.css?v=61c827f6">
+<link rel="stylesheet" href="/assets/tool-look.css?v=1419f56e">
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Main"><a href="/#demo">Demo</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a class="on" href="/tools">Tools</a><a href="/services">Services</a><a href="/contact">Contact</a></nav></div></header>
@@ -221,6 +222,12 @@ dialog::backdrop{background:#0009}
  </form>
 </dialog>
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button class="link" id="undo" type="button">Undo</button></div>
+
+<section class="how" aria-labelledby="howH"><div class="wrap"><div class="tile">
+ <div><h2 id="howH">How to track inventory and know what to reorder</h2><ol><li>Start your own store and add products by hand, or drop in a stock list or sales log from Excel or CSV.</li><li>Record what sells and what arrives. You can also drop in a new sales file and add it to the store you have.</li><li>Look for anything marked as needing a reorder. Each one comes with a suggested order, based on the last 30 days and how long your deliveries take.</li></ol></div>
+ <div><h3>Can I keep using Excel?</h3><p>Yes. Download your store as an Excel file whenever you like, and drop that file back in later.</p><h3>Where is my inventory saved?</h3><p>In this browser, on this device. It won't follow you to another computer, and clearing your browser data erases it, so download a copy now and then.</p></div>
+ <p class="rel"><b>Goes well with</b> <a href="/preview">Turn a sales sheet into a report</a> <a href="/gl-po-reconciliation">Match purchase orders to the books</a> <a href="/services">Have a tracker built for your shop</a></p>
+</div></div></section>
 
 <footer><div class="wrap">Built by Michael Kellett. The sample store is made up. Your own store is kept in this browser, so clearing your browsing data removes it; download a copy now and then. Reads and writes Excel with <a href="https://sheetjs.com">SheetJS</a>. <a href="/tools">More free tools</a>. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
 

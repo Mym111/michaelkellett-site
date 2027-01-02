@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Query your spreadsheet with SQL · Michael Kellett</title>
-<meta name="description" content="Drop in CSV or Excel files and run SQL on them, free. Each file or sheet becomes a table you can query and join. Runs in your browser; your files never leave your computer.">
+<title>Run SQL on CSV and Excel files in your browser, free</title>
+<meta name="description" content="Run SQL on your own CSV, Excel or JSON files, free and with no sign-up. Join files together, then download the answer as CSV or Excel. Nothing is uploaded.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://michaelkellett.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://michaelkellett.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Query a file with SQL", "item": "https://michaelkellett.com/query"}]}</script>
 <link rel="canonical" href="https://michaelkellett.com/query">
 <meta name="theme-color" content="#15335c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,14 +13,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Michael Kellett">
-<meta property="og:title" content="Query your spreadsheet with SQL · Michael Kellett">
+<meta property="og:title" content="Run SQL on CSV and Excel files in your browser, free">
 <meta property="og:description" content="Drop in CSV or Excel files and run SQL on them, right in your browser. Your files never leave your computer.">
 <meta property="og:url" content="https://michaelkellett.com/query">
 <meta property="og:image" content="https://michaelkellett.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Query your spreadsheet with SQL · Michael Kellett">
+<meta name="twitter:title" content="Run SQL on CSV and Excel files in your browser, free">
 <meta name="twitter:description" content="Drop in CSV or Excel files and run SQL on them, right in your browser.">
 <meta name="twitter:image" content="https://michaelkellett.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,7 +97,7 @@ footer a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickn
 @media(max-width:900px){.hero .tile,.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tile{padding:22px;border-radius:3px}}
 </style>
-<link rel="stylesheet" href="/assets/tool-look.css?v=61c827f6">
+<link rel="stylesheet" href="/assets/tool-look.css?v=1419f56e">
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="mark" href="/" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 64 64" width="100%" height="100%"><polyline points="9,47 16,19 25,37 34,15 34,47" fill="none" stroke="#e8b450" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 15V47M55 15L43 33L55 47" fill="none" stroke="#f3e6c8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="15" r="3.6" fill="currentColor" stroke="#e8b450" stroke-width="2.6"/></svg></a><a class="name" href="/">Michael Kellett</a><nav class="tabs" aria-label="Main"><a href="/#demo">Demo</a><a href="/#writing">Writing</a><a href="/#resume">Résumé</a><a class="on" href="/tools">Tools</a><a href="/services">Services</a><a href="/contact">Contact</a></nav></div></header>
@@ -136,6 +137,28 @@ footer a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickn
   <p class="help">Wrap names with spaces or capitals in double quotes, like <code>"Unit price"</code>. Handy extras: <code>SUMMARIZE table</code> profiles every column, <code>QUALIFY</code> filters window functions, and <code>GROUP BY ALL</code> groups by every non-aggregated column.</p>
  </section>
 </div></div></main>
+
+<section class="how" aria-labelledby="howH"><div class="wrap"><div class="tile">
+ <div><h2 id="howH">How to run SQL on a CSV or Excel file</h2><ol><li>Drop in one or more files. Each CSV becomes a table named after the file, and each sheet of an Excel workbook gets a table of its own.</li><li>Pick a starter query, or write your own. They're made from your own column names, so they run as they are.</li><li>Press Run, then download the result as CSV or Excel.</li></ol></div>
+ <div><h3>Can I join two spreadsheets?</h3><p>Yes. Add both files, then join them on the column they share, such as a customer number or a purchase order number. If two of your tables have a column with the same name, a starter query writes the join for you.</p><h3>Which kind of SQL is it?</h3><p>DuckDB, which reads a lot like PostgreSQL. Window functions, common table expressions and date functions all work.</p><h3>Do I need to install a database?</h3><p>No. The database is part of the page, and it's gone when you close the tab.</p></div>
+ <div class="rec"><h3>Queries to copy</h3><p>Press “Try with sample files” at the top and these run as they are. For your own files, swap in your table and column names.</p><div class="recs"><div><h4>Sales by month</h4><pre tabindex="0"><code>SELECT date_trunc('month', order_date) AS month,
+       round(sum(quantity * unit_price), 2) AS sales
+FROM orders
+GROUP BY 1
+ORDER BY 1;</code></pre></div><div><h4>Join two files</h4><pre tabindex="0"><code>SELECT c.region,
+       round(sum(o.quantity * o.unit_price), 2) AS sales
+FROM orders o
+JOIN customers c ON c.customer_id = o.customer_id
+GROUP BY 1
+ORDER BY sales DESC;</code></pre></div><div><h4>Find duplicates</h4><pre tabindex="0"><code>SELECT customer_name, count(*) AS times
+FROM customers
+GROUP BY 1
+HAVING count(*) &gt; 1;</code></pre></div><div><h4>Rows missing from the other file</h4><pre tabindex="0"><code>SELECT c.*
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+WHERE o.customer_id IS NULL;</code></pre></div></div></div>
+ <p class="rel"><b>Goes well with</b> <a href="/convert">Convert CSV, Excel and JSON</a> <a href="/gl-po-reconciliation">Match a ledger to purchase orders in Excel</a> <a href="/preview">Turn a spreadsheet into a report</a></p>
+</div></div></section>
 
 <footer><div class="wrap">Built by Michael Kellett. Files you add are processed only in this browser tab and are gone when you close it. Powered by <a href="https://duckdb.org/docs/api/wasm/overview">DuckDB-WASM</a> and <a href="https://sheetjs.com">SheetJS</a>. Also try the <a href="/convert">file converter</a> and the <a href="/preview">spreadsheet-to-report demo</a>. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
 

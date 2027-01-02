@@ -60,6 +60,10 @@ Cloudflare Pages serves `tools.html` at /tools and redirects the `.html` address
 
 New tool pages share `assets/tool.css` and `assets/tool.js`.
 
+Each tool page ends with a short how-to (`<section class="how">`, styled in `assets/tool-look.css`): steps, a few common questions and related tools, in plain HTML so search engines can read it. Its title names the job people search for. If a tool changes, update its how-to too.
+
+The Excel templates in `downloads/` each have a page, `gl-po-reconciliation.html` and `monthly-budget-planner.html`, with the steps and a picture of the dashboard (`assets/templates/`). Link to the page rather than the file, because the page is what shows up in search.
+
 ## Demos
 
 | Page | What it does |
